@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinh viên Thực tiễn</title>
+<meta name="claude:search" content="Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài chính, gồm ba chuyên mục: cuộc thi học thuật và nghiên cứu khoa học, câu lạc bộ và hoạt động Đoàn - Hội, kiến tập và tham quan doanh nghiệp. Có menu thả xuống, nút đăng nhập và đăng ký, dải tin mới chạy ngang, cơ hội đang mở với đếm ngược hạn đăng ký, bài tiêu điểm, bài xem nhiều và sự kiện sắp diễn ra. Nền trắng, điểm nhấn xanh lá, logo học viện và ảnh khuôn viên.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tươi, năng động như bản tin sinh viên, nhưng sạch sẽ
+   IDEA: bảng tin sinh viên của trường: ghim cơ hội, sự kiện, bài viết
+   PICTURE: ảnh khuôn viên AOF có các thẻ thông báo nổi bên cạnh
+   COLOUR and TYPE: trắng ~80%, xanh lá ~15%, vàng nhạt điểm xuyết; Be Vietnam Pro
+   LAYOUT: thanh tiện ích, menu thả xuống, dải tin, bìa, cơ hội, chuyên mục, tiêu điểm, bài viết + cột phụ, gửi bài, chân trang */
+:root,:root[data-theme]{color-scheme:light !important;--bg:#fff;--ink:#14261b;--mute:#5b6b61;--g:#0f7a3d;--g2:#0b5e2f;--gl:#eef7f1;--line:#e2ece5;--amber:#f5b81c}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff !important}
+html{scroll-padding-top:120px}
+body{margin:0;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #34c26b;outline-offset:2px}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;border:1.5px solid var(--g);background:#fff;color:var(--g);display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,background .15s}
+.btn.fill{background:var(--g);color:#fff}
+.btn:hover{transform:translateY(-1px)}.btn.fill:hover{background:var(--g2)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-top:4px solid var(--g);box-shadow:0 1px 0 var(--line)}
+.util{border-bottom:1px solid var(--line);font-size:13px}
+.util .in{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px);display:flex;align-items:center;gap:8px}
+.util .note{margin-right:auto;color:var(--mute)}
+.nav{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px);display:flex;align-items:center;gap:16px;position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;flex:none}
+.logo img{height:46px;width:auto}
+.logo span{border-left:2px solid var(--line);padding-left:12px;font-weight:800;font-size:17px;color:var(--g);white-space:nowrap}
+.burger{display:none;font:inherit;font-weight:700;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+#menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+#menu>li{position:relative}
+#menu>li>a,#menu>li>button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;background:none;border:0;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+#menu>li>button::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.55}
+#menu>li:hover>a,#menu>li:hover>button,#menu>li.open>button{background:var(--gl);color:var(--g)}
+#menu>li.cur>a,#menu>li.cur>button{color:var(--g);box-shadow:inset 0 -3px 0 var(--g)}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:470px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--g);border-radius:0 0 14px 14px;box-shadow:0 22px 44px -22px rgba(0,0,0,.35);padding:18px 22px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;z-index:5}
+#menu>li:last-child .drop{left:auto;right:0;min-width:250px;grid-template-columns:1fr}
+#menu>li:hover .drop,#menu>li.open .drop{display:grid}
+.drop h4{font-size:13px;color:var(--g);margin-bottom:4px}
+.drop div{display:flex;flex-direction:column}
+.drop a{text-decoration:none;font-size:15px;padding:7px 0;border-bottom:1px solid #f1f5f2}
+.drop a:hover{color:var(--g)}
+.ticker{border-top:1px solid var(--line);font-size:14px;background:#fff;position:relative;z-index:1}
+.ticker .in{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:12px;min-height:38px}
+.ticker b{flex:none;background:var(--amber);color:#3d2c00;font-size:12px;padding:2px 10px;border-radius:999px}
+.tk{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk div{display:flex;gap:44px;width:max-content;animation:tk 70s linear infinite}
+.tk:hover div{animation-play-state:paused}
+.tk span{white-space:nowrap}.tk i{font-style:normal;color:var(--g);font-weight:600;margin-right:6px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--g);background:var(--gl);padding:5px 12px;border-radius:999px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#22b35e;box-shadow:0 0 0 4px rgba(34,179,94,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,179,94,0)}}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;margin:16px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--g);background:linear-gradient(transparent 62%,#fde9a8 62%)}
+.hero p{font-size:17px;color:var(--mute);max-width:46ch;margin:0 0 24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.nums strong{display:block;font-size:30px;font-weight:800;color:var(--g);line-height:1.1}
+.nums span{font-size:14px;color:var(--mute)}
+.shot{position:relative;padding:18px 18px 28px 0}
+.shot::before{content:"";position:absolute;inset:0 0 10px 30px;border-radius:26px;background:var(--gl);transform:rotate(2.5deg)}
+.shot img{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:22px;box-shadow:0 24px 50px -24px rgba(11,94,47,.55)}
+.float{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 16px 34px -14px rgba(0,0,0,.3);font-size:13px;line-height:1.35;max-width:230px;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:14px}
+.float small{color:var(--mute)}
+.f1{left:-22px;top:34px}.f2{right:-8px;bottom:0;animation-delay:-2.5s}
+.dot{display:inline-block;font-weight:700;font-size:12px;padding:1px 8px;border-radius:999px;margin-bottom:4px}
+.f1 .dot{background:#fde8e6;color:#b42318}.f2 .dot{background:var(--gl);color:var(--g)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.head h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+.head p{margin:6px 0 0;color:var(--mute)}
+.more{font-weight:600;color:var(--g);text-decoration:none;white-space:nowrap}
+.soft{background:linear-gradient(180deg,#fff,#f7fbf8 40%,#fff)}
+.opps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.opp{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.opp::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g)}
+.opp:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(11,94,47,.5)}
+.opp h3{font-size:18px}.opp p{margin:0;font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dl{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff4d6;color:#7a5200}
+.dl.hot{background:#fde8e6;color:#b42318}.dl.off{background:#eef0ef;color:#667}
+.tag{font-size:12px;font-weight:700;color:var(--g);background:var(--gl);padding:3px 10px;border-radius:999px}
+.bar{height:6px;border-radius:9px;background:#edf2ee;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.opp .btn{margin-top:auto;align-self:flex-start}
+.arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.arrows button:hover{border-color:var(--g);color:var(--g)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cat:hover{border-color:var(--g);transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(11,94,47,.55)}
+.ic{width:64px;height:64px;border-radius:18px;background:var(--gl);display:grid;place-items:center;flex:none}
+.cat h3{font-size:20px}.cat p{margin:0;color:var(--mute);font-size:15px}
+.cat .go{margin-top:auto;display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--g)}
+.cat .go span:last-child{transition:transform .2s}.cat:hover .go span:last-child{transform:translateX(4px)}
+.spot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;background:#fff;transition:box-shadow .2s}
+.spot:hover{box-shadow:0 24px 50px -30px rgba(11,94,47,.6)}
+.spot img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+.spot .bd{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.spot h3{font-size:clamp(22px,2.6vw,30px)}
+.spot p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.search{flex:0 1 280px}
+.search input{width:100%;font:inherit;font-size:16px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);min-height:42px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.post{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.post:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(11,94,47,.5)}
+.th{display:block;width:100%;aspect-ratio:16/9}
+.post .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{font-size:18px;font-weight:700}
+.post p{margin:0;color:var(--mute);font-size:14px}
+.meta{font-size:13px;color:var(--mute);margin-top:auto}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.side{display:flex;flex-direction:column;gap:20px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff}
+.panel h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.panel h3::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--g)}
+.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid #f0f4f1}
+.rank li:first-child{border-top:0}
+.rank li::before{content:counter(r);font-size:22px;font-weight:800;color:#b7d9c3;line-height:1.1}
+.rank li:nth-child(-n+3)::before{color:var(--g)}
+.rank a{text-decoration:none;font-weight:600;font-size:15px;line-height:1.35}.rank a:hover{color:var(--g)}
+.rank small{display:block;color:var(--mute);font-size:13px}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #f0f4f1;align-items:center}
+.ev:first-of-type{border-top:0}
+.day{border-radius:12px;text-align:center;line-height:1.1;padding:6px 0;background:var(--gl)}
+.day b{display:block;font-size:20px;color:var(--g)}.day small{font-size:12px;color:var(--mute)}
+.ev strong{font-size:15px;line-height:1.35;display:block}.ev span{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--g);cursor:pointer;font-weight:600}
+.tags button:hover{border-color:var(--g);background:var(--gl)}
+.share{border:1px solid var(--line);border-left:6px solid var(--g);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff}
+.share h2{font-size:clamp(24px,2.8vw,30px);font-weight:800}
+.share p{color:var(--mute);margin:8px 0 0}
+.nl{display:flex;flex-wrap:wrap;gap:10px}
+.nl input{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:#fff;min-height:46px;padding:0 16px;border:1.5px solid #cfe0d5;border-radius:999px}
+.nl input::placeholder{color:#7d8c83}
+.nl input:focus{border-color:var(--g)}
+.nlmsg{flex-basis:100%;font-size:14px;color:var(--g);display:none}
+.article{max-width:760px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--g);text-decoration:none}
+.article h1{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin:10px 0 12px}
+.article .th{border-radius:18px;margin:22px 0}
+.article p,.article ul{font-size:17px}
+.article h3{font-size:22px;margin:28px 0 8px}
+.like{font:inherit;font-weight:700;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer;margin-top:12px}
+.like[aria-pressed=true]{background:var(--g);color:#fff}
+.rel{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+.cathero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.cathero h1{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--g)}
+.cathero p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.modal{position:fixed;inset:0;background:rgba(10,30,18,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal.show{display:flex}
+.box{background:#fff;border-radius:18px;width:min(420px,100%);padding:26px;position:relative;border-top:5px solid var(--g);max-height:90vh;overflow:auto}
+.box h2{font-size:26px;color:var(--g)}
+.box p{margin:4px 0 12px;color:var(--mute);font-size:15px}
+.box label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.box input{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid #cfe0d5;border-radius:10px}
+.box .btn{width:100%;justify-content:center;margin-top:16px}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mute)}
+.switch{margin-top:12px;font-size:14px;text-align:center}
+.switch button{font:inherit;background:none;border:0;color:var(--g);font-weight:700;cursor:pointer;text-decoration:underline}
+.msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--gl);color:var(--g);display:none}
+footer{border-top:4px solid var(--g);background:#fff}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+footer h4{color:var(--g);margin-bottom:10px;font-size:16px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:var(--g)}
+footer p{margin:10px 0 0;color:var(--mute);max-width:44ch}
+footer small{display:block;margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1100px){.logo span{display:none}}
+@media(max-width:980px){.burger{display:block}#menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 18px 30px -20px rgba(0,0,0,.3)}#menu.show{display:flex}#menu>li:hover .drop{display:none}#menu>li.open .drop{display:grid}.drop{position:static;min-width:0;box-shadow:none;border:0;border-left:3px solid var(--g);border-radius:0;padding:4px 0 8px 14px;grid-template-columns:1fr}#menu>li:last-child .drop{min-width:0}
+.hero,.two,.share,.spot{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.f1{left:6px}}
+@media(max-width:600px){.util .note{display:none}.fgrid{grid-template-columns:1fr}.float{display:none}.nums{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="util"><div class="in"><span class="note">Dự án nhóm sinh viên Học viện Tài chính</span>
+  <button class="btn sm" type="button" data-open="login">Đăng nhập</button><button class="btn sm fill" type="button" data-open="signup">Đăng ký</button></div></div>
+ <div class="nav">
+  <a class="logo" href="#trang-chu"><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46"><span>Sinh viên Thực tiễn</span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+  <ul id="menu">
+   <li data-k="trang-chu"><a href="#trang-chu">Trang chủ</a></li>
+   <li data-k="hoc-thuat"><button type="button" aria-expanded="false">Học thuật &amp; NCKH</button><div class="drop">
+    <div><h4>Cuộc thi học thuật</h4><a href="#hoc-thuat">Olympic các môn học</a><a href="#hoc-thuat">Hackathon, cuộc thi sáng tạo</a><a href="#hoc-thuat">Cuộc thi giải quyết tình huống</a></div>
+    <div><h4>Nghiên cứu khoa học</h4><a href="#hoc-thuat">Đề tài NCKH sinh viên</a><a href="#hoc-thuat">Hội nghị, hội thảo khoa học</a><a href="#hoc-thuat">Tất cả bài viết học thuật</a></div></div></li>
+   <li data-k="clb-doan-hoi"><button type="button" aria-expanded="false">CLB &amp; Đoàn - Hội</button><div class="drop">
+    <div><h4>Câu lạc bộ</h4><a href="#clb-doan-hoi">CLB học thuật</a><a href="#clb-doan-hoi">CLB kỹ năng, ngoại ngữ</a><a href="#clb-doan-hoi">CLB văn nghệ, thể thao</a></div>
+    <div><h4>Đoàn - Hội</h4><a href="#clb-doan-hoi">Chiến dịch tình nguyện</a><a href="#clb-doan-hoi">Hiến máu nhân đạo</a><a href="#clb-doan-hoi">Sự kiện Đoàn - Hội</a></div></div></li>
+   <li data-k="kien-tap"><button type="button" aria-expanded="false">Kiến tập doanh nghiệp</button><div class="drop">
+    <div><h4>Kiến tập</h4><a href="#kien-tap">Ngân hàng, tài chính</a><a href="#kien-tap">Kế toán, kiểm toán</a><a href="#kien-tap">Doanh nghiệp sản xuất</a></div>
+    <div><h4>Tham quan doanh nghiệp</h4><a href="#kien-tap">Chuyến tham quan thực tế</a><a href="#kien-tap">Gặp gỡ chuyên gia</a><a href="#kien-tap">Chia sẻ trải nghiệm</a></div></div></li>
+   <li data-k="gioi-thieu"><button type="button" aria-expanded="false">Giới thiệu</button><div class="drop">
+    <div><h4>Về dự án</h4><a href="#bai-viet">Bài viết mới nhất</a><a href="#co-hoi">Cơ hội đang mở</a><a href="#lien-he">Liên hệ nhóm thực hiện</a></div></div></li>
+  </ul>
+ </div>
+ <div class="ticker" aria-label="Hoạt động mới"><div class="in"><b>Mới</b><div class="tk"><div id="tk"></div></div></div></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="band" id="lien-he"><div class="wrap">
+ <div class="fgrid">
+  <div><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46" style="height:46px;width:auto"><p>Nơi chia sẻ câu chuyện, kinh nghiệm và thành quả từ các hoạt động thực tiễn của sinh viên: học thuật, phong trào và trải nghiệm doanh nghiệp.</p></div>
+  <div><h4>Chuyên mục</h4><a href="#hoc-thuat">Cuộc thi học thuật &amp; NCKH</a><a href="#clb-doan-hoi">CLB &amp; Hoạt động Đoàn - Hội</a><a href="#kien-tap">Kiến tập, tham quan doanh nghiệp</a></div>
+  <div><h4>Liên hệ</h4><span>Email: lienhe@vidu.edu.vn</span><br><span>Văn phòng Đoàn - Hội, Tòa A</span></div>
+ </div>
+ <small>© 2026 Sinh viên Thực tiễn · Dự án của nhóm sinh viên, không phải website chính thức của Học viện Tài chính. Logo và ảnh khuôn viên lấy từ hvtc.edu.vn. Bài viết, số liệu và sự kiện hiện là nội dung mẫu.</small>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+ <button class="x" type="button" data-close aria-label="Đóng">×</button>
+ <form data-form="login"><h2 id="mt">Đăng nhập</h2><p>Chào mừng bạn quay lại.</p>
+  <label for="l-email">Email</label><input id="l-email" type="email" autocomplete="email" required>
+  <label for="l-pass">Mật khẩu</label><input id="l-pass" type="password" autocomplete="current-password" required>
+  <button class="btn fill" type="submit">Đăng nhập</button>
+  <div class="switch">Chưa có tài khoản? <button type="button" data-open="signup">Đăng ký</button></div></form>
+ <form data-form="signup" hidden><h2>Đăng ký</h2><p>Tạo tài khoản để đăng ký hoạt động và gửi bài viết.</p>
+  <label for="s-name">Họ và tên</label><input id="s-name" type="text" autocomplete="name" required>
+  <label for="s-id">Mã sinh viên</label><input id="s-id" type="text" inputmode="numeric">
+  <label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required>
+  <label for="s-pass">Mật khẩu</label><input id="s-pass" type="password" autocomplete="new-password" minlength="6" required>
+  <button class="btn fill" type="submit">Tạo tài khoản</button>
+  <div class="switch">Đã có tài khoản? <button type="button" data-open="login">Đăng nhập</button></div></form>
+ <div class="msg" id="msg">Chức năng đăng nhập, đăng ký đang được xây dựng. Thông tin bạn nhập chưa được lưu.</div>
+</div></div>
+
+<script>
+{
+const CATS={
+ 'hoc-thuat':{name:'Cuộc thi học thuật & NCKH',short:'Học thuật & NCKH',desc:'Olympic, hackathon, đề tài nghiên cứu khoa học và hội nghị sinh viên.'},
+ 'clb-doan-hoi':{name:'CLB & Hoạt động Đoàn - Hội',short:'CLB & Đoàn - Hội',desc:'Câu lạc bộ học thuật, tình nguyện, văn nghệ và phong trào Đoàn - Hội.'},
+ 'kien-tap':{name:'Kiến tập, tham quan doanh nghiệp',short:'Kiến tập',desc:'Chuyến đi thực tế, kiến tập tại doanh nghiệp và gặp gỡ chuyên gia.'}
+};
+const P=[
+ {id:'olympic-kinh-te-2026',cat:'hoc-thuat',t:'Đội tuyển khoa giành giải Nhì Olympic Kinh tế lượng toàn quốc',s:'Sau ba tháng ôn luyện, bốn sinh viên năm ba đã mang về giải Nhì cùng kinh nghiệm quý cho các khóa sau.',d:'12/11/2026',a:'Ban Truyền thông',v:2140},
+ {id:'de-tai-nckh-nong-nghiep',cat:'hoc-thuat',t:'Đề tài NCKH về ứng dụng AI trong nông nghiệp được chọn dự hội nghị',s:'Nhóm sinh viên chia sẻ hành trình từ ý tưởng, khảo sát thực địa đến bản báo cáo hoàn chỉnh.',d:'03/11/2026',a:'Nhóm NCKH K48',v:980},
+ {id:'hackathon-48-gio',cat:'hoc-thuat',t:'48 giờ không ngủ tại Hackathon Sinh viên Sáng tạo',s:'Những bài học về làm việc nhóm, chia việc và thuyết trình trước ban giám khảo.',d:'20/10/2026',a:'CLB Lập trình',v:1530},
+ {id:'mua-he-xanh-2026',cat:'clb-doan-hoi',t:'Mùa hè xanh 2026: 30 ngày cùng bà con vùng cao',s:'Chiến dịch tình nguyện xây lớp học, dạy chữ và tổ chức sân chơi cho thiếu nhi.',d:'28/08/2026',a:'Đoàn Thanh niên',v:3260},
+ {id:'clb-tieng-anh-10-nam',cat:'clb-doan-hoi',t:'CLB Tiếng Anh tròn 10 năm: nơi rèn kỹ năng nói trước đám đông',s:'Các thế hệ thành viên kể lại những buổi sinh hoạt đáng nhớ và cơ hội đã mở ra.',d:'15/10/2026',a:'CLB Tiếng Anh',v:870},
+ {id:'hien-mau-nhan-dao',cat:'clb-doan-hoi',t:'Ngày hội Hiến máu nhân đạo thu về hơn 400 đơn vị máu',s:'Hội Sinh viên phối hợp cùng bệnh viện tổ chức ngày hội với sự tham gia của nhiều khoa.',d:'05/12/2026',a:'Hội Sinh viên',v:1210},
+ {id:'tham-quan-nha-may-sua',cat:'kien-tap',t:'Một ngày tại nhà máy sữa: từ dây chuyền đến quản trị chất lượng',s:'Sinh viên được tận mắt quan sát quy trình sản xuất và trao đổi cùng kỹ sư vận hành.',d:'25/11/2026',a:'Khoa Quản trị',v:1460},
+ {id:'kien-tap-ngan-hang',cat:'kien-tap',t:'Kiến tập hai tuần tại ngân hàng: điều không có trong giáo trình',s:'Ghi chép của một sinh viên năm hai về công việc giao dịch viên và văn hóa doanh nghiệp.',d:'10/11/2026',a:'Sinh viên K49',v:2580},
+ {id:'cong-ty-cong-nghe',cat:'kien-tap',t:'Tham quan công ty công nghệ: gặp gỡ các kỹ sư phần mềm trẻ',s:'Buổi giao lưu giúp sinh viên hiểu rõ yêu cầu tuyển dụng và lộ trình nghề nghiệp.',d:'30/09/2026',a:'Khoa CNTT',v:760}
+];
+const today=new Date();today.setHours(0,0,0,0);
+const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const OPP=[
+ {t:'Olympic Kinh tế lượng 2027',k:'Cuộc thi',s:'Mở đăng ký vòng loại cấp trường cho sinh viên mọi khóa.',d:addD(3),slot:60,got:51},
+ {t:'Tuyển thành viên CLB Tiếng Anh khóa mới',k:'CLB tuyển thành viên',s:'Phỏng vấn trực tiếp, không yêu cầu chứng chỉ.',d:addD(6),slot:40,got:22},
+ {t:'Đợt kiến tập tại ngân hàng thương mại',k:'Kiến tập',s:'Dành cho sinh viên năm hai, năm ba khối Ngân hàng.',d:addD(10),slot:30,got:12},
+ {t:'Gọi đề tài NCKH sinh viên năm học mới',k:'NCKH',s:'Nộp thuyết minh đề tài theo nhóm 3 đến 5 người.',d:addD(18),slot:50,got:9},
+ {t:'Chiến dịch Xuân tình nguyện',k:'Tình nguyện',s:'Đoàn Thanh niên tuyển tình nguyện viên dịp Tết.',d:addD(24),slot:80,got:35}
+];
+const EVENTS=[
+ {t:'Hội thảo: Viết đề tài NCKH từ con số 0',w:'Hội trường lớn, 14:00',d:addD(2)},
+ {t:'Ngày hội CLB chào tân sinh viên',w:'Sân trường, 8:00',d:addD(5)},
+ {t:'Tham quan công ty kiểm toán',w:'Tập trung cổng chính, 7:30',d:addD(9)},
+ {t:'Chung kết Hackathon Sinh viên Sáng tạo',w:'Phòng hội thảo tầng 5, 13:30',d:addD(14)}
+];
+const TICK=['Ban Truyền thông vừa đăng bài về Olympic Kinh tế lượng','CLB Tiếng Anh mở đơn tuyển thành viên khóa mới','Đoàn Thanh niên công bố danh sách Mùa hè xanh','Khoa Quản trị chia sẻ ảnh chuyến tham quan nhà máy','Nhóm NCKH K48 được chọn báo cáo tại hội nghị','Hội Sinh viên cảm ơn hơn 400 bạn đã hiến máu'];
+const TAGS=['Olympic','NCKH','Hackathon','Mùa hè xanh','Hiến máu','CLB','Ngân hàng','Kiến tập'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtV=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+'k':String(n);
+const left=d=>Math.round((d-today)/864e5);
+const dlTag=d=>{const n=left(d);return n<0?'<span class="dl off">Đã đóng</span>':n===0?'<span class="dl hot">Hết hạn hôm nay</span>':n<=3?`<span class="dl hot">Còn ${n} ngày</span>`:`<span class="dl">Còn ${n} ngày</span>`};
+const vn=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+let likes={};try{likes=JSON.parse(localStorage.getItem('sv-likes')||'{}')}catch(e){}
+const G='#0f7a3d';
+const ICON={
+ 'hoc-thuat':c=>`<path d="M14 18h36v6c0 12-8 20-18 20S14 36 14 24z" fill="${c}"/><path d="M14 22H6c0 8 4 12 10 12M50 22h8c0 8-4 12-10 12" fill="none" stroke="${c}" stroke-width="4"/><rect x="28" y="44" width="8" height="8" fill="${c}"/><rect x="20" y="52" width="24" height="7" rx="2" fill="${c}"/><path d="M32 22l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" fill="#f5b81c"/>`,
+ 'clb-doan-hoi':c=>`<rect x="12" y="8" width="4" height="50" fill="${c}"/><path d="M16 10h34l-6 10 6 10H16z" fill="${c}"/><path d="M31 14l2 5h5l-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3h5z" fill="#f5b81c"/>`,
+ 'kien-tap':c=>`<path d="M6 56V30l14 8v-8l14 8v-8l14 8V14h10v42z" fill="${c}"/><rect x="14" y="44" width="6" height="6" fill="#f5b81c"/><rect x="28" y="44" width="6" height="6" fill="#fff"/><rect x="42" y="44" width="6" height="6" fill="#fff"/>`
+};
+const icon=(k,sz)=>`<svg viewBox="0 0 64 64" width="${sz||40}" height="${sz||40}" aria-hidden="true">${ICON[k](G)}</svg>`;
+const BG={'hoc-thuat':['#eef7f1','#d6eedd'],'clb-doan-hoi':['#f3f9ec','#e0f0cf'],'kien-tap':['#edf6f4','#d3ebe5']};
+const thumb=p=>{const [a,b]=BG[p.cat];return `<svg class="th" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ảnh minh họa chuyên mục ${esc(CATS[p.cat].short)}"><rect width="320" height="180" fill="${a}"/><circle cx="270" cy="30" r="80" fill="${b}"/><circle cx="40" cy="175" r="55" fill="${b}"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${20+i*40}" cy="${i%2?150:30}" r="3" fill="#bfe0ca"/>`).join('')}<circle cx="162" cy="92" r="46" fill="#fff"/><g transform="translate(130 60)">${ICON[p.cat](G)}</g></svg>`};
+const card=(p,anim)=>`<a class="post${anim?' rv':''}" href="#bai-${p.id}">${thumb(p)}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[p.cat].short)}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><span class="meta">${esc(p.d)} · ${esc(p.a)} · ${fmtV(p.v)} lượt xem</span></div></a>`;
+const app=document.getElementById('app');
+let state={q:'',cat:'all',lock:false};
+const listHTML=()=>{
+ const q=state.q.trim().toLowerCase();
+ const xs=P.filter(p=>(state.cat==='all'||p.cat===state.cat)&&(!q||(p.t+' '+p.s).toLowerCase().includes(q)));
+ return xs.length?xs.map(p=>card(p)).join(''):`<div class="empty">Không tìm thấy bài viết phù hợp. Thử từ khóa khác nhé.</div>`;
+};
+const chips=()=>[['all','Tất cả'],...Object.entries(CATS).map(([k,c])=>[k,c.short])].map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${state.cat===k}">${esc(n)}</button>`).join('');
+const listBlock=()=>`<div class="tools">${state.lock?'<span></span>':`<div class="chips" id="chips">${chips()}</div>`}<label class="search"><span style="position:absolute;left:-9999px">Tìm bài viết</span><input id="q" type="search" placeholder="Tìm bài viết…" value="${esc(state.q)}"></label></div><div class="grid" id="list">${listHTML()}</div>`;
+const nextOpp=OPP.filter(o=>left(o.d)>=0).sort((a,b)=>a.d-b.d)[0];
+const nextEv=EVENTS[0];
+const top=[...P].sort((a,b)=>b.v-a.v);
+const openCount=OPP.filter(o=>left(o.d)>=0).length;
+
+const home=()=>{
+ app.innerHTML=`
+ <section class="band"><div class="wrap hero">
+  <div><span class="pill">${openCount} cơ hội đang mở đăng ký</span>
+   <h1>Học ngoài giảng đường, <em>lớn lên</em> từ thực tiễn</h1>
+   <p>Câu chuyện của sinh viên Học viện Tài chính từ các cuộc thi học thuật, câu lạc bộ, phong trào Đoàn - Hội và những chuyến đi thực tế tại doanh nghiệp.</p>
+   <div class="acts"><a class="btn fill" href="#bai-viet">Đọc bài mới nhất</a><a class="btn" href="#co-hoi">Xem cơ hội</a></div>
+   <div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết</span></div><div><strong data-n="42">0</strong><span>câu lạc bộ</span></div><div><strong data-n="25">0</strong><span>doanh nghiệp đối tác</span></div></div></div>
+  <div class="shot"><img src="assets/hero.webp" alt="Đài phun nước chữ AOF trong khuôn viên Học viện Tài chính" width="500" height="300">
+   ${nextOpp?`<div class="float f1"><span class="dot">Sắp hết hạn</span><b>${esc(nextOpp.t)}</b><small>Hạn ${vn(nextOpp.d)}</small></div>`:''}
+   <div class="float f2"><span class="dot">Sự kiện tiếp theo</span><b>${esc(nextEv.t)}</b><small>${vn(nextEv.d)} · ${esc(nextEv.w)}</small></div></div>
+ </div></section>
+
+ <section class="band soft" id="co-hoi" style="padding-top:8px"><div class="wrap">
+  <div class="head rv"><div><h2>Cơ hội đang mở</h2><p>Cuộc thi, tuyển thành viên CLB và đợt kiến tập đang nhận đăng ký.</p></div><div class="arrows"><button type="button" data-sc="-1" aria-label="Xem thẻ trước">‹</button><button type="button" data-sc="1" aria-label="Xem thẻ sau">›</button></div></div>
+  <div class="opps" id="opps">${OPP.map(o=>`<div class="opp"><div class="row">${dlTag(o.d)}<span class="tag">${esc(o.k)}</span></div><h3>${esc(o.t)}</h3><p>${esc(o.s)}</p><p>Hạn đăng ký: <strong style="color:var(--ink)">${vn(o.d)}</strong></p><div class="bar"><i style="width:${Math.round(o.got/o.slot*100)}%"></i></div><p>${o.got}/${o.slot} bạn đã đăng ký</p><button class="btn sm fill" type="button" data-open="signup">Đăng ký tham gia</button></div>`).join('')}</div>
+ </div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="head rv"><div><h2>Ba chuyên mục</h2><p>Chọn lĩnh vực bạn quan tâm.</p></div></div>
+  <div class="cats">${Object.entries(CATS).map(([k,c])=>`<a class="cat rv" href="#${k}"><div class="ic">${icon(k,40)}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="go"><span>${P.filter(p=>p.cat===k).length} bài viết</span><span>→</span></div></a>`).join('')}</div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><h2>Tiêu điểm</h2><p>Bài viết được đọc nhiều nhất.</p></div></div>
+  <a class="spot rv" href="#bai-${top[0].id}"><img src="assets/hero.webp" alt="Khuôn viên Học viện Tài chính" width="500" height="300"><div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[top[0].cat].short)}</span><h3>${esc(top[0].t)}</h3><p>${esc(top[0].s)}</p><span class="meta">${esc(top[0].d)} · ${esc(top[0].a)} · ${fmtV(top[0].v)} lượt xem</span><span class="more">Đọc bài →</span></div></a>
+ </div></section>
+
+ <section class="band soft" id="bai-viet"><div class="wrap two">
+  <div><div class="head rv"><div><h2>Bài viết mới</h2></div></div>${listBlock()}<p class="note">Nội dung hiện là bản mẫu, sẽ được thay bằng bài viết thật.</p></div>
+  <aside class="side">
+   <div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${fmtV(p.v)} lượt xem</small></div></li>`).join('')}</ol></div>
+   <div class="panel rv"><h3>Sự kiện sắp diễn ra</h3>${EVENTS.map(e=>`<div class="ev"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><strong>${esc(e.t)}</strong><span>${esc(e.w)}</span></div></div>`).join('')}</div>
+   <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
+  </aside></div></section>
+
+ <section class="band"><div class="wrap share rv"><div><h2>Bạn có câu chuyện muốn chia sẻ?</h2><p>Gửi bài viết về cuộc thi, CLB hay chuyến kiến tập của bạn, hoặc nhận bản tin hoạt động mới mỗi tuần.</p></div>
+  <form class="nl" id="nl"><label for="nl-e" style="position:absolute;left:-9999px">Email nhận bản tin</label><input id="nl-e" type="email" placeholder="Nhập email của bạn" required><button class="btn fill" type="submit">Nhận bản tin</button><button class="btn" type="button" data-open="signup">Gửi bài viết</button><span class="nlmsg" id="nlmsg">Cảm ơn bạn! Chức năng gửi bản tin đang được xây dựng nên email chưa được lưu.</span></form></div></section>`;
+ bind();homeExtras();
+};
+function homeExtras(){
+ document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const st=Math.max(1,Math.ceil(n/30));const t=setInterval(()=>{i=Math.min(n,i+st);el.textContent=i;if(i>=n)clearInterval(t)},35)});
+ const op=document.getElementById('opps');
+ document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>op.scrollBy({left:+b.dataset.sc*op.clientWidth*0.8,behavior:'smooth'})));
+ document.getElementById('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const q=document.getElementById('q');q.value=b.dataset.tag;state.q=b.dataset.tag;state.cat='all';document.getElementById('chips').innerHTML=chips();document.getElementById('list').innerHTML=listHTML();q.scrollIntoView({block:'center',behavior:'smooth'})});
+ document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlmsg').style.display='block'});
+}
+const catPage=k=>{
+ const c=CATS[k];state.cat=k;state.lock=true;
+ app.innerHTML=`<section class="band" style="border-bottom:1px solid var(--line)"><div class="wrap cathero"><div class="ic" style="width:84px;height:84px">${icon(k,56)}</div><div><h1>${esc(c.name)}</h1><p>${esc(c.desc)}</p></div></div></section>
+ <section class="band"><div class="wrap">${listBlock()}<p class="note">Nội dung hiện là bản mẫu.</p></div></section>`;
+ bind();
+};
+const article=id=>{
+ const p=P.find(x=>x.id===id);if(!p){location.hash='trang-chu';return}
+ const c=CATS[p.cat],rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id);
+ app.innerHTML=`<section class="band"><div class="article">
+  <a class="back" href="#${p.cat}">← ${esc(c.name)}</a>
+  <h1>${esc(p.t)}</h1><span class="meta">${esc(p.d)} · ${esc(p.a)} · ${fmtV(p.v)} lượt xem</span><br>
+  <button class="like" type="button" id="like" aria-pressed="${!!likes[p.id]}">${likes[p.id]?'Đã thích':'Thích bài viết'}</button>
+  ${thumb(p)}
+  <p><strong>${esc(p.s)}</strong></p>
+  <p>Đây là đoạn văn mẫu cho bài viết. Phần này sẽ kể về bối cảnh của hoạt động: thời gian, địa điểm, đơn vị tổ chức và những sinh viên tham gia. Nội dung thật sẽ được cập nhật khi có bài viết chính thức.</p>
+  <h3>Diễn biến hoạt động</h3>
+  <p>Mô tả các giai đoạn chính, những thử thách gặp phải và cách các bạn sinh viên vượt qua. Có thể kèm hình ảnh, trích dẫn lời chia sẻ của người tham gia.</p>
+  <h3>Bài học rút ra</h3>
+  <ul><li>Kỹ năng làm việc nhóm và phân chia công việc.</li><li>Kết nối kiến thức trên lớp với thực tế.</li><li>Mở rộng mối quan hệ với thầy cô, bạn bè và doanh nghiệp.</li></ul>
+  <p class="note">Bài viết mẫu, nội dung minh họa.</p>
+  ${rel.length?`<div class="rel"><h2 style="font-size:24px;margin-bottom:16px">Cùng chuyên mục</h2><div class="grid">${rel.map(x=>card(x)).join('')}</div></div>`:''}
+ </div></section>`;
+ const lk=document.getElementById('like');
+ lk.addEventListener('click',()=>{likes[p.id]=!likes[p.id];lk.setAttribute('aria-pressed',likes[p.id]);lk.textContent=likes[p.id]?'Đã thích':'Thích bài viết';try{localStorage.setItem('sv-likes',JSON.stringify(likes))}catch(e){}});
+};
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+function bind(){
+ const q=document.getElementById('q'),list=document.getElementById('list'),ch=document.getElementById('chips');
+ if(q)q.addEventListener('input',()=>{state.q=q.value;list.innerHTML=listHTML()});
+ if(ch)ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;ch.innerHTML=chips();list.innerHTML=listHTML()});
+ reveal();
+}
+const menu=document.getElementById('menu'),burger=document.getElementById('burger'),modal=document.getElementById('modal'),msg=document.getElementById('msg');
+function route(){
+ const h=location.hash.slice(1)||'trang-chu';
+ state.lock=false;
+ const isPost=h.startsWith('bai-')&&h!=='bai-viet';
+ if(CATS[h]){catPage(h);window.scrollTo(0,0)}
+ else if(isPost){article(h.slice(4));window.scrollTo(0,0)}
+ else{if(h==='trang-chu'){state.cat='all';state.q=''}home();const t=document.getElementById(h);if(t&&h!=='trang-chu')t.scrollIntoView();else window.scrollTo(0,0)}
+ const cur=CATS[h]?h:isPost?(P.find(p=>'bai-'+p.id===h)||{}).cat:'trang-chu';
+ menu.querySelectorAll(':scope>li').forEach(li=>{li.classList.toggle('cur',li.dataset.k===cur);li.classList.remove('open')});
+ menu.classList.remove('show');burger.setAttribute('aria-expanded','false');
+}
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('show');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{
+ if(e.target.closest('a')){menu.classList.remove('show');menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'));return}
+ const b=e.target.closest('li>button');if(!b)return;
+ const li=b.parentElement,o=!li.classList.contains('open');
+ menu.querySelectorAll('li.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
+ li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+});
+const openForm=k=>{msg.style.display='none';document.querySelectorAll('[data-form]').forEach(f=>f.hidden=f.dataset.form!==k);modal.classList.add('show');setTimeout(()=>{const i=modal.querySelector('form:not([hidden]) input');if(i)i.focus()},30)};
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#menu'))menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'));
+ const o=e.target.closest('[data-open]');if(o){openForm(o.dataset.open);return}
+ if(e.target.closest('[data-close]')||e.target===modal)modal.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show');menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'))}});
+document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();msg.style.display='block'}));
+{const mins=[2,5,9,14,21,33];const one=TICK.map((t,i)=>`<span><i>${mins[i]} phút trước</i>${esc(t)}</span>`).join('');document.getElementById('tk').innerHTML=one+one}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
