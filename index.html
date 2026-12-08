@@ -54,10 +54,10 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-top:4px solid var
 .ticker .in{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:12px;min-height:38px}
 .ticker b{flex:none;background:var(--amber);color:#3d2c00;font-size:12px;padding:2px 10px;border-radius:999px}
 .tk{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.tk div{display:flex;gap:44px;width:max-content;animation:tk 70s linear infinite}
+.tk div{display:flex;gap:56px;width:max-content;padding-left:100%;animation:tk 55s linear infinite;will-change:transform}
 .tk:hover div{animation-play-state:paused}
 .tk span{white-space:nowrap}.tk i{font-style:normal;color:var(--g);font-weight:600;margin-right:6px}
-@keyframes tk{to{transform:translateX(-50%)}}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--g);background:var(--gl);padding:5px 12px;border-radius:999px}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#22b35e;box-shadow:0 0 0 4px rgba(34,179,94,.18);animation:pulse 2s infinite}
@@ -191,12 +191,39 @@ footer small{display:block;margin-top:28px;border-top:1px solid var(--line);padd
 @media(max-width:980px){.burger{display:block}#menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 18px 30px -20px rgba(0,0,0,.3)}#menu.show{display:flex}#menu>li:hover .drop{display:none}#menu>li.open .drop{display:grid}.drop{position:static;min-width:0;box-shadow:none;border:0;border-left:3px solid var(--g);border-radius:0;padding:4px 0 8px 14px;grid-template-columns:1fr}#menu>li:last-child .drop{min-width:0}
 .hero,.two,.share,.spot{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.f1{left:6px}}
 @media(max-width:600px){.util .note{display:none}.fgrid{grid-template-columns:1fr}.float{display:none}.nums{gap:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rv{opacity:1;transform:none}}
+/* animations for interactions */
+.btn,.chips button,.tags button,.like,.arrows button{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn:active,.chips button:active,.tags button:active{transform:scale(.96)}
+.modal.show{animation:fadeIn .25s ease}
+.modal.show .box{animation:popIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+#menu>li:hover .drop,#menu>li.open .drop{animation:dropIn .22s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}}
+#app.swap{animation:pageIn .45s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}}
+#list .post{animation:cardIn .45s ease both}
+#list .post:nth-child(2){animation-delay:.05s}#list .post:nth-child(3){animation-delay:.1s}#list .post:nth-child(4){animation-delay:.15s}#list .post:nth-child(5){animation-delay:.2s}#list .post:nth-child(n+6){animation-delay:.25s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.like.pop{animation:likePop .45s ease}
+@keyframes likePop{40%{transform:scale(1.18)}}
+.plus{position:absolute;right:12px;top:-4px;font-weight:800;color:var(--g);animation:plus .8s ease-out forwards;pointer-events:none}
+@keyframes plus{to{transform:translateY(-26px);opacity:0}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#fff;color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:14px;padding:12px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);z-index:40;font-size:15px;max-width:min(92vw,440px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{transform:translate(-50%,0)}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(11,94,47,.7);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .3s,transform .3s;z-index:20;pointer-events:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--g2)}
+header.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
+.stat-live{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-weight:600;color:var(--g)}
+.stat-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22b35e;animation:pulse 2s infinite}
 </style>
 </head>
 <body>
 <header>
- <div class="util"><div class="in"><span class="note">Dự án nhóm sinh viên Học viện Tài chính</span>
+ <div class="util"><div class="in"><span class="note">Dự án nhóm sinh viên Học viện Tài chính</span><span class="stat-live" id="visits" hidden></span>
   <button class="btn sm" type="button" data-open="login">Đăng nhập</button><button class="btn sm fill" type="button" data-open="signup">Đăng ký</button></div></div>
  <div class="nav">
   <a class="logo" href="#trang-chu"><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46"><span>Sinh viên Thực tiễn</span></a>
@@ -247,6 +274,8 @@ footer small{display:block;margin-top:28px;border-top:1px solid var(--line);padd
  <div class="msg" id="msg">Chức năng đăng nhập, đăng ký đang được xây dựng. Thông tin bạn nhập chưa được lưu.</div>
 </div></div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
 <script>
 {
 const CATS={
@@ -357,7 +386,7 @@ function homeExtras(){
  const op=document.getElementById('opps');
  document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>op.scrollBy({left:+b.dataset.sc*op.clientWidth*0.8,behavior:'smooth'})));
  document.getElementById('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const q=document.getElementById('q');q.value=b.dataset.tag;state.q=b.dataset.tag;state.cat='all';document.getElementById('chips').innerHTML=chips();document.getElementById('list').innerHTML=listHTML();q.scrollIntoView({block:'center',behavior:'smooth'})});
- document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlmsg').style.display='block'});
+ document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlmsg').style.display='block';toast('Cảm ơn bạn đã đăng ký nhận bản tin!')});
 }
 const catPage=k=>{
  const c=CATS[k];state.cat=k;state.lock=true;
@@ -383,7 +412,7 @@ const article=id=>{
   ${rel.length?`<div class="rel"><h2 style="font-size:24px;margin-bottom:16px">Cùng chuyên mục</h2><div class="grid">${rel.map(x=>card(x)).join('')}</div></div>`:''}
  </div></section>`;
  const lk=document.getElementById('like');
- lk.addEventListener('click',()=>{likes[p.id]=!likes[p.id];lk.setAttribute('aria-pressed',likes[p.id]);lk.textContent=likes[p.id]?'Đã thích':'Thích bài viết';try{localStorage.setItem('sv-likes',JSON.stringify(likes))}catch(e){}});
+ lk.addEventListener('click',()=>{likes[p.id]=!likes[p.id];lk.classList.remove('pop');void lk.offsetWidth;lk.classList.add('pop');if(likes[p.id])setTimeout(()=>{const pl=document.createElement('span');pl.className='plus';pl.textContent='+1';lk.appendChild(pl);setTimeout(()=>pl.remove(),850)},0);lk.setAttribute('aria-pressed',likes[p.id]);lk.textContent=likes[p.id]?'Đã thích':'Thích bài viết';try{localStorage.setItem('sv-likes',JSON.stringify(likes))}catch(e){}});
 };
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
@@ -420,8 +449,15 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]')||e.target===modal)modal.classList.remove('show');
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show');menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'))}});
-document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();msg.style.display='block'}));
-{const mins=[2,5,9,14,21,33];const one=TICK.map((t,i)=>`<span><i>${mins[i]} phút trước</i>${esc(t)}</span>`).join('');document.getElementById('tk').innerHTML=one+one}
+document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();msg.style.display='block';toast('Đã nhận thông tin. Chức năng tài khoản đang được xây dựng.')}));
+{const mins=[2,5,9,14,21,33];document.getElementById('tk').innerHTML=TICK.map((t,i)=>`<span><i>${mins[i]} phút trước</i>${esc(t)}</span>`).join('')}
+const toastEl=document.getElementById('toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chips button,.tags button,.like,.arrows button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+const totop=document.getElementById('totop'),hdr=document.querySelector('header');
+addEventListener('scroll',()=>{const y=scrollY;totop.classList.toggle('on',y>600);hdr.classList.toggle('scrolled',y>10)},{passive:true});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('hashchange',()=>{app.classList.remove('swap');void app.offsetWidth;app.classList.add('swap')});
 window.addEventListener('hashchange',route);
 route();
 }
