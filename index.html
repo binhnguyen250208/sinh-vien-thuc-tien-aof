@@ -218,6 +218,7 @@ footer small{display:block;margin-top:28px;border-top:1px solid var(--line);padd
 .totop:hover{background:var(--g2)}
 header.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
 .stat-live{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-weight:600;color:var(--g)}
+.stat-live.bump{animation:bump .6s ease}@keyframes bump{40%{transform:scale(1.15)}}
 .stat-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22b35e;animation:pulse 2s infinite}
 </style>
 </head>
@@ -348,7 +349,7 @@ const home=()=>{
    <h1>Học ngoài giảng đường, <em>lớn lên</em> từ thực tiễn</h1>
    <p>Câu chuyện của sinh viên Học viện Tài chính từ các cuộc thi học thuật, câu lạc bộ, phong trào Đoàn - Hội và những chuyến đi thực tế tại doanh nghiệp.</p>
    <div class="acts"><a class="btn fill" href="#bai-viet">Đọc bài mới nhất</a><a class="btn" href="#co-hoi">Xem cơ hội</a></div>
-   <div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết</span></div><div><strong data-n="42">0</strong><span>câu lạc bộ</span></div><div><strong data-n="25">0</strong><span>doanh nghiệp đối tác</span></div></div></div>
+   <div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết</span></div><div><strong data-n="42">0</strong><span>câu lạc bộ</span></div><div><strong data-n="25">0</strong><span>doanh nghiệp đối tác</span></div><div><strong class="vnum">…</strong><span>lượt truy cập</span></div></div></div>
   <div class="shot"><img src="assets/hero.webp" alt="Đài phun nước chữ AOF trong khuôn viên Học viện Tài chính" width="500" height="300">
    ${nextOpp?`<div class="float f1"><span class="dot">Sắp hết hạn</span><b>${esc(nextOpp.t)}</b><small>Hạn ${vn(nextOpp.d)}</small></div>`:''}
    <div class="float f2"><span class="dot">Sự kiện tiếp theo</span><b>${esc(nextEv.t)}</b><small>${vn(nextEv.d)} · ${esc(nextEv.w)}</small></div></div>
@@ -451,6 +452,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show');menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'))}});
 document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();msg.style.display='block';toast('Đã nhận thông tin. Chức năng tài khoản đang được xây dựng.')}));
 {const mins=[2,5,9,14,21,33];document.getElementById('tk').innerHTML=TICK.map((t,i)=>`<span><i>${mins[i]} phút trước</i>${esc(t)}</span>`).join('')}
+const CK='svtt-aof-hvtc-visits',CAPI='https://countapi.mileshilliard.com/api/v1/';let visits=null;
+const showVisits=n=>{const el=document.getElementById('visits');const txt=Number(n).toLocaleString('vi-VN');el.hidden=false;if(visits!==null&&n!==visits){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}el.textContent=txt+' lượt truy cập';document.querySelectorAll('.vnum').forEach(v=>v.textContent=txt);visits=n};
+const getVisits=async hit=>{try{const r=await fetch(CAPI+(hit?'hit/':'get/')+CK);if(!r.ok)return;const j=await r.json();const n=parseInt(j.value,10);if(!isNaN(n))showVisits(n)}catch(e){}};
+{let first=true;try{first=!sessionStorage.getItem('svtt-seen');sessionStorage.setItem('svtt-seen','1')}catch(e){}
+ getVisits(first&&/github\.io$/.test(location.hostname));setInterval(()=>getVisits(false),30000)}
+window.addEventListener('hashchange',()=>setTimeout(()=>{if(visits!==null)document.querySelectorAll('.vnum').forEach(v=>v.textContent=Number(visits).toLocaleString('vi-VN'))},0));
 const toastEl=document.getElementById('toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chips button,.tags button,.like,.arrows button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
