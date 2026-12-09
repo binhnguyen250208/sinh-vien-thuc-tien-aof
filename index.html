@@ -178,6 +178,10 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-top:4px solid var
 .switch{margin-top:12px;font-size:14px;text-align:center}
 .switch button{font:inherit;background:none;border:0;color:var(--g);font-weight:700;cursor:pointer;text-decoration:underline}
 .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--gl);color:var(--g);display:none}
+.msg.err{background:#fdecec;color:#b42318}
+.link{font:inherit;font-size:13px;background:none;border:0;color:var(--g);cursor:pointer;text-decoration:underline;padding:0;margin-top:6px}
+.who{font-size:13px;font-weight:700;color:var(--g2);margin-right:4px}
+button[disabled]{opacity:.6;cursor:wait}
 footer{border-top:4px solid var(--g);background:#fff}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
 footer h4{color:var(--g);margin-bottom:10px;font-size:16px}
@@ -225,7 +229,7 @@ header.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
 <body>
 <header>
  <div class="util"><div class="in"><span class="note">Dự án nhóm sinh viên Học viện Tài chính</span><span class="stat-live" id="visits" hidden></span>
-  <button class="btn sm" type="button" data-open="login">Đăng nhập</button><button class="btn sm fill" type="button" data-open="signup">Đăng ký</button></div></div>
+  <span id="guest"><button class="btn sm" type="button" data-open="login">Đăng nhập</button><button class="btn sm fill" type="button" data-open="signup">Đăng ký</button></span><span id="user" hidden><span class="who" id="who"></span><button class="btn sm" type="button" id="logout">Đăng xuất</button></span></div></div>
  <div class="nav">
   <a class="logo" href="#trang-chu"><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46"><span>Sinh viên Thực tiễn</span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
@@ -263,6 +267,7 @@ header.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
  <form data-form="login"><h2 id="mt">Đăng nhập</h2><p>Chào mừng bạn quay lại.</p>
   <label for="l-email">Email</label><input id="l-email" type="email" autocomplete="email" required>
   <label for="l-pass">Mật khẩu</label><input id="l-pass" type="password" autocomplete="current-password" required>
+  <button class="link" type="button" data-open="forgot">Quên mật khẩu?</button>
   <button class="btn fill" type="submit">Đăng nhập</button>
   <div class="switch">Chưa có tài khoản? <button type="button" data-open="signup">Đăng ký</button></div></form>
  <form data-form="signup" hidden><h2>Đăng ký</h2><p>Tạo tài khoản để đăng ký hoạt động và gửi bài viết.</p>
@@ -272,11 +277,19 @@ header.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
   <label for="s-pass">Mật khẩu</label><input id="s-pass" type="password" autocomplete="new-password" minlength="6" required>
   <button class="btn fill" type="submit">Tạo tài khoản</button>
   <div class="switch">Đã có tài khoản? <button type="button" data-open="login">Đăng nhập</button></div></form>
- <div class="msg" id="msg">Chức năng đăng nhập, đăng ký đang được xây dựng. Thông tin bạn nhập chưa được lưu.</div>
+ <form data-form="forgot" hidden><h2>Quên mật khẩu</h2><p>Nhập email, chúng tôi sẽ gửi link đặt lại mật khẩu.</p>
+  <label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required>
+  <button class="btn fill" type="submit">Gửi link</button>
+  <div class="switch"><button type="button" data-open="login">Quay lại đăng nhập</button></div></form>
+ <form data-form="reset" hidden><h2>Đặt mật khẩu mới</h2><p>Nhập mật khẩu mới cho tài khoản của bạn.</p>
+  <label for="r-pass">Mật khẩu mới</label><input id="r-pass" type="password" autocomplete="new-password" minlength="6" required>
+  <button class="btn fill" type="submit">Lưu mật khẩu</button></form>
+ <div class="msg" id="msg"></div>
 </div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
 const CATS={
@@ -443,14 +456,14 @@ menu.addEventListener('click',e=>{
  menu.querySelectorAll('li.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
  li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
 });
-const openForm=k=>{msg.style.display='none';document.querySelectorAll('[data-form]').forEach(f=>f.hidden=f.dataset.form!==k);modal.classList.add('show');setTimeout(()=>{const i=modal.querySelector('form:not([hidden]) input');if(i)i.focus()},30)};
+const openForm=k=>{if(me&&(k==='login'||k==='signup')){toast('Bạn đã đăng nhập với tên '+nameOf(me)+'.');return}msg.style.display='none';document.querySelectorAll('[data-form]').forEach(f=>f.hidden=f.dataset.form!==k);modal.classList.add('show');setTimeout(()=>{const i=modal.querySelector('form:not([hidden]) input');if(i)i.focus()},30)};
 document.addEventListener('click',e=>{
  if(!e.target.closest('#menu'))menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'));
  const o=e.target.closest('[data-open]');if(o){openForm(o.dataset.open);return}
  if(e.target.closest('[data-close]')||e.target===modal)modal.classList.remove('show');
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show');menu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'))}});
-document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();msg.style.display='block';toast('Đã nhận thông tin. Chức năng tài khoản đang được xây dựng.')}));
+
 {const mins=[2,5,9,14,21,33];document.getElementById('tk').innerHTML=TICK.map((t,i)=>`<span><i>${mins[i]} phút trước</i>${esc(t)}</span>`).join('')}
 const CK='svtt-aof-hvtc-visits',CAPI='https://countapi.mileshilliard.com/api/v1/';let visits=null;
 const showVisits=n=>{const el=document.getElementById('visits');const txt=Number(n).toLocaleString('vi-VN');el.hidden=false;if(visits!==null&&n!==visits){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}el.textContent=txt+' lượt truy cập';document.querySelectorAll('.vnum').forEach(v=>v.textContent=txt);visits=n};
@@ -460,6 +473,42 @@ const getVisits=async hit=>{try{const r=await fetch(CAPI+(hit?'hit/':'get/')+CK)
 window.addEventListener('hashchange',()=>setTimeout(()=>{if(visits!==null)document.querySelectorAll('.vnum').forEach(v=>v.textContent=Number(visits).toLocaleString('vi-VN'))},0));
 const toastEl=document.getElementById('toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)};
+/* ===== Đăng nhập / Đăng ký (Supabase Auth) ===== */
+const SB_URL='', SB_KEY='';
+const AUTH_H=/access_token=|error_description=|[?&#]error=/.test(location.hash)?location.hash:'';
+if(AUTH_H)sessionStorage.setItem('svtt-h',AUTH_H);
+const sb=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+let me=null;
+const say=(t,err)=>{msg.textContent=t;msg.className='msg'+(err?' err':'');msg.style.display='block'};
+const VI={'Invalid login credentials':'Email hoặc mật khẩu không đúng.','Email not confirmed':'Bạn chưa xác nhận email. Hãy mở hộp thư và bấm link xác nhận.','User already registered':'Email này đã có tài khoản. Hãy đăng nhập.','Password should be at least 6 characters':'Mật khẩu cần ít nhất 6 ký tự.','Unable to validate email address: invalid format':'Email không hợp lệ.','New password should be different from the old password.':'Mật khẩu mới phải khác mật khẩu cũ.'};
+const viErr=e=>{const m=(e&&e.message)||'';if(VI[m])return VI[m];if(/rate limit|security purposes/i.test(m))return 'Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.';if(/fetch|network/i.test(m))return 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';return 'Có lỗi xảy ra: '+m};
+const REDIR=location.origin+location.pathname;
+const nameOf=u=>(u&&u.user_metadata&&u.user_metadata.full_name)||(u&&u.email?u.email.split('@')[0]:'');
+const paintUser=u=>{me=u||null;document.getElementById('guest').hidden=!!me;document.getElementById('user').hidden=!me;document.getElementById('who').textContent=me?'Chào, '+nameOf(me):''};
+const busy=(f,on)=>{const b=f.querySelector('[type=submit]');b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='Đang xử lý...'}else if(b.dataset.t)b.textContent=b.dataset.t};
+const v=id=>document.getElementById(id).value.trim();
+const ACT={
+ login:async()=>{const{data,error}=await sb.auth.signInWithPassword({email:v('l-email'),password:document.getElementById('l-pass').value});if(error)throw error;modal.classList.remove('show');toast('Đăng nhập thành công. Chào '+nameOf(data.user)+'!')},
+ signup:async()=>{const{data,error}=await sb.auth.signUp({email:v('s-email'),password:document.getElementById('s-pass').value,options:{data:{full_name:v('s-name'),student_id:v('s-id')},emailRedirectTo:REDIR}});if(error)throw error;
+  if(data.user&&data.user.identities&&data.user.identities.length===0)throw{message:'User already registered'};
+  if(data.session){modal.classList.remove('show');toast('Tạo tài khoản thành công!')}else say('Đã tạo tài khoản. Hãy mở email '+v('s-email')+' và bấm link xác nhận để kích hoạt.')},
+ forgot:async()=>{const{error}=await sb.auth.resetPasswordForEmail(v('f-email'),{redirectTo:REDIR});if(error)throw error;say('Nếu email có tài khoản, link đặt lại mật khẩu đã được gửi. Hãy kiểm tra hộp thư (cả mục Spam).')},
+ reset:async()=>{const{error}=await sb.auth.updateUser({password:document.getElementById('r-pass').value});if(error)throw error;modal.classList.remove('show');toast('Đã đổi mật khẩu.')}
+};
+document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+ if(!sb){say('Chức năng tài khoản chưa được kết nối máy chủ. Vui lòng quay lại sau.',true);return}
+ busy(f,true);msg.style.display='none';
+ try{await ACT[f.dataset.form]()}catch(err){say(viErr(err),true)}finally{busy(f,false)}}));
+document.getElementById('logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();paintUser(null);toast('Bạn đã đăng xuất.')});
+if(sb){
+ sb.auth.onAuthStateChange((ev,ses)=>{paintUser(ses&&ses.user);
+  if(ev==='PASSWORD_RECOVERY')setTimeout(()=>openForm('reset'),50);
+  if(ev==='SIGNED_IN'&&/type=signup/.test(sessionStorage.getItem('svtt-h')||'')){sessionStorage.removeItem('svtt-h');toast('Xác nhận email thành công. Bạn đã đăng nhập!')}});
+ sb.auth.getSession().then(({data})=>{paintUser(data.session&&data.session.user);
+  if(AUTH_H){history.replaceState(null,'',location.pathname+'#trang-chu');
+   if(/error/.test(AUTH_H)&&!/access_token/.test(AUTH_H)){sessionStorage.removeItem('svtt-h');toast('Link xác nhận không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.')}}});
+}
+
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chips button,.tags button,.like,.arrows button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 const totop=document.getElementById('totop'),hdr=document.querySelector('header');
 addEventListener('scroll',()=>{const y=scrollY;totop.classList.toggle('on',y>600);hdr.classList.toggle('scrolled',y>10)},{passive:true});
