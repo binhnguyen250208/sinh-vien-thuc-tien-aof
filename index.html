@@ -493,6 +493,17 @@ label .hint{display:inline}
 .ploading{padding:80px 0;text-align:center;color:var(--mute)}
 .article img.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:22px 0;background:#f2f5f3}
 img.th{object-fit:cover;background:#f2f5f3}
+.post img.th{height:auto}.th.tall{object-position:50% 18%}
+.acover{margin:22px 0}.acover img{display:block;width:100%;height:auto;border-radius:18px;background:#f2f5f3}
+.acover.tall img{width:auto;max-width:100%;max-height:min(72vh,640px);margin:0 auto}
+.acover figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.opp .oacts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.opp .oacts .btn{margin-top:0}
+.opp.onote{background:#fbfdfb;border-style:dashed}
+.evx .rd{font-size:13px;font-weight:600;color:var(--g2);text-decoration:none;margin-top:4px;display:inline-block}.evx .rd:hover{text-decoration:underline}
+.ev .rd{color:inherit;text-decoration:none}.ev .rd:hover strong{color:var(--g2);text-decoration:underline}
+.calsub{margin-top:18px}
+.club .meta a{color:var(--g2);font-weight:600}
+.club .av{font-size:15px}
 @media(max-width:980px){.s6{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.aed .g2{grid-template-columns:1fr}.hbars li{grid-template-columns:minmax(0,1fr) 44px;gap:6px 12px}.hbars .tr{grid-column:1/-1;grid-row:2}.util .btn{padding:0 11px}.util:has(#adminLink:not([hidden])) #visits{display:none}}
 .like .lc{font-weight:800}.like .lc:empty{display:none}
@@ -540,14 +551,14 @@ img.th{object-fit:cover;background:#f2f5f3}
   <a class="logo" href="#trang-chu" aria-label="Sinh viên Thực tiễn, về trang chủ"><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46"><span>Sinh viên Thực tiễn</span></a>
   <ul id="menu" aria-label="Menu chính">
    <li data-k="hoc-thuat"><button type="button" aria-expanded="false">Học thuật &amp; NCKH</button><div class="drop">
-    <div><h4>Cuộc thi học thuật</h4><a href="#hoc-thuat?q=Olympic">Olympic các môn học</a><a href="#hoc-thuat?q=Hackathon">Hackathon, cuộc thi sáng tạo</a><a href="#co-hoi">Cuộc thi đang mở đăng ký</a></div>
-    <div><h4>Nghiên cứu khoa học</h4><a href="#hoc-thuat?q=NCKH">Đề tài NCKH sinh viên</a><a href="#lich">Hội thảo sắp diễn ra</a><a href="#hoc-thuat">Tất cả bài viết học thuật</a></div></div></li>
+    <div><h4>Cuộc thi học thuật</h4><a href="#hoc-thuat?q=Olympic">Olympic Triết học</a><a href="#hoc-thuat?q=Giải thưởng">Giải thưởng NCKH</a><a href="#co-hoi">Hội thảo đang nhận bài</a></div>
+    <div><h4>Nghiên cứu khoa học</h4><a href="#hoc-thuat?q=NCKH">Đề tài NCKH sinh viên</a><a href="#hoc-thuat?q=Hội thảo">Hội thảo khoa học</a><a href="#hoc-thuat">Tất cả bài viết học thuật</a></div></div></li>
    <li data-k="clb-doan-hoi"><button type="button" aria-expanded="false">CLB &amp; Đoàn - Hội</button><div class="drop">
-    <div><h4>Câu lạc bộ</h4><a href="#cau-lac-bo">Danh bạ câu lạc bộ</a><a href="#clb-doan-hoi?q=CLB">Bài viết về CLB</a><a href="#co-hoi">CLB đang tuyển thành viên</a></div>
-    <div><h4>Đoàn - Hội</h4><a href="#clb-doan-hoi?q=Tình nguyện">Chiến dịch tình nguyện</a><a href="#clb-doan-hoi?q=Hiến máu">Hiến máu nhân đạo</a><a href="#clb-doan-hoi">Tất cả bài Đoàn - Hội</a></div></div></li>
+    <div><h4>Câu lạc bộ</h4><a href="#cau-lac-bo">Danh bạ câu lạc bộ</a><a href="#clb-doan-hoi?q=CLB">Bài viết về CLB</a><a href="#bai-lien-chi-doan-phan-hieu">Liên chi đoàn Phân hiệu</a></div>
+    <div><h4>Đoàn - Hội</h4><a href="#clb-doan-hoi?q=Tình nguyện">Chiến dịch tình nguyện</a><a href="#clb-doan-hoi?q=Thể thao">Thể thao, văn nghệ</a><a href="#clb-doan-hoi">Tất cả bài Đoàn - Hội</a></div></div></li>
    <li data-k="kien-tap"><button type="button" aria-expanded="false">Kiến tập doanh nghiệp</button><div class="drop">
-    <div><h4>Kiến tập</h4><a href="#kien-tap?q=Ngân hàng">Ngân hàng, tài chính</a><a href="#kien-tap?q=Sản xuất">Doanh nghiệp sản xuất</a><a href="#co-hoi">Đợt kiến tập đang mở</a></div>
-    <div><h4>Tham quan doanh nghiệp</h4><a href="#kien-tap?q=Công nghệ">Công ty công nghệ</a><a href="#lich">Lịch tham quan sắp tới</a><a href="#kien-tap">Tất cả bài kiến tập</a></div></div></li>
+    <div><h4>Kiến tập</h4><a href="#kien-tap?q=Ngân hàng">Ngân hàng, tài chính</a><a href="#kien-tap?q=Báo cáo thực tế">Chuỗi báo cáo thực tế</a><a href="#kien-tap?q=Hướng nghiệp">Hướng nghiệp, tuyển dụng</a></div>
+    <div><h4>Doanh nghiệp</h4><a href="#kien-tap?q=Chuyển đổi số">AI và chuyển đổi số</a><a href="#kien-tap?q=Hợp tác">Hợp tác doanh nghiệp</a><a href="#kien-tap">Tất cả bài kiến tập</a></div></div></li>
    <li data-k="kham-pha"><button type="button" aria-expanded="false">Khám phá</button><div class="drop">
     <div><h4>Tham gia</h4><a href="#co-hoi">Cơ hội đang mở</a><a href="#lich">Lịch hoạt động</a><a href="#cau-lac-bo">Danh bạ câu lạc bộ</a><a href="#ca-nhan">Trang cá nhân</a></div>
     <div><h4>Về dự án</h4><a href="#gioi-thieu">Giới thiệu</a><a href="#bai-viet">Bài viết mới nhất</a><a href="#chinh-sach">Quyền riêng tư</a><a href="#lien-he">Liên hệ</a></div></div></li>
@@ -566,9 +577,9 @@ img.th{object-fit:cover;background:#f2f5f3}
   <div><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46" style="height:46px;width:auto" loading="lazy"><p>Cổng thông tin hoạt động thực tiễn do sinh viên Học viện Tài chính, Phân hiệu TP.HCM thực hiện: học thuật, phong trào và trải nghiệm doanh nghiệp.</p></div>
   <div class="flinks"><h2 class="fh">Chuyên mục</h2><a href="#hoc-thuat">Học thuật &amp; NCKH</a><a href="#clb-doan-hoi">CLB &amp; Đoàn - Hội</a><a href="#kien-tap">Kiến tập doanh nghiệp</a></div>
   <div class="flinks"><h2 class="fh">Khám phá</h2><a href="#co-hoi">Cơ hội đang mở</a><a href="#lich">Lịch hoạt động</a><a href="#cau-lac-bo">Câu lạc bộ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#chinh-sach">Quyền riêng tư</a></div>
-  <div><h2 class="fh">Liên hệ</h2><span>Email: lienhe@vidu.edu.vn</span><br><span>Nhóm Sinh viên Thực tiễn</span><br><span>Phân hiệu TP.HCM</span></div>
+  <div class="flinks"><h2 class="fh">Liên hệ</h2><span>Nhóm Sinh viên Thực tiễn · Phân hiệu TP.HCM</span><button class="link" type="button" data-open="submit" style="text-align:left;padding:0">Gửi bài, góp ý cho ban biên tập</button><a href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Fanpage chính thức của Phân hiệu ↗</a></div>
  </div>
- <small>© 2026 Sinh viên Thực tiễn · Dự án của nhóm sinh viên, không phải website chính thức của Học viện Tài chính. Logo và ảnh khuôn viên lấy từ hvtc.edu.vn. Bài viết, số liệu và sự kiện hiện là nội dung mẫu.</small>
+ <small>© 2026 Sinh viên Thực tiễn · Dự án của nhóm sinh viên, không phải website chính thức của Học viện Tài chính. Logo, ảnh khuôn viên và ảnh hoạt động thuộc Học viện Tài chính và Phân hiệu TP.HCM, lấy từ website và fanpage chính thức. Bài viết, sự kiện và danh sách CLB do ban biên tập tổng hợp, có ghi nguồn.</small>
 </div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
@@ -613,7 +624,7 @@ img.th{object-fit:cover;background:#f2f5f3}
 <script>
 {
 const CATS={
- 'hoc-thuat':{name:'Cuộc thi học thuật & NCKH',short:'Học thuật & NCKH',desc:'Olympic, hackathon, đề tài nghiên cứu khoa học và hội nghị sinh viên.'},
+ 'hoc-thuat':{name:'Cuộc thi học thuật & NCKH',short:'Học thuật & NCKH',desc:'Olympic, giải thưởng nghiên cứu khoa học và hội thảo khoa học sinh viên.'},
  'clb-doan-hoi':{name:'CLB & Hoạt động Đoàn - Hội',short:'CLB & Đoàn - Hội',desc:'Câu lạc bộ học thuật, tình nguyện, văn nghệ và phong trào Đoàn - Hội.'},
  'kien-tap':{name:'Kiến tập, tham quan doanh nghiệp',short:'Kiến tập',desc:'Chuyến đi thực tế, kiến tập tại doanh nghiệp và gặp gỡ chuyên gia.'}
 };
@@ -649,35 +660,43 @@ const P=[
 const today=new Date();today.setHours(0,0,0,0);
 const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
 const OPP=[
- {id:'olympic-ktl-2027',t:'Olympic Kinh tế lượng 2027',k:'Cuộc thi',cat:'hoc-thuat',org:'Bộ môn Kinh tế lượng',s:'Mở đăng ký vòng loại cấp trường cho sinh viên mọi khóa.',d:addD(3),slot:60,got:51},
- {id:'clb-ta-tuyen',t:'Tuyển thành viên CLB Tiếng Anh khóa mới',k:'CLB tuyển thành viên',cat:'clb-doan-hoi',org:'CLB Tiếng Anh',s:'Phỏng vấn trực tiếp, không yêu cầu chứng chỉ.',d:addD(6),slot:40,got:22},
- {id:'tham-quan-kiem-toan',t:'Tham quan công ty kiểm toán',k:'Kiến tập',cat:'kien-tap',org:'Khoa Kế toán',s:'Gặp kiểm toán viên, tìm hiểu quy trình kiểm toán báo cáo tài chính.',d:addD(8),slot:45,got:40},
- {id:'kien-tap-nh',t:'Đợt kiến tập tại ngân hàng thương mại',k:'Kiến tập',cat:'kien-tap',org:'Khoa Ngân hàng',s:'Dành cho sinh viên năm hai, năm ba khối Ngân hàng.',d:addD(10),slot:30,got:12},
- {id:'nckh-2027',t:'Gọi đề tài NCKH sinh viên năm học mới',k:'NCKH',cat:'hoc-thuat',org:'Phòng Quản lý khoa học',s:'Nộp thuyết minh đề tài theo nhóm 3 đến 5 người.',d:addD(18),slot:50,got:9},
- {id:'xuan-tinh-nguyen',t:'Chiến dịch Xuân tình nguyện',k:'Tình nguyện',cat:'clb-doan-hoi',org:'Đoàn Thanh niên',s:'Tuyển tình nguyện viên hỗ trợ bà con dịp Tết.',d:addD(24),slot:80,got:35},
- {id:'case-tai-chinh',t:'Cuộc thi Giải quyết tình huống tài chính',k:'Cuộc thi',cat:'hoc-thuat',org:'CLB Tài chính – Đầu tư',s:'Đội 3 người giải tình huống thực tế từ doanh nghiệp.',d:addD(-2),slot:40,got:40}
+ /* Chỉ đưa lên cơ hội có thông báo chính thức. slot/got chỉ dùng khi nhóm tự mở đăng ký trên trang;
+    cơ hội không có slot sẽ dẫn tới thể lệ và thông báo gốc. */
+ {id:'hoi-thao-khsv-2026-2027',t:'Hội thảo khoa học sinh viên năm học 2026–2027',k:'Hội thảo NCKH',cat:'hoc-thuat',org:'Phân hiệu HVTC tại TP.HCM',s:'Chủ đề: phương pháp học tập và nghiên cứu khoa học trong bối cảnh chuyển đổi số. Hội thảo dự kiến diễn ra giữa tháng 01/2027.',d:new Date(2026,11,16),dll:'Hạn nhận bài',dlt:'trước 17/12/2026',post:'hoi-thao-khsv-2026-2027',src:'https://www.facebook.com/AOF.HCMC/posts/pfbid02yxWNTwwtSLSbdo4TcQoj6ZU5dXkLXhcvcHGbtb6echJi2vfEDp7WRDxGVyRcdhNWl'}
 ];
 const EVENTS=[
- {id:'e1',t:'Tọa đàm: Kỹ năng phỏng vấn vào ngân hàng',d:addD(-6),time:'18:00',w:'Phòng hội thảo',cat:'kien-tap',org:'Khoa Ngân hàng'},
- {id:'e2',t:'Debate Night của CLB Tiếng Anh',d:addD(-1),time:'18:30',w:'Phòng sinh hoạt CLB',cat:'clb-doan-hoi',org:'CLB Tiếng Anh'},
- {id:'e3',t:'Hội thảo: Viết đề tài NCKH từ con số 0',d:addD(2),time:'14:00',w:'Hội trường lớn',cat:'hoc-thuat',org:'Phòng Quản lý khoa học'},
- {id:'e4',t:'Ngày hội CLB chào tân sinh viên',d:addD(5),time:'08:00',w:'Sân trường',cat:'clb-doan-hoi',org:'Hội Sinh viên'},
- {id:'e5',t:'Tham quan công ty kiểm toán',d:addD(9),time:'07:30',w:'Tập trung tại cổng chính',cat:'kien-tap',org:'Khoa Kế toán'},
- {id:'e6',t:'Chung kết Hackathon Sinh viên Sáng tạo',d:addD(14),time:'13:30',w:'Phòng hội thảo tầng 5',cat:'hoc-thuat',org:'CLB Lập trình & Dữ liệu'},
- {id:'e7',t:'Ra quân Xuân tình nguyện',d:addD(19),time:'07:00',w:'Sân trường',cat:'clb-doan-hoi',org:'Đoàn Thanh niên'},
- {id:'e8',t:'Workshop: Đọc báo cáo tài chính cho người mới',d:addD(27),time:'18:00',w:'Hội trường lớn',cat:'hoc-thuat',org:'CLB Tài chính – Đầu tư'}
+ /* Hoạt động thật, lấy từ các bài viết (post) trên trang. time để trống nếu bài gốc không ghi giờ. */
+ {id:'han-bai-hoi-thao-khsv',t:'Hạn cuối gửi bài Hội thảo khoa học sinh viên',d:new Date(2026,11,16),time:'',w:'Nộp theo thể lệ trên fanpage Phân hiệu',cat:'hoc-thuat',org:'Phân hiệu HVTC tại TP.HCM',post:'hoi-thao-khsv-2026-2027',opp:'hoi-thao-khsv-2026-2027'},
+ {id:'khai-mac-the-thao',t:'Khai mạc Giải thể thao truyền thống chào mừng 20/11',d:new Date(2026,10,18),time:'Chiều',w:'Nhà thi đấu đa năng',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'khai-mac-giai-the-thao-truyen-thong'},
+ {id:'the-thao-ngay-dau',t:'Giải thể thao: kéo co, tiếp sức và pickleball',d:new Date(2026,10,16),time:'Chiều',w:'Phân hiệu HVTC tại TP.HCM',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'giai-the-thao-ngay-dau-tien'},
+ {id:'ra-mat-lcd',t:'Ra mắt Liên chi đoàn và 5 câu lạc bộ sinh viên',d:new Date(2026,10,9),time:'Chiều',w:'Phân hiệu HVTC tại TP.HCM',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'ra-mat-lien-chi-doan-5-clb'},
+ {id:'bctt-3',t:'Báo cáo thực tế số 3: AI và chuyển đổi số',d:new Date(2026,10,9),time:'Sáng',w:'Phân hiệu HVTC tại TP.HCM',cat:'kien-tap',org:'Phân hiệu HVTC tại TP.HCM',post:'bao-cao-thuc-te-3-ai-chuyen-doi-so'},
+ {id:'bctt-1',t:'Báo cáo thực tế số 1: lĩnh vực Ngân hàng',d:new Date(2026,10,5),time:'Sáng',w:'Phân hiệu HVTC tại TP.HCM',cat:'kien-tap',org:'Phân hiệu và VietinBank Thủ Đức',post:'bao-cao-thuc-te-1-ngan-hang'},
+ {id:'olympiad-triet',t:'AOF Philosophy Olympiad 2026',d:new Date(2026,10,3),time:'Sáng',w:'Phòng Hội thảo, cơ sở Tăng Nhơn Phú',cat:'hoc-thuat',org:'Phân hiệu HVTC tại TP.HCM',post:'philosophy-olympiad-2026'},
+ {id:'sr-icyreb-1',t:'Hội thảo quốc tế SR-ICYREB 2026 (ngày 1)',d:new Date(2026,9,9),time:'',w:'Đại học Kinh tế TP.HCM (UEH)',cat:'hoc-thuat',org:'Học viện Tài chính tham dự',post:'sr-icyreb-2026'},
+ {id:'sr-icyreb-2',t:'Hội thảo quốc tế SR-ICYREB 2026 (ngày 2)',d:new Date(2026,9,10),time:'',w:'Đại học Kinh tế TP.HCM (UEH)',cat:'hoc-thuat',org:'Học viện Tài chính tham dự',post:'sr-icyreb-2026'},
+ {id:'kham-suc-khoe',t:'Khám sức khỏe đầu khóa cho sinh viên CQ64',d:new Date(2026,8,23),time:'Chiều',w:'Khuôn viên Phân hiệu',cat:'clb-doan-hoi',org:'Phân hiệu và Bệnh viện Lê Văn Việt',post:'kham-suc-khoe-cq64'},
+ {id:'hoi-dn-tnp',t:'Gặp gỡ Hội Doanh nghiệp phường Tăng Nhơn Phú',d:new Date(2026,8,23),time:'Chiều',w:'Phường Tăng Nhơn Phú',cat:'kien-tap',org:'UBND phường Tăng Nhơn Phú',post:'hoi-doanh-nghiep-tang-nhon-phu'},
+ {id:'thap-sang-duong-que',t:'Trao học bổng, bàn giao công trình “Thắp sáng đường quê”',d:new Date(2026,8,18),time:'',w:'Xã Vĩnh Xuân và xã Trà Côn',cat:'clb-doan-hoi',org:'Học viện Tài chính và Tỉnh đoàn',post:'hoc-bong-thap-sang-duong-que'},
+ {id:'buoi-hoc-dau',t:'Buổi học đầu tiên của tân sinh viên CQ64',d:new Date(2026,8,9),time:'',w:'Phân hiệu HVTC tại TP.HCM',cat:'hoc-thuat',org:'Phân hiệu HVTC tại TP.HCM',post:'buoi-hoc-dau-tien-cq64'},
+ {id:'khai-giang',t:'Lễ khai giảng năm học 2026–2027',d:new Date(2026,8,5),time:'Sáng',w:'Điểm cầu tại Phân hiệu',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'khai-giang-2026-2027'},
+ {id:'toa-dam-nhap-hoc',t:'Tọa đàm nghề nghiệp cho tân sinh viên Khóa 64',d:new Date(2026,7,23),time:'Sáng',w:'Phân hiệu HVTC tại TP.HCM',cat:'kien-tap',org:'Phân hiệu HVTC tại TP.HCM',post:'toa-dam-nghe-nghiep-ngay-nhap-hoc'},
+ {id:'nhap-hoc-k64',t:'Lễ nhập học sinh viên chính quy Khóa 64',d:new Date(2026,7,23),time:'',w:'Hội trường A',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'le-nhap-hoc-khoa-64'}
 ];
 const CLUBS=[
- {id:'tieng-anh',n:'CLB Tiếng Anh',type:'Ngoại ngữ',s:'Sinh hoạt hằng tuần với debate, thuyết trình và giao lưu cùng diễn giả.',mem:120,since:2016,rec:true},
- {id:'tai-chinh',n:'CLB Tài chính – Đầu tư',type:'Học thuật',s:'Phân tích thị trường, mô phỏng đầu tư và tổ chức cuộc thi giải tình huống.',mem:85,since:2018,rec:false},
- {id:'ke-toan',n:'CLB Kế toán – Kiểm toán',type:'Học thuật',s:'Ôn luyện chứng chỉ, kết nối doanh nghiệp kiểm toán và chia sẻ tài liệu.',mem:96,since:2017,rec:true},
- {id:'lap-trinh',n:'CLB Lập trình & Dữ liệu',type:'Học thuật',s:'Học Python, SQL, Power BI và tham gia hackathon theo đội.',mem:64,since:2020,rec:true},
- {id:'ky-nang',n:'CLB Kỹ năng mềm',type:'Kỹ năng',s:'Workshop giao tiếp, làm việc nhóm, viết CV và phỏng vấn.',mem:70,since:2019,rec:false},
- {id:'truyen-thong',n:'CLB Truyền thông',type:'Kỹ năng',s:'Chụp ảnh, quay dựng và viết bài cho các hoạt động của trường.',mem:48,since:2021,rec:true},
- {id:'tinh-nguyen',n:'Đội Sinh viên Tình nguyện',type:'Tình nguyện',s:'Mùa hè xanh, Xuân tình nguyện, hiến máu và các chương trình vì cộng đồng.',mem:150,since:2015,rec:false},
- {id:'van-nghe',n:'CLB Văn nghệ',type:'Văn nghệ - Thể thao',s:'Ca hát, nhảy hiện đại, nhạc cụ và biểu diễn tại các sự kiện lớn.',mem:58,since:2018,rec:false},
- {id:'the-thao',n:'CLB Thể thao',type:'Văn nghệ - Thể thao',s:'Bóng đá, cầu lông, bóng chuyền và các giải đấu giao hữu giữa các khoa.',mem:90,since:2016,rec:true}
+ /* 5 CLB đầu tiên trực thuộc Liên chi đoàn Phân hiệu, ra mắt chiều 09/11/2026 (bài ra-mat-lien-chi-doan-5-clb).
+    Chưa có số thành viên chính thức nên trang không hiện con số. */
+ {id:'clb-nckh',ab:'NCKH',n:'CLB Sinh viên Nghiên cứu khoa học',type:'Học thuật',s:'Dành cho sinh viên quan tâm đến nghiên cứu khoa học, đề tài sinh viên và hội thảo khoa học.'},
+ {id:'clb-ke-toan-kiem-toan',ab:'KT',n:'CLB Kế toán – Kiểm toán',type:'Học thuật',s:'Dành cho sinh viên quan tâm đến chuyên môn kế toán, kiểm toán.'},
+ {id:'clb-tai-chinh-ngan-hang',ab:'TC',n:'CLB Tài chính – Ngân hàng',type:'Học thuật',s:'Dành cho sinh viên quan tâm đến lĩnh vực tài chính, ngân hàng.'},
+ {id:'clb-ai-truyen-thong',ab:'AI',n:'CLB AI – Truyền thông',type:'Công nghệ - Truyền thông',s:'Dành cho sinh viên quan tâm đến trí tuệ nhân tạo, công nghệ số và truyền thông.'},
+ {id:'clb-van-nghe-the-thao',ab:'VN',n:'CLB Văn nghệ – Thể thao',type:'Văn nghệ - Thể thao',s:'Dành cho sinh viên yêu thích văn nghệ, thể thao và các phong trào của Phân hiệu.'}
 ];
+/* Ảnh bìa bài viết: assets/posts/<id>.webp (rộng tối đa 960px) và <id>-s.webp (480px cho thẻ bài).
+   Ảnh thuộc Phân hiệu HVTC tại TP.HCM, lấy từ bài gốc của từng bài. */
+const PIMG={"bao-cao-thuc-te-1-ngan-hang":[960,667],"bao-cao-thuc-te-3-ai-chuyen-doi-so":[960,813],"bao-cao-thuc-te-4-ke-toan-kiem-toan":[960,720],"bao-cao-thuc-te-5-hai-quan-logistics":[720,960],"buoi-hoc-dau-tien-cq64":[960,480],"chu-nhat-xanh-ky-tuc-xa":[720,960],"giai-the-thao-ngay-dau-tien":[960,720],"hoc-bong-thap-sang-duong-que":[960,685],"hoi-doanh-nghiep-tang-nhon-phu":[960,494],"hoi-thao-khsv-2026-2027":[600,800],"hop-tac-doanh-nghiep-cho-sinh-vien":[960,728],"khai-giang-2026-2027":[960,635],"khai-mac-giai-the-thao-truyen-thong":[960,720],"kham-suc-khoe-cq64":[960,720],"le-nhap-hoc-khoa-64":[960,720],"lien-chi-doan-phan-hieu":[960,638],"nckh-cap-bo-2026":[960,719],"ngay-hoi-tuyen-dung-2026":[960,582],"ngay-van-hoa-viet-nam-24-11":[960,640],"nhay-hien-dai-cq64":[960,719],"philosophy-olympiad-2026":[960,651],"ra-mat-lien-chi-doan-5-clb":[960,640],"sr-icyreb-2026":[960,782],"tiet-hoc-triet-hoc-cq64":[960,540],"toa-dam-nghe-nghiep-ngay-nhap-hoc":[960,720]};
+const pimg=id=>PIMG[id]?'assets/posts/'+id+'.webp':'';
+P.forEach(p=>{if(!p.cover)p.cover=pimg(p.id)});
 const TAGS=['NCKH','Báo cáo thực tế','Hội thảo','Thể thao','Tân sinh viên','Tình nguyện','CLB','Chuyển đổi số'];
 /* ===== Tiện ích chung ===== */
 const SITE='Sinh viên Thực tiễn';
@@ -717,7 +736,8 @@ const SVG={
 const BG={'hoc-thuat':['#eef7f1','#d6eedd'],'clb-doan-hoi':['#f6f9ea','#e6f0c9'],'kien-tap':['#edf6f4','#d3ebe5']};
 const hsh=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const thumb=p=>{const [a,b]=BG[p.cat],h=hsh(p.id);return `<svg class="th" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ảnh minh họa chuyên mục ${esc(CATS[p.cat].short)}"><rect width="320" height="180" fill="${a}"/><circle cx="${200+h%100}" cy="${10+(h>>4)%50}" r="${60+(h>>7)%35}" fill="${b}"/><circle cx="${(h>>9)%110}" cy="${150+(h>>12)%30}" r="${40+(h>>14)%30}" fill="${b}"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${20+i*40}" cy="${(i+h)%2?150:30}" r="3" fill="#bfe0ca"/>`).join('')}<circle cx="162" cy="92" r="46" fill="#fff"/><g transform="translate(130 60)">${ICON[p.cat](G)}</g></svg>`};
-const pic=p=>p.cover?`<img class="th" src="${esc(p.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:thumb(p);
+const isLocal=p=>!!PIMG[p.id]&&p.cover===pimg(p.id);
+const pic=(p,sz)=>{if(!p.cover)return thumb(p);if(isLocal(p)){const[w,h]=PIMG[p.id],b='assets/posts/'+p.id;return `<img class="th${h>w?' tall':''}" src="${b}-s.webp" srcset="${b}-s.webp 480w, ${b}.webp ${w}w" sizes="${sz||'(max-width: 700px) 92vw, 380px'}" width="480" height="${Math.round(h*480/w)}" alt="" loading="lazy" decoding="async">`}return `<img class="th" src="${esc(p.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`};
 const card=(p,anim)=>`<a class="post${anim?' rv':''}" href="#bai-${p.id}">${pic(p)}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[p.cat].short)}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><span class="meta">${esc(p.d)} · ${esc(p.a)}${pstat(p)}</span></div></a>`;
 const app=document.getElementById('app');
 const crumb=xs=>`<nav class="crumb" aria-label="Đường dẫn"><a href="#trang-chu">Trang chủ</a>${xs.map(([t,h])=>`<span aria-hidden="true">/</span>${h?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}`).join('')}</nav>`;
@@ -743,9 +763,11 @@ const drawList=()=>{const l=document.getElementById('list');if(!l)return;const r
  const ch=document.getElementById('chips');if(ch)ch.innerHTML=chips()};
 
 /* ===== Thẻ cơ hội ===== */
-const oppCard=o=>{const reg=!!getRegs()[o.id],closed=left(o.d)<0,got=Math.min(o.slot,o.got+(CLOUD.countsOk?(CLOUD.counts[o.id]||0):(reg?1:0))),full=!reg&&got>=o.slot;
+const oppCard=o=>{if(!o.slot){const closed=left(o.d)<0;return `<div class="opp${closed?' closed':''}" data-oid="${o.id}"><div class="row">${dlTag(o.d)}<span class="tag">${esc(o.k)}</span></div><h3>${esc(o.t)}</h3><p>${esc(o.s)}</p><p class="org">${esc(o.org)}</p><p>${esc(o.dll||'Hạn đăng ký')}: <strong style="color:var(--ink)">${esc(o.dlt||vn(o.d))}</strong></p><div class="oacts">${o.post?`<a class="btn sm fill" href="#bai-${o.post}">Xem thể lệ</a>`:''}${/^https:\/\//.test(o.src||'')?`<a class="btn sm" href="${esc(o.src)}" target="_blank" rel="noopener noreferrer">Thông báo gốc ↗</a>`:''}</div></div>`}
+ const reg=!!getRegs()[o.id],closed=left(o.d)<0,got=Math.min(o.slot,o.got+(CLOUD.countsOk?(CLOUD.counts[o.id]||0):(reg?1:0))),full=!reg&&got>=o.slot;
  const btn=closed?'<button class="btn sm" type="button" disabled>Đã đóng đăng ký</button>':reg?`<button class="btn sm on" type="button" data-reg="${o.id}" title="Bấm để hủy đăng ký">✓ Đã đăng ký</button>`:full?'<button class="btn sm" type="button" disabled>Đã đủ chỗ</button>':`<button class="btn sm fill" type="button" data-reg="${o.id}">Đăng ký tham gia</button>`;
  return `<div class="opp${closed?' closed':''}" data-oid="${o.id}"><div class="row">${dlTag(o.d)}<span class="tag">${esc(o.k)}</span></div><h3>${esc(o.t)}</h3><p>${esc(o.s)}</p><p class="org">${esc(o.org)}</p><p>Hạn đăng ký: <strong style="color:var(--ink)">${vn(o.d)}</strong></p><div class="bar" role="progressbar" aria-label="Số chỗ đã đăng ký" aria-valuemin="0" aria-valuemax="${o.slot}" aria-valuenow="${got}"><i style="width:${Math.round(got/o.slot*100)}%"></i></div><p>${got}/${o.slot} bạn đã đăng ký</p>${btn}</div>`};
+const oppNote=()=>`<div class="opp onote"><span class="tag" style="align-self:flex-start">Đang cập nhật</span><h3>Cơ hội mới sẽ có ở đây</h3><p>Ban biên tập đưa lên cuộc thi, hội thảo và hoạt động ngay khi Phân hiệu thông báo chính thức.</p><div class="oacts"><a class="btn sm" href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Fanpage Phân hiệu ↗</a></div></div>`;
 const refreshOpp=id=>{const o=OPP.find(x=>x.id===id);document.querySelectorAll(`[data-oid="${id}"]`).forEach(el=>el.outerHTML=oppCard(o))};
 const doReg=async id=>{const o=OPP.find(x=>x.id===id);if(!o)return;
  if(!me){pendingReg=id;openForm('login');say('Đăng nhập để đăng ký “'+o.t+'”. Chưa có tài khoản? Bấm Đăng ký ở dưới.');return}
@@ -761,13 +783,17 @@ const doReg=async id=>{const o=OPP.find(x=>x.id===id);if(!o)return;
 
 /* ===== Sự kiện, lịch ===== */
 const p2=n=>String(n).padStart(2,'0');
-const evStart=e=>{const[h,m]=e.time.split(':');const s=new Date(e.d);s.setHours(+h,+m,0,0);return s};
+const allDay=e=>!/^\d{1,2}:\d{2}$/.test(e.time||'');
+const evStart=e=>{const s=new Date(e.d);if(!allDay(e)){const[h,m]=e.time.split(':');s.setHours(+h,+m,0,0)}return s};
+const ymd=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`;
+const evWhen=e=>[e.time,e.w].filter(Boolean).map(esc).join(' · ')||'Cả ngày';
+const recentEv=()=>EVENTS.filter(e=>left(e.d)<0).sort((a,b)=>b.d-a.d);
 const icsT=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
-const gcal=e=>{const s=evStart(e),en=new Date(s.getTime()+2*36e5);return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.t)}&dates=${icsT(s)}/${icsT(en)}&ctz=Asia/Ho_Chi_Minh&location=${encodeURIComponent(e.w)}&details=${encodeURIComponent('Tổ chức: '+e.org+' · Sinh viên Thực tiễn')}`};
-const dlIcs=id=>{const e=EVENTS.find(x=>x.id===id);if(!e)return;const s=evStart(e),en=new Date(s.getTime()+2*36e5);
- const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SinhVienThucTien//VI','BEGIN:VEVENT','UID:'+e.id+'@svtt','DTSTAMP:'+icsT(new Date()),'DTSTART:'+icsT(s),'DTEND:'+icsT(en),'SUMMARY:'+e.t,'LOCATION:'+e.w,'DESCRIPTION:Tổ chức: '+e.org,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+const gcal=e=>{const s=evStart(e),en=new Date(s.getTime()+2*36e5),ad=allDay(e),nx=new Date(s);nx.setDate(nx.getDate()+1);return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.t)}&dates=${ad?ymd(s)+'/'+ymd(nx):icsT(s)+'/'+icsT(en)}&ctz=Asia/Ho_Chi_Minh&location=${encodeURIComponent(e.w)}&details=${encodeURIComponent('Tổ chức: '+e.org+' · Sinh viên Thực tiễn')}`};
+const dlIcs=id=>{const e=EVENTS.find(x=>x.id===id);if(!e)return;const s=evStart(e),en=new Date(s.getTime()+2*36e5),ad=allDay(e),nx=new Date(s);nx.setDate(nx.getDate()+1);
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SinhVienThucTien//VI','BEGIN:VEVENT','UID:'+e.id+'@svtt','DTSTAMP:'+icsT(new Date()),...(ad?['DTSTART;VALUE=DATE:'+ymd(s),'DTEND;VALUE=DATE:'+ymd(nx)]:['DTSTART:'+icsT(s),'DTEND:'+icsT(en)]),'SUMMARY:'+e.t,'LOCATION:'+e.w,'DESCRIPTION:Tổ chức: '+e.org,'END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=e.id+'-su-kien.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Đã tải file lịch. Mở file để thêm vào lịch của bạn.')};
-const evItem=e=>`<div class="evx"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><strong>${esc(e.t)}</strong><span>${WD[e.d.getDay()]}, ${e.time} · ${esc(e.w)}</span><span class="org"><i class="dotc c-${e.cat}"></i>${esc(e.org)}</span>${left(e.d)>=0?`<div class="acts2"><a class="chip" href="${gcal(e)}" target="_blank" rel="noopener">${SVG.cal} Google Calendar</a><button class="chip" type="button" data-ics="${e.id}">Tải file .ics</button></div>`:'<span class="dl off" style="align-self:flex-start;margin-top:6px">Đã diễn ra</span>'}</div></div>`;
+const evItem=e=>`<div class="evx"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><strong>${esc(e.t)}</strong><span>${WD[e.d.getDay()]}${e.time?', '+esc(e.time.toLowerCase()):''}${e.w?' · '+esc(e.w):''}</span><span class="org"><i class="dotc c-${e.cat}"></i>${esc(e.org)}</span>${e.post?`<a class="rd" href="#bai-${e.post}">Đọc bài →</a>`:''}${left(e.d)>=0?`<div class="acts2"><a class="chip" href="${gcal(e)}" target="_blank" rel="noopener">${SVG.cal} Google Calendar</a><button class="chip" type="button" data-ics="${e.id}">Tải file .ics</button></div>`:'<span class="dl off" style="align-self:flex-start;margin-top:6px">Đã diễn ra</span>'}</div></div>`;
 let calM=new Date(today.getFullYear(),today.getMonth(),1),calSel=null;
 const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 const evOn=d=>EVENTS.filter(e=>same(e.d,d));
@@ -776,7 +802,8 @@ const drawCal=()=>{const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(
  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),es=evOn(dt);cells+=`<button type="button" class="cd${same(dt,today)?' today':''}${calSel&&same(dt,calSel)?' sel':''}${es.length?' has':''}" data-day="${d}" aria-pressed="${!!(calSel&&same(dt,calSel))}" aria-label="Ngày ${d} tháng ${m+1}${es.length?', '+es.length+' sự kiện':''}"><span>${d}</span>${es.length?`<em>${es.map(e=>`<i class="dotc c-${e.cat}"></i>`).join('')}</em>`:''}</button>`}
  document.getElementById('cal').innerHTML=`<div class="calh"><button type="button" data-cm="-1" aria-label="Tháng trước">‹</button><h2 aria-live="polite">Tháng ${m+1}, ${y}</h2><button type="button" data-cm="1" aria-label="Tháng sau">›</button></div><div class="dow">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div><div class="legend">${Object.entries(CATS).map(([k,c])=>`<span><i class="dotc c-${k}"></i>${esc(c.short)}</span>`).join('')}<button type="button" class="link" data-cm="0">Về hôm nay</button></div>`;
  const xs=calSel?evOn(calSel):upcoming();
- document.getElementById('calList').innerHTML=`<h3>${calSel?`${WD[calSel.getDay()]}, ${vn(calSel)}`:'Sắp diễn ra'}</h3>${xs.length?xs.map(evItem).join(''):`<p class="muted">Không có sự kiện trong ngày này. <button type="button" class="link" data-unsel>Xem các sự kiện sắp tới</button></p>`}`};
+ const rc=calSel?[]:recentEv().slice(0,5);
+ document.getElementById('calList').innerHTML=`<h3>${calSel?`${WD[calSel.getDay()]}, ${vn(calSel)}`:'Sắp diễn ra'}</h3>${xs.length?xs.map(evItem).join(''):calSel?`<p class="muted">Không có sự kiện trong ngày này. <button type="button" class="link" data-unsel>Xem các sự kiện sắp tới</button></p>`:'<p class="muted">Chưa có sự kiện mới được công bố.</p>'}${rc.length?`<h3 class="calsub">Vừa diễn ra</h3>${rc.map(evItem).join('')}`:''}`};
 
 /* ===== Trang chủ ===== */
 const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming()[0];
@@ -789,13 +816,13 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
    <div class="acts"><a class="btn fill" href="#co-hoi">Xem cơ hội đang mở</a><a class="btn" href="#bai-viet">Đọc bài mới</a></div>
    <div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết</span></div><div><strong data-n="${openOpps().length}">0</strong><span>cơ hội đang mở</span></div><div><strong data-n="${CLUBS.length}">0</strong><span>câu lạc bộ</span></div><div><strong class="vnum">${visits==null?'…':Number(visits).toLocaleString('vi-VN')}</strong><span>lượt truy cập</span></div></div></div>
   <div class="shot"><img src="assets/hero.webp" alt="Đài phun nước chữ AOF trong khuôn viên Học viện Tài chính" width="500" height="300" fetchpriority="high">
-   ${nextOpp?`<a class="float f1" href="#co-hoi"><span class="dot">Sắp hết hạn</span><b>${esc(nextOpp.t)}</b><small>Hạn ${vn(nextOpp.d)}</small></a>`:''}
-   ${nextEv?`<a class="float f2" href="#lich"><span class="dot">Sự kiện tiếp theo</span><b>${esc(nextEv.t)}</b><small>${vn(nextEv.d)} · ${esc(nextEv.time)}</small></a>`:''}</div>
+   ${nextOpp?`<a class="float f1" href="#co-hoi"><span class="dot">Sắp hết hạn</span><b>${esc(nextOpp.t)}</b><small>Hạn ${esc(nextOpp.dlt||vn(nextOpp.d))}</small></a>`:''}
+   ${nextEv&&!(nextOpp&&nextEv.opp===nextOpp.id)?`<a class="float f2" href="#lich"><span class="dot">Sự kiện tiếp theo</span><b>${esc(nextEv.t)}</b><small>${vn(nextEv.d)}${nextEv.time?' · '+esc(nextEv.time):''}</small></a>`:(fp=>fp?`<a class="float f2" href="#bai-${fp.id}"><span class="dot">Bài mới</span><b>${esc(fp.t)}</b><small>${esc(fp.d)}</small></a>`:'')(byNew.find(x=>!nextOpp||x.id!==nextOpp.post))}</div>
  </div></section>
 
  <section class="band soft" style="padding-top:8px"><div class="wrap">
-  <div class="head rv"><div><h2>Cơ hội đang mở</h2><p>Cuộc thi, tuyển thành viên CLB và đợt kiến tập đang nhận đăng ký.</p></div><div class="row" style="gap:14px"><a class="more" href="#co-hoi">Xem tất cả →</a><div class="arrows"><button type="button" data-sc="-1" aria-label="Xem thẻ trước">‹</button><button type="button" data-sc="1" aria-label="Xem thẻ sau">›</button></div></div></div>
-  <div class="opps" id="opps">${openOpps().sort((a,b)=>a.d-b.d).map(oppCard).join('')}</div>
+  <div class="head rv"><div><h2>Cơ hội đang mở</h2><p>Cuộc thi, hội thảo và hoạt động đang nhận đăng ký, theo thông báo chính thức của Phân hiệu.</p></div><div class="row" style="gap:14px"><a class="more" href="#co-hoi">Xem tất cả →</a><div class="arrows"><button type="button" data-sc="-1" aria-label="Xem thẻ trước">‹</button><button type="button" data-sc="1" aria-label="Xem thẻ sau">›</button></div></div></div>
+  <div class="opps" id="opps">${openOpps().sort((a,b)=>a.d-b.d).map(oppCard).join('')}${openOpps().length<3?oppNote():''}</div>
  </div></section>
 
  <section class="band"><div class="wrap">
@@ -805,20 +832,20 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="head rv"><div><h2>Bắt đầu trong 3 bước</h2><p>Từ người mới đến người có hồ sơ hoạt động đầy đủ.</p></div></div>
-  <div class="steps"><div class="step rv"><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và mã sinh viên để lưu mọi hoạt động của bạn.</p></div><div class="step rv"><h3>Đăng ký hoạt động</h3><p>Chọn cuộc thi, CLB hay đợt kiến tập phù hợp và đăng ký chỉ với một lần bấm.</p></div><div class="step rv"><h3>Xây hồ sơ hoạt động</h3><p>Theo dõi lịch sử tham gia trong Trang cá nhân, dùng khi xét rèn luyện hay viết CV.</p></div></div>
+  <div class="steps"><div class="step rv"><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và mã sinh viên để lưu mọi hoạt động của bạn.</p></div><div class="step rv"><h3>Theo dõi cơ hội</h3><p>Xem cuộc thi, hội thảo đang mở và lịch hoạt động, theo dõi câu lạc bộ bạn quan tâm.</p></div><div class="step rv"><h3>Lưu và chia sẻ</h3><p>Lưu bài, thả tim, bình luận và gửi bài viết về hoạt động của bạn cho ban biên tập.</p></div></div>
   <div class="acts rv" style="margin-top:20px">${me?'<a class="btn fill" href="#ca-nhan">Xem hồ sơ của bạn</a>':'<button class="btn fill" type="button" data-open="signup">Tạo tài khoản miễn phí</button>'}<a class="btn" href="#gioi-thieu">Tìm hiểu về dự án</a></div>
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="head rv"><div><h2>Tiêu điểm</h2><p>Bài viết được đọc nhiều nhất.</p></div></div>
-  <a class="spot rv" href="#bai-${top[0].id}">${pic(top[0])}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[top[0].cat].short)}</span><h3>${esc(top[0].t)}</h3><p>${esc(top[0].s)}</p><span class="meta">${esc(top[0].d)} · ${esc(top[0].a)}${pstat(top[0])}</span><span class="more">Đọc bài →</span></div></a>
+  <a class="spot rv" href="#bai-${top[0].id}">${pic(top[0],'(max-width: 700px) 92vw, 640px')}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[top[0].cat].short)}</span><h3>${esc(top[0].t)}</h3><p>${esc(top[0].s)}</p><span class="meta">${esc(top[0].d)} · ${esc(top[0].a)}${pstat(top[0])}</span><span class="more">Đọc bài →</span></div></a>
  </div></section>
 
  <section class="band soft" id="bai-viet"><div class="wrap two">
   <div><div class="head rv"><div><h2>Bài viết mới</h2></div></div>${listBlock()}<p class="note">Bài viết do ban biên tập tóm tắt từ website và fanpage của Phân hiệu, mỗi bài đều ghi nguồn.</p></div>
   <aside class="side" aria-label="Thông tin bên lề">
    <div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${p.v?fmtV(p.v)+' lượt xem':esc(p.d)}</small></div></li>`).join('')}</ol></div>
-   <div class="panel rv"><h3>Sự kiện sắp diễn ra</h3>${upcoming().slice(0,4).map(e=>`<div class="ev"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><strong>${esc(e.t)}</strong><span>${e.time} · ${esc(e.w)}</span></div></div>`).join('')}<a class="more" href="#lich" style="display:inline-block;margin-top:8px">Mở lịch hoạt động →</a></div>
+   <div class="panel rv"><h3>Lịch hoạt động</h3>${[...upcoming(),...recentEv()].slice(0,4).map(e=>`<div class="ev"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><a class="rd" href="${e.post?'#bai-'+e.post:'#lich'}"><strong>${esc(e.t)}</strong></a><span>${left(e.d)<0?'Đã diễn ra · ':''}${evWhen(e)}</span></div></div>`).join('')}<a class="more" href="#lich" style="display:inline-block;margin-top:8px">Mở lịch hoạt động →</a></div>
    <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
   </aside></div></section>
 
@@ -849,7 +876,7 @@ const article=id=>{const p=P.find(x=>x.id===id);if(!p){if(!CLOUD.postsOk){app.in
   <h1>${esc(p.t)}</h1>
   <div class="ameta"><span>${esc(p.a)}</span><span>${esc(p.d)}</span><span id="rt"></span>${p.v?`<span>${fmtV(p.v)} lượt xem</span>`:''}</div>
   <div class="abar"><button class="like" type="button" id="like" aria-pressed="${isLiked(p.id)}">${SVG.heart}<span>${isLiked(p.id)?'Đã thích':'Thích'}</span><b class="lc">${p.lk||''}</b></button><button class="like" type="button" data-tocm>${SVG.cmt}<span>Bình luận</span><b class="lc" id="cmc">${p.cm||''}</b></button><button class="like" type="button" data-save="${p.id}" aria-pressed="${saved}">${SVG.save}<span>${saved?'Đã lưu':'Lưu bài'}</span></button><button class="like" type="button" data-share="${p.id}">${SVG.share}<span>Chia sẻ</span></button><a class="like" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin+location.pathname+'#bai-'+p.id)}" target="_blank" rel="noopener">Facebook</a></div>
-  ${p.cover?`<img class="cover" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer">`:thumb(p)}
+  ${isLocal(p)?(([w,h])=>`<figure class="acover${h>w?' tall':''}"><img src="assets/posts/${p.id}.webp" width="${w}" height="${h}" alt="Ảnh hoạt động: ${esc(p.t)}" fetchpriority="high" decoding="async"><figcaption>Ảnh: ${esc(p.srcn||'Phân hiệu HVTC tại TP.HCM')}</figcaption></figure>`)(PIMG[p.id]):p.cover?`<img class="cover" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer">`:thumb(p)}
   <div class="prose" id="prose">
   <p class="leadp">${esc(p.s)}</p>
   ${renderBody(p.body)}
@@ -871,28 +898,28 @@ const article=id=>{const p=P.find(x=>x.id===id);if(!p){if(!CLOUD.postsOk){app.in
 /* ===== Trang cơ hội ===== */
 let oppF={k:'all',hide:true};
 const oppPage=()=>{const kinds=[...new Set(OPP.map(o=>o.k))];
- app.innerHTML=`${pageHead([['Cơ hội đang mở']],'Cơ hội đang mở','Cuộc thi, tuyển thành viên CLB, kiến tập và tình nguyện. Đăng nhập để đăng ký và theo dõi trong Trang cá nhân.')}
+ app.innerHTML=`${pageHead([['Cơ hội đang mở']],'Cơ hội đang mở','Cuộc thi, hội thảo và hoạt động đang nhận đăng ký, tổng hợp từ thông báo chính thức của Phân hiệu. Bấm “Xem thể lệ” để biết cách tham gia.')}
  <section class="band"><div class="wrap"><div class="tools"><div class="chips" id="ochips"></div><label class="toggle"><input type="checkbox" id="hideClosed"${oppF.hide?' checked':''}> Ẩn cơ hội đã đóng</label></div><p class="count" id="ocount" aria-live="polite"></p><div class="oppgrid" id="olist"></div></div></section>`;
  const draw=()=>{document.getElementById('ochips').innerHTML=[['all','Tất cả'],...kinds.map(k=>[k,k])].map(([k,n])=>`<button type="button" data-ok="${esc(k)}" aria-pressed="${oppF.k===k}">${esc(n)}</button>`).join('');
   const xs=OPP.filter(o=>(oppF.k==='all'||o.k===oppF.k)&&(!oppF.hide||left(o.d)>=0)).sort((a,b)=>(left(a.d)<0)-(left(b.d)<0)||a.d-b.d);
   document.getElementById('ocount').textContent=xs.length+' cơ hội';
-  document.getElementById('olist').innerHTML=xs.length?xs.map(oppCard).join(''):'<div class="empty">Chưa có cơ hội nào trong mục này.</div>'};
+  document.getElementById('olist').innerHTML=(xs.length?xs.map(oppCard).join(''):'<div class="empty">Chưa có cơ hội nào trong mục này.</div>')+(oppF.k==='all'?oppNote():'')};
  draw();
  document.getElementById('ochips').addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;oppF.k=b.dataset.ok;draw()});
  document.getElementById('hideClosed').addEventListener('change',e=>{oppF.hide=e.target.checked;draw()});
  setTitle('Cơ hội đang mở')};
 
 /* ===== Trang lịch ===== */
-const calPage=()=>{app.innerHTML=`${pageHead([['Lịch hoạt động']],'Lịch hoạt động','Hội thảo, sinh hoạt CLB, chuyến kiến tập và sự kiện Đoàn - Hội. Bấm vào một ngày để xem chi tiết, hoặc thêm sự kiện vào lịch của bạn.')}
+const calPage=()=>{app.innerHTML=`${pageHead([['Lịch hoạt động']],'Lịch hoạt động','Hoạt động đã và sắp diễn ra tại Phân hiệu, tổng hợp từ website và fanpage chính thức. Bấm vào một ngày để xem chi tiết, hoặc thêm sự kiện sắp tới vào lịch của bạn.')}
  <section class="band"><div class="wrap cal2"><div class="cal" id="cal"></div><div class="panel" id="calList"></div></div></section>`;
  drawCal();setTitle('Lịch hoạt động')};
 
 /* ===== Trang câu lạc bộ ===== */
 let clubF='all';
-const clubCard=c=>{const f=getFollow().includes(c.id);return `<div class="club" data-cid="${c.id}"><div class="top"><div class="av">${esc(initials(c.n.replace(/^(CLB|Đội)\s*/,'')))}</div><div><h3>${esc(c.n)}</h3><div class="row"><span class="tag">${esc(c.type)}</span>${c.rec?'<span class="dl">Đang tuyển</span>':''}</div></div></div><p>${esc(c.s)}</p><span class="meta">${c.mem} thành viên · Thành lập ${c.since}</span><div class="row"><button class="btn sm${f?' on':''}" type="button" data-follow="${c.id}" aria-pressed="${f}">${f?'✓ Đang theo dõi':'+ Theo dõi'}</button>${c.rec?'<a class="btn sm fill" href="#co-hoi">Xem đợt tuyển</a>':''}</div></div>`};
+const clubCard=c=>{const f=getFollow().includes(c.id);return `<div class="club" data-cid="${c.id}"><div class="top"><div class="av">${esc(c.ab||initials(c.n.replace(/^(CLB|Đội)\s*/,'')))}</div><div><h3>${esc(c.n)}</h3><div class="row"><span class="tag">${esc(c.type)}</span></div></div></div><p>${esc(c.s)}</p><span class="meta">Ra mắt 09/11/2026 · Trực thuộc Liên chi đoàn Phân hiệu</span><div class="row"><button class="btn sm${f?' on':''}" type="button" data-follow="${c.id}" aria-pressed="${f}">${f?'✓ Đang theo dõi':'+ Theo dõi'}</button><a class="btn sm" href="#bai-ra-mat-lien-chi-doan-5-clb">Đọc bài ra mắt</a></div></div>`};
 const clubPage=()=>{const types=[...new Set(CLUBS.map(c=>c.type))];
- app.innerHTML=`${pageHead([['Câu lạc bộ']],'Danh bạ câu lạc bộ','Tìm câu lạc bộ hợp với bạn, theo dõi để nhận tin khi có đợt tuyển thành viên mới.')}
- <section class="band"><div class="wrap"><div class="tools"><div class="chips" id="cchips"></div></div><div class="clubs" id="clist"></div><p class="note">Danh sách mẫu. Nhóm sẽ cập nhật thông tin chính thức từ các CLB của phân hiệu.</p></div></section>`;
+ app.innerHTML=`${pageHead([['Câu lạc bộ']],'Câu lạc bộ của Phân hiệu','Năm câu lạc bộ đầu tiên trực thuộc Liên chi đoàn Phân hiệu, ra mắt ngày 09/11/2026. Theo dõi câu lạc bộ bạn quan tâm để nhận tin khi có đợt tuyển thành viên.')}
+ <section class="band"><div class="wrap"><div class="tools"><div class="chips" id="cchips"></div></div><div class="clubs" id="clist"></div><p class="note">Thông tin theo <a href="#bai-ra-mat-lien-chi-doan-5-clb">bài ra mắt Liên chi đoàn và 5 CLB</a> trên website Phân hiệu. Thông báo tuyển thành viên sẽ được cập nhật khi các CLB công bố trên <a href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">fanpage Phân hiệu</a>.</p></div></section>`;
  const draw=()=>{document.getElementById('cchips').innerHTML=[['all','Tất cả'],...types.map(t=>[t,t])].map(([k,n])=>`<button type="button" data-ct="${esc(k)}" aria-pressed="${clubF===k}">${esc(n)}</button>`).join('');document.getElementById('clist').innerHTML=CLUBS.filter(c=>clubF==='all'||c.type===clubF).map(clubCard).join('')};
  draw();document.getElementById('cchips').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;clubF=b.dataset.ct;draw()});
  setTitle('Câu lạc bộ')};
@@ -904,7 +931,7 @@ const aboutPage=()=>{app.innerHTML=`${pageHead([['Giới thiệu']],'Về dự �
   <div class="cats"><div class="cat"><div class="ic">${icon('hoc-thuat',36)}</div><h3>Thông tin phân tán</h3><p>Cuộc thi, CLB, kiến tập được đăng rải rác trên nhiều fanpage và nhóm chat. Sinh viên dễ bỏ lỡ hạn đăng ký.</p></div><div class="cat"><div class="ic">${icon('clb-doan-hoi',36)}</div><h3>Tân sinh viên bỡ ngỡ</h3><p>Năm nhất chưa biết nên tham gia gì, bắt đầu từ đâu và cần chuẩn bị những gì.</p></div><div class="cat"><div class="ic">${icon('kien-tap',36)}</div><h3>Kinh nghiệm bị thất lạc</h3><p>Bài học từ các khóa trước không được lưu lại, mỗi khóa lại bắt đầu từ con số 0.</p></div></div>
  </div></section>
  <section class="band soft"><div class="wrap two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, CLB, kiến tập kèm hạn chót và số chỗ còn lại.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bài viết do chính sinh viên kể lại, chia theo ba chuyên mục.</li><li><b>Hồ sơ hoạt động cá nhân.</b> Lưu lại những gì bạn đã đăng ký và tham gia.</li></ul></div>
+  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, hội thảo, CLB và kiến tập kèm hạn chót và đường dẫn tới thông báo gốc.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bài viết do chính sinh viên kể lại, chia theo ba chuyên mục.</li><li><b>Hồ sơ hoạt động cá nhân.</b> Lưu lại những gì bạn đã đăng ký và tham gia.</li></ul></div>
   <div><h2 class="h2">Lộ trình phát triển</h2><ol class="timeline"><li class="done"><b>Giai đoạn 1 · Giao diện và nội dung</b><span>Trang chủ, ba chuyên mục, bài viết, lịch, câu lạc bộ.</span></li><li class="done"><b>Giai đoạn 2 · Tài khoản</b><span>Đăng ký, đăng nhập, quên mật khẩu, trang cá nhân.</span></li><li class="now"><b>Giai đoạn 3 · Đăng ký hoạt động và quản trị</b><span>Lưu đăng ký lên máy chủ, trang quản trị đăng bài và duyệt bài gửi.</span></li><li><b>Giai đoạn 4 · Điểm danh QR</b><span>Quét mã tại sự kiện, hoạt động tự vào hồ sơ của sinh viên.</span></li></ol></div>
  </div></section>
  <section class="band"><div class="wrap">
@@ -1160,8 +1187,8 @@ const sov=document.getElementById('sov'),gq=document.getElementById('gq'),gres=d
 const buildIdx=()=>[
  ...P.map(p=>({g:'Bài viết',t:p.t,sub:CATS[p.cat].short+' · '+p.d,h:'#bai-'+p.id,x:norm(p.t+' '+p.s+' '+p.tags.join(' ')+' '+p.a)})),
  ...OPP.map(o=>({g:'Cơ hội',t:o.t,sub:o.k+' · '+(left(o.d)<0?'Đã đóng':'Hạn '+vn(o.d)),h:'#co-hoi',x:norm(o.t+' '+o.s+' '+o.k+' '+o.org)})),
- ...EVENTS.map(e=>({g:'Sự kiện',t:e.t,sub:vn(e.d)+' · '+e.time+' · '+e.w,h:'#lich',x:norm(e.t+' '+e.w+' '+e.org)})),
- ...CLUBS.map(c=>({g:'Câu lạc bộ',t:c.n,sub:c.type+' · '+c.mem+' thành viên',h:'#cau-lac-bo',x:norm(c.n+' '+c.s+' '+c.type)})),
+ ...EVENTS.map(e=>({g:'Sự kiện',t:e.t,sub:[vn(e.d),e.time,e.w].filter(Boolean).join(' · '),h:e.post?'#bai-'+e.post:'#lich',x:norm(e.t+' '+e.w+' '+e.org)})),
+ ...CLUBS.map(c=>({g:'Câu lạc bộ',t:c.n,sub:c.type+' · Ra mắt 09/11/2026',h:'#cau-lac-bo',x:norm(c.n+' '+c.s+' '+c.type)})),
  ...[['Cơ hội đang mở','#co-hoi'],['Lịch hoạt động','#lich'],['Danh bạ câu lạc bộ','#cau-lac-bo'],['Giới thiệu dự án','#gioi-thieu'],['Trang cá nhân','#ca-nhan'],['Chính sách quyền riêng tư','#chinh-sach']].map(([t,h])=>({g:'Trang',t,sub:'Đi tới trang',h,x:norm(t)}))];
 let IDX=buildIdx();const reindex=()=>{sortP();IDX=buildIdx();drawTick()};
 const drawSearch=()=>{const q=norm(gq.value.trim());let html='';gAct=0;
@@ -1225,7 +1252,7 @@ const waitUser=async()=>{if(me&&CLOUD.loading)await userReady};
 const rerender=()=>{if(modal.classList.contains('show')||app.querySelector('form[data-keep]'))return;const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;const y=scrollY;route(true);scrollTo(0,y)};
 /* ngày đăng hiển thị theo giờ Việt Nam, dù người xem ở múi giờ nào */
 const vnDay=x=>{const d=new Date(Date.parse(x)+7*36e5);return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
-const mapPost=r=>({id:r.id,cat:r.cat,t:r.title,s:r.summary,d:vnDay(r.created_at),ts:Date.parse(r.created_at),a:r.author||'Ban biên tập',v:r.views||0,lk:r.likes||0,cm:r.comments||0,tags:r.tags||[],body:r.body,cover:r.cover_url,src:r.source_url||'',srcn:r.source_name||'',subId:r.submission_id,db:true});
+const mapPost=r=>({id:r.id,cat:r.cat,t:r.title,s:r.summary,d:vnDay(r.created_at),ts:Date.parse(r.created_at),a:r.author||'Ban biên tập',v:r.views||0,lk:r.likes||0,cm:r.comments||0,tags:r.tags||[],body:r.body,cover:r.cover_url||pimg(r.id),src:r.source_url||'',srcn:r.source_name||'',subId:r.submission_id,db:true});
 /* Máy chủ đã chạy v13 (có cột likes): bảng posts là nguồn chính, bỏ bản dựng sẵn. Chưa chạy: giữ bản dựng sẵn và ghép thêm bài trên máy chủ. */
 const mergePosts=rows=>{const full=rows.length>0&&'likes' in rows[0],ids=new Set(rows.map(r=>r.id));for(let i=P.length-1;i>=0;i--)if(full||P[i].db||ids.has(P[i].id))P.splice(i,1);P.unshift(...rows.map(mapPost));if(full)CLOUD.social=true;reindex()};
 const loadPublic=async quiet=>{if(!sb)return;try{
@@ -1253,12 +1280,18 @@ const paintAdmin=()=>{const a=document.getElementById('adminLink');if(a)a.hidden
 const setSaved=async(id,on)=>{await waitUser();if(CLOUD.on){const{error}=await(on?sb.from('saved_posts').insert({post_id:id}):sb.from('saved_posts').delete().eq('post_id',id).eq('user_id',me.id));if(error&&error.code!=='23505')throw error;CLOUD.saved=on?[...new Set([...CLOUD.saved,id])]:CLOUD.saved.filter(x=>x!==id)}else{const s=getSaved();store.set(uk('saved'),on?[...new Set([...s,id])]:s.filter(x=>x!==id))}};
 const setFollow=async(id,on)=>{await waitUser();if(CLOUD.on){const{error}=await(on?sb.from('follows').insert({club_id:id}):sb.from('follows').delete().eq('club_id',id).eq('user_id',me.id));if(error&&error.code!=='23505')throw error;CLOUD.follow=on?[...new Set([...CLOUD.follow,id])]:CLOUD.follow.filter(x=>x!==id)}else{const f=getFollow();store.set(uk('follow'),on?[...new Set([...f,id])]:f.filter(x=>x!==id))}};
 const bumpView=p=>{if(!p.db||!sb)return;const k='svtt-v-'+p.id;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}sb.rpc('bump_view',{p_id:p.id}).then(r=>{if(!r.error)p.v++},()=>{})};
-const renderBody=src=>String(src||'').replace(/\r/g,'').split(/\n{2,}/).map(b=>b.trim()).filter(Boolean).map(b=>{
- if(/^##\s/.test(b)&&!b.includes('\n'))return `<h2>${esc(b.replace(/^##\s*/,''))}</h2>`;
- const ls=b.split('\n');
- if(ls.every(l=>/^[-*]\s/.test(l)))return `<ul>${ls.map(l=>`<li>${esc(l.replace(/^[-*]\s*/,''))}</li>`).join('')}</ul>`;
- if(ls.every(l=>/^>\s?/.test(l)))return `<blockquote>${ls.map(l=>esc(l.replace(/^>\s?/,''))).join('<br>')}</blockquote>`;
- return `<p>${ls.map(esc).join('<br>')}</p>`}).join('');
+/* Định dạng nhẹ: dòng "## " là tiêu đề, "- " là danh sách, "> " là trích dẫn, dòng trống ngắt đoạn.
+   Tiêu đề và danh sách có thể nằm ngay dưới nhau, không cần dòng trống. */
+const renderBody=src=>{const out=[];
+ String(src||'').replace(/\r/g,'').split(/\n{2,}/).forEach(b=>{let cur=null;
+  const flush=()=>{if(!cur)return;const xs=cur.xs;
+   out.push(cur.k==='ul'?`<ul>${xs.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:cur.k==='q'?`<blockquote>${xs.map(esc).join('<br>')}</blockquote>`:`<p>${xs.map(esc).join('<br>')}</p>`);cur=null};
+  b.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+   if(/^#{2,3}\s/.test(l)){flush();out.push(`<h2>${esc(l.replace(/^#{2,3}\s*/,''))}</h2>`);return}
+   const k=/^[-*]\s/.test(l)?'ul':/^>\s?/.test(l)?'q':'p',t=k==='ul'?l.replace(/^[-*]\s*/,''):k==='q'?l.replace(/^>\s?/,''):l;
+   if(!cur||cur.k!==k){flush();cur={k,xs:[]}}cur.xs.push(t)});
+  flush()});
+ return out.join('')};
 /* ===== Thả tim và bình luận ===== */
 let pendingLike=null,cmSeq=0;const CDRAFT={};
 const isLiked=id=>CLOUD.likesOk?CLOUD.likes.includes(id):!!likes[id];
