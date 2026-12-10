@@ -81,7 +81,7 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-top:4px solid var
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#22b35e;box-shadow:0 0 0 4px rgba(34,179,94,.18);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,179,94,0)}}
 .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;margin:16px 0 14px;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;color:var(--g);background:linear-gradient(transparent 62%,#fde9a8 62%)}
+.hero h1 em{font-style:normal;color:var(--g);text-decoration:underline;text-decoration-color:#f6cf57;text-decoration-thickness:.12em;text-underline-offset:.12em;text-decoration-skip-ink:none}
 .hero p{font-size:17px;color:var(--mute);max-width:46ch;margin:0 0 24px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
@@ -168,10 +168,6 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-top:4px solid var
 .share h2{font-size:clamp(24px,2.8vw,30px);font-weight:800}
 .share p{color:var(--mute);margin:8px 0 0}
 .nl{display:flex;flex-wrap:wrap;gap:10px}
-.nl input{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:#fff;min-height:46px;padding:0 16px;border:1.5px solid #cfe0d5;border-radius:999px}
-.nl input::placeholder{color:#7d8c83}
-.nl input:focus{border-color:var(--g)}
-.nlmsg{flex-basis:100%;font-size:14px;color:var(--g);display:none}
 .article{max-width:760px;margin:0 auto}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--g);text-decoration:none}
 .article h1{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin:10px 0 12px}
@@ -506,24 +502,36 @@ img.th{object-fit:cover;background:#f2f5f3}
 .club .av{font-size:15px}
 /* ===== Trợ lý hỏi đáp ===== */
 .totop{bottom:80px}
-.cbtn{position:fixed;right:18px;bottom:18px;z-index:26;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--g);color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 14px 30px -12px rgba(11,94,47,.75);transition:background .2s,transform .2s}
-.cbtn:hover{background:var(--g2)}.cbtn svg{flex:none}
+.cbtn{position:fixed;right:18px;bottom:18px;z-index:26;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px 0 6px;border-radius:999px;border:0;background:var(--g);color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 14px 30px -12px rgba(11,94,47,.75);transition:background .2s,transform .2s}
+.cbtn:hover{background:var(--g2)}.cbtn .cface{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.cbtn .cface svg{display:block}.cbtn:hover .cface svg{animation:bob .6s ease}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-4deg)}}
 .cbtn[aria-expanded="true"]{transform:scale(.92);opacity:.0;pointer-events:none}
 .chat{position:fixed;right:18px;bottom:18px;z-index:27;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));background:#fff;border:1px solid var(--line);border-top:4px solid var(--g);border-radius:20px;box-shadow:0 30px 70px -28px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .chat.show{opacity:1;transform:none;visibility:visible;transition:opacity .2s,transform .2s}
 .chat .chd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
-.chat .chd .av{width:38px;height:38px;border-radius:12px;font-size:13px}
+.chat .chd .cav0{width:40px;height:40px;flex:none}.chat .chd .cav0 svg{display:block}
+.chat .chd .cbx{margin-left:auto;display:flex;gap:6px}
 .chat .chd h2{font-size:16px;margin:0;line-height:1.25}.chat .chd p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
-.chat .chd button{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.chat .chd button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .chat .chd button:hover{border-color:var(--g);color:var(--g)}
 .clog{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.cmsg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;word-wrap:break-word}
+.crow{display:flex;gap:8px;align-items:flex-end}.crow.me{justify-content:flex-end}.crow .cav{flex:none;width:28px;height:28px}.crow .cav svg{display:block}
+.cmsg{max-width:calc(100% - 40px);padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;word-wrap:break-word}
 .cmsg.bot{background:#f5f8f6;border:1px solid #e8efe9;border-bottom-left-radius:6px;align-self:flex-start;color:var(--ink)}
 .cmsg.me{background:var(--gl);border:1px solid #d5eadc;border-bottom-right-radius:6px;align-self:flex-end;color:var(--ink)}
 .cmsg a{color:var(--g2);font-weight:600}.cmsg ul{margin:6px 0 2px;padding-left:18px}.cmsg li{margin:3px 0}
 .cmsg small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
 .cmsg .link{font-weight:600}
-.cmsg.typing{color:var(--mute);font-style:italic}
+.cmsg.me{max-width:85%}
+.cmsg.wel{max-width:100%;background:#fff;border:1px solid var(--line);border-radius:16px}
+.cwel{display:flex;gap:12px;align-items:center}.cwel svg{flex:none}
+.cmsg hr{border:0;border-top:1px dashed #d5e3d9;margin:10px 0}
+.dots{display:inline-flex;gap:4px;padding:5px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#8fb29c;animation:cdot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,80%,100%{opacity:.35;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.mascot.full .wave{transform-box:view-box;transform-origin:82px 92px;animation:wave 2.4s ease-in-out .3s 2}
+@keyframes wave{0%,60%,100%{transform:none}10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(8deg)}}
+.cnudge{position:fixed;right:178px;bottom:24px;z-index:26;max-width:260px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 13px;font:500 14px/1.35 inherit;font-family:inherit;text-align:left;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);cursor:pointer;animation:nin .3s ease}.cnudge:hover{border-color:var(--g)}
+@keyframes nin{from{opacity:0;transform:translateY(8px)}}
 .csug{display:flex;gap:6px;flex-wrap:wrap;padding:4px 14px 10px}
 .csug button{border:1px solid var(--line);background:#fff;color:var(--g2);border-radius:999px;padding:6px 11px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}
 .csug button:hover{border-color:var(--g);background:var(--gl)}
@@ -533,8 +541,8 @@ img.th{object-fit:cover;background:#f2f5f3}
 .cform2 button{border:0;border-radius:12px;background:var(--g);color:#fff;padding:0 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
 .cform2 button:hover{background:var(--g2)}
 .cnote{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--mute)}
-@media (max-width:560px){.chat{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:20px 20px 0 0}.cbtn{right:14px;bottom:14px;height:46px;padding:0 14px 0 12px}.totop{right:14px;bottom:72px}.csug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.csug::-webkit-scrollbar{display:none}.csug button{flex:none}}
-@media (prefers-reduced-motion:reduce){.chat,.chat.show,.cbtn{transition:none}}
+@media (max-width:560px){.chat{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:20px 20px 0 0}.cbtn{right:14px;bottom:14px;width:58px;height:58px;padding:0;justify-content:center}.cbtn .cface{width:46px;height:46px}.cbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.totop{right:19px;bottom:84px}.csug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.csug::-webkit-scrollbar{display:none}.csug button{flex:none}}
+@media (prefers-reduced-motion:reduce){.chat,.chat.show,.cbtn{transition:none}.dots i,.mascot.full .wave,.cnudge,.cbtn:hover .cface svg{animation:none}}
 
 @media(max-width:980px){.s6{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.aed .g2{grid-template-columns:1fr}.hbars li{grid-template-columns:minmax(0,1fr) 44px;gap:6px 12px}.hbars .tr{grid-column:1/-1;grid-row:2}.util .btn{padding:0 11px}.util:has(#adminLink:not([hidden])) #visits{display:none}}
@@ -622,7 +630,7 @@ img.th{object-fit:cover;background:#f2f5f3}
   <button class="link" type="button" data-open="forgot">Quên mật khẩu?</button>
   <button class="btn fill" type="submit">Đăng nhập</button>
   <div class="switch">Chưa có tài khoản? <button type="button" data-open="signup">Đăng ký</button></div></form>
- <form data-form="signup" hidden><h2 id="mt-s">Đăng ký</h2><p>Tạo tài khoản để đăng ký hoạt động và gửi bài viết.</p>
+ <form data-form="signup" hidden><h2 id="mt-s">Đăng ký</h2><p>Tạo tài khoản để lưu bài, bình luận và gửi bài viết.</p>
   <label for="s-name">Họ và tên</label><input id="s-name" type="text" autocomplete="name" required>
   <label for="s-id">Mã sinh viên <span class="muted" style="font-weight:400">(không bắt buộc)</span></label><input id="s-id" type="text" inputmode="numeric">
   <label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required>
@@ -653,9 +661,10 @@ img.th{object-fit:cover;background:#f2f5f3}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
-<button class="cbtn" id="botbtn" type="button" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Hỏi đáp</button>
+<button class="cbtn" id="botbtn" type="button" aria-expanded="false" aria-controls="bot" aria-label="Hỏi đáp với trợ lý"><span class="lbl">Hỏi đáp</span></button>
+<button class="cnudge" id="botnudge" type="button" hidden>Chào bạn! Có gì cần hỏi về Phân hiệu không?</button>
 <section class="chat" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-h" hidden>
- <div class="chd"><div class="av" aria-hidden="true">SV</div><div><h2 id="bot-h">Trợ lý hỏi đáp</h2><p>Trả lời từ thông tin đã kiểm chứng</p></div><button type="button" id="botclose" aria-label="Đóng trợ lý">×</button></div>
+ <div class="chd"><div class="cav0" id="botav" aria-hidden="true"></div><div><h2 id="bot-h">Trợ lý hỏi đáp</h2><p>Trả lời từ thông tin đã kiểm chứng</p></div><div class="cbx"><button type="button" id="botreset" aria-label="Bắt đầu cuộc trò chuyện mới" title="Bắt đầu lại"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="botclose" aria-label="Đóng trợ lý">×</button></div></div>
  <div class="clog" id="botlog" role="log" aria-live="polite" aria-label="Cuộc trò chuyện"></div>
  <div class="csug" id="botsug" aria-label="Câu hỏi gợi ý"></div>
  <form class="cform2" id="botform"><label for="botq" class="sr-only">Câu hỏi của bạn</label><input id="botq" type="text" maxlength="300" autocomplete="off" placeholder="Nhập câu hỏi, ví dụ: Phân hiệu ở đâu?"><button type="submit">Gửi</button></form>
@@ -719,7 +728,7 @@ const EVENTS=[
  {id:'hoi-dn-tnp',t:'Gặp gỡ Hội Doanh nghiệp phường Tăng Nhơn Phú',d:new Date(2026,8,23),time:'Chiều',w:'Phường Tăng Nhơn Phú',cat:'kien-tap',org:'UBND phường Tăng Nhơn Phú',post:'hoi-doanh-nghiep-tang-nhon-phu'},
  {id:'thap-sang-duong-que',t:'Trao học bổng, bàn giao công trình “Thắp sáng đường quê”',d:new Date(2026,8,18),time:'',w:'Xã Vĩnh Xuân và xã Trà Côn',cat:'clb-doan-hoi',org:'Học viện Tài chính và Tỉnh đoàn',post:'hoc-bong-thap-sang-duong-que'},
  {id:'buoi-hoc-dau',t:'Buổi học đầu tiên của tân sinh viên CQ64',d:new Date(2026,8,9),time:'',w:'Phân hiệu HVTC tại TP.HCM',cat:'hoc-thuat',org:'Phân hiệu HVTC tại TP.HCM',post:'buoi-hoc-dau-tien-cq64'},
- {id:'khai-giang',t:'Lễ khai giảng năm học 2026–2027',d:new Date(2026,8,5),time:'Sáng',w:'Điểm cầu tại Phân hiệu',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'khai-giang-2026-2027'},
+ {id:'khai-giang',t:'Lễ khai giảng năm học 2026–2027',d:new Date(2026,8,5),time:'Sáng',w:'Điểm cầu Phân hiệu',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'khai-giang-2026-2027'},
  {id:'toa-dam-nhap-hoc',t:'Tọa đàm nghề nghiệp cho tân sinh viên Khóa 64',d:new Date(2026,7,23),time:'Sáng',w:'Phân hiệu HVTC tại TP.HCM',cat:'kien-tap',org:'Phân hiệu HVTC tại TP.HCM',post:'toa-dam-nghe-nghiep-ngay-nhap-hoc'},
  {id:'nhap-hoc-k64',t:'Lễ nhập học sinh viên chính quy Khóa 64',d:new Date(2026,7,23),time:'',w:'Hội trường A',cat:'clb-doan-hoi',org:'Phân hiệu HVTC tại TP.HCM',post:'le-nhap-hoc-khoa-64'}
 ];
@@ -848,6 +857,8 @@ const drawCal=()=>{const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(
 /* ===== Trang chủ ===== */
 const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming()[0];
  state.paged=true;
+ const land=p=>{const d=PIMG[p.id];return !d||d[0]>d[1]},oppPosts=openOpps().map(o=>o.post);
+ const sp=top.find(p=>p!==byNew[0]&&!oppPosts.includes(p.id)&&land(p))||top.find(p=>p!==byNew[0])||top[0];
  app.innerHTML=`
  <section class="band"><div class="wrap hero">
   <div><span class="pill">${openOpps().length} cơ hội đang mở đăng ký</span>
@@ -855,7 +866,7 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
    <p>Cổng thông tin hoạt động thực tiễn của sinh viên Học viện Tài chính, Phân hiệu TP.HCM: cuộc thi học thuật, câu lạc bộ, phong trào Đoàn - Hội và những chuyến đi thực tế tại doanh nghiệp.</p>
    <div class="acts"><a class="btn fill" href="#co-hoi">Xem cơ hội đang mở</a><a class="btn" href="#bai-viet">Đọc bài mới</a></div>
    <div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết</span></div><div><strong data-n="${openOpps().length}">0</strong><span>cơ hội đang mở</span></div><div><strong data-n="${CLUBS.length}">0</strong><span>câu lạc bộ</span></div><div><strong class="vnum">${visits==null?'…':Number(visits).toLocaleString('vi-VN')}</strong><span>lượt truy cập</span></div></div></div>
-  <div class="shot"><img src="assets/hero.webp" alt="Đài phun nước chữ AOF trong khuôn viên Học viện Tài chính" width="500" height="300" fetchpriority="high">
+  <div class="shot"><img src="assets/hero.webp" srcset="assets/hero-s.webp 640w, assets/hero.webp 1200w" sizes="(max-width: 900px) 92vw, 600px" alt="Tòa nhà chính của Phân hiệu Học viện Tài chính tại TP.HCM, nhìn từ sân trường" width="1200" height="720" fetchpriority="high">
    ${nextOpp?`<a class="float f1" href="#co-hoi"><span class="dot">Sắp hết hạn</span><b>${esc(nextOpp.t)}</b><small>Hạn ${esc(nextOpp.dlt||vn(nextOpp.d))}</small></a>`:''}
    ${nextEv&&!(nextOpp&&nextEv.opp===nextOpp.id)?`<a class="float f2" href="#lich"><span class="dot">Sự kiện tiếp theo</span><b>${esc(nextEv.t)}</b><small>${vn(nextEv.d)}${nextEv.time?' · '+esc(nextEv.time):''}</small></a>`:(fp=>fp?`<a class="float f2" href="#bai-${fp.id}"><span class="dot">Bài mới</span><b>${esc(fp.t)}</b><small>${esc(fp.d)}</small></a>`:'')(byNew.find(x=>!nextOpp||x.id!==nextOpp.post))}</div>
  </div></section>
@@ -867,18 +878,18 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
 
  <section class="band"><div class="wrap">
   <div class="head rv"><div><h2>Ba chuyên mục</h2><p>Chọn lĩnh vực bạn quan tâm.</p></div></div>
-  <div class="cats">${Object.entries(CATS).map(([k,c])=>`<a class="cat rv" href="#${k}"><div class="ic">${icon(k,40)}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="go"><span>${P.filter(p=>p.cat===k).length} bài viết · ${OPP.filter(o=>o.cat===k&&left(o.d)>=0).length} cơ hội</span><span>→</span></div></a>`).join('')}</div>
+  <div class="cats">${Object.entries(CATS).map(([k,c])=>`<a class="cat rv" href="#${k}"><div class="ic">${icon(k,40)}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="go"><span>${P.filter(p=>p.cat===k).length} bài viết${(n=>n?' · '+n+' cơ hội đang mở':'')(OPP.filter(o=>o.cat===k&&left(o.d)>=0).length)}</span><span>→</span></div></a>`).join('')}</div>
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="head rv"><div><h2>Bắt đầu trong 3 bước</h2><p>Từ người mới đến người có hồ sơ hoạt động đầy đủ.</p></div></div>
-  <div class="steps"><div class="step rv"><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và mã sinh viên để lưu mọi hoạt động của bạn.</p></div><div class="step rv"><h3>Theo dõi cơ hội</h3><p>Xem cuộc thi, hội thảo đang mở và lịch hoạt động, theo dõi câu lạc bộ bạn quan tâm.</p></div><div class="step rv"><h3>Lưu và chia sẻ</h3><p>Lưu bài, thả tim, bình luận và gửi bài viết về hoạt động của bạn cho ban biên tập.</p></div></div>
+  <div class="steps"><div class="step rv"><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và mã sinh viên để lưu bài, bình luận và gửi bài viết.</p></div><div class="step rv"><h3>Theo dõi cơ hội</h3><p>Xem cuộc thi, hội thảo đang mở và lịch hoạt động, theo dõi câu lạc bộ bạn quan tâm.</p></div><div class="step rv"><h3>Lưu và chia sẻ</h3><p>Lưu bài, thả tim, bình luận và gửi bài viết về hoạt động của bạn cho ban biên tập.</p></div></div>
   <div class="acts rv" style="margin-top:20px">${me?'<a class="btn fill" href="#ca-nhan">Xem hồ sơ của bạn</a>':'<button class="btn fill" type="button" data-open="signup">Tạo tài khoản miễn phí</button>'}<a class="btn" href="#gioi-thieu">Tìm hiểu về dự án</a></div>
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><h2>Tiêu điểm</h2><p>Bài viết được đọc nhiều nhất.</p></div></div>
-  <a class="spot rv" href="#bai-${top[0].id}">${pic(top[0],'(max-width: 700px) 92vw, 640px')}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[top[0].cat].short)}</span><h3>${esc(top[0].t)}</h3><p>${esc(top[0].s)}</p><span class="meta">${esc(top[0].d)} · ${esc(top[0].a)}${pstat(top[0])}</span><span class="more">Đọc bài →</span></div></a>
+  <div class="head rv"><div><h2>Tiêu điểm</h2><p>Một trong những bài được đọc nhiều nhất.</p></div></div>
+  <a class="spot rv" href="#bai-${sp.id}">${pic(sp,'(max-width: 700px) 92vw, 640px')}<div class="bd"><span class="tag" style="align-self:flex-start">${esc(CATS[sp.cat].short)}</span><h3>${esc(sp.t)}</h3><p>${esc(sp.s)}</p><span class="meta">${esc(sp.d)} · ${esc(sp.a)}${pstat(sp)}</span><span class="more">Đọc bài →</span></div></a>
  </div></section>
 
  <section class="band soft" id="bai-viet"><div class="wrap two">
@@ -889,14 +900,13 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
    <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
   </aside></div></section>
 
- <section class="band"><div class="wrap share rv"><div><h2>Bạn có câu chuyện muốn chia sẻ?</h2><p>Gửi bài viết về cuộc thi, CLB hay chuyến kiến tập của bạn, hoặc để lại email để nhận bản tin hoạt động mỗi tuần.</p></div>
-  <form class="nl" id="nl"><label for="nl-e" class="sr-only">Email nhận bản tin</label><input id="nl-e" type="email" placeholder="Email của bạn" autocomplete="email" required><button class="btn fill" type="submit">Nhận bản tin</button><button class="btn" type="button" data-open="submit">Gửi bài viết</button><span class="nlmsg" id="nlmsg" role="status"></span></form></div></section>`;
+ <section class="band"><div class="wrap share rv"><div><h2>Bạn có câu chuyện muốn chia sẻ?</h2><p>Gửi bài viết về cuộc thi, CLB hay chuyến kiến tập của bạn cho ban biên tập. Muốn nhận tin sớm nhất, hãy theo dõi fanpage chính thức của Phân hiệu.</p></div>
+  <div class="nl"><button class="btn fill" type="button" data-open="submit">Gửi bài viết</button><a class="btn" href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Theo dõi fanpage ↗</a><button class="btn" type="button" data-bot="">Hỏi trợ lý</button></div></div></section>`;
  bind();
  document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const st=Math.max(1,Math.ceil(n/30));const t=setInterval(()=>{i=Math.min(n,i+st);el.textContent=i;if(i>=n)clearInterval(t)},35)});
  const op=document.getElementById('opps');
  document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>op.scrollBy({left:+b.dataset.sc*op.clientWidth*0.8,behavior:'smooth'})));
  document.getElementById('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const q=document.getElementById('q');q.value=b.dataset.tag;state.q=b.dataset.tag;state.cat='all';drawList();q.scrollIntoView({block:'center',behavior:'smooth'})});
- document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('nlmsg');m.textContent='Cảm ơn bạn! Bản tin sẽ được gửi khi hệ thống email ra mắt.';m.style.display='block';e.target.reset();toast('Đã ghi nhận email của bạn.')});
 };
 
 /* ===== Trang chuyên mục ===== */
@@ -971,8 +981,8 @@ const aboutPage=()=>{app.innerHTML=`${pageHead([['Giới thiệu']],'Về dự �
   <div class="cats"><div class="cat"><div class="ic">${icon('hoc-thuat',36)}</div><h3>Thông tin phân tán</h3><p>Cuộc thi, CLB, kiến tập được đăng rải rác trên nhiều fanpage và nhóm chat. Sinh viên dễ bỏ lỡ hạn đăng ký.</p></div><div class="cat"><div class="ic">${icon('clb-doan-hoi',36)}</div><h3>Tân sinh viên bỡ ngỡ</h3><p>Năm nhất chưa biết nên tham gia gì, bắt đầu từ đâu và cần chuẩn bị những gì.</p></div><div class="cat"><div class="ic">${icon('kien-tap',36)}</div><h3>Kinh nghiệm bị thất lạc</h3><p>Bài học từ các khóa trước không được lưu lại, mỗi khóa lại bắt đầu từ con số 0.</p></div></div>
  </div></section>
  <section class="band soft"><div class="wrap two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, hội thảo, CLB và kiến tập kèm hạn chót và đường dẫn tới thông báo gốc.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bài viết do chính sinh viên kể lại, chia theo ba chuyên mục.</li><li><b>Hồ sơ hoạt động cá nhân.</b> Lưu lại những gì bạn đã đăng ký và tham gia.</li></ul></div>
-  <div><h2 class="h2">Lộ trình phát triển</h2><ol class="timeline"><li class="done"><b>Giai đoạn 1 · Giao diện và nội dung</b><span>Trang chủ, ba chuyên mục, bài viết, lịch, câu lạc bộ.</span></li><li class="done"><b>Giai đoạn 2 · Tài khoản</b><span>Đăng ký, đăng nhập, quên mật khẩu, trang cá nhân.</span></li><li class="now"><b>Giai đoạn 3 · Đăng ký hoạt động và quản trị</b><span>Lưu đăng ký lên máy chủ, trang quản trị đăng bài và duyệt bài gửi.</span></li><li><b>Giai đoạn 4 · Điểm danh QR</b><span>Quét mã tại sự kiện, hoạt động tự vào hồ sơ của sinh viên.</span></li></ol></div>
+  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, hội thảo, CLB và kiến tập kèm hạn chót và đường dẫn tới thông báo gốc.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bài viết do chính sinh viên kể lại, chia theo ba chuyên mục.</li><li><b>Trợ lý hỏi đáp.</b> Hỏi nhanh về địa chỉ, ngành học, tuyển sinh, CLB và sự kiện, trả lời ngay từ dữ liệu đã kiểm chứng.</li><li><b>Hồ sơ cá nhân.</b> Lưu bài viết, theo dõi câu lạc bộ và xem lại các bài bạn đã gửi.</li></ul></div>
+  <div><h2 class="h2">Lộ trình phát triển</h2><ol class="timeline"><li class="done"><b>Giai đoạn 1 · Giao diện và nội dung</b><span>Trang chủ, ba chuyên mục, bài viết, lịch hoạt động, câu lạc bộ.</span></li><li class="done"><b>Giai đoạn 2 · Tài khoản và dữ liệu</b><span>Đăng ký, đăng nhập, lưu bài, bình luận, thả tim, trang quản trị duyệt bài gửi.</span></li><li class="now"><b>Giai đoạn 3 · Nội dung thật và trợ lý hỏi đáp</b><span>Bài tổng hợp có nguồn và ảnh hoạt động thật, trợ lý trả lời câu hỏi về Phân hiệu.</span></li><li><b>Giai đoạn 4 · Kết nối câu lạc bộ</b><span>CLB tự đăng tin tuyển thành viên, sinh viên đăng ký hoạt động ngay trên trang khi Phân hiệu đồng ý.</span></li></ol></div>
  </div></section>
  <section class="band"><div class="wrap">
   <div class="head"><div><h2>Nhóm thực hiện</h2><p>Sinh viên Học viện Tài chính, Phân hiệu TP.HCM.</p></div></div>
@@ -983,33 +993,33 @@ const aboutPage=()=>{app.innerHTML=`${pageHead([['Giới thiệu']],'Về dự �
   <details><summary>Đây có phải website chính thức của Học viện Tài chính không?</summary><p>Không. Đây là dự án của một nhóm sinh viên Phân hiệu TP.HCM. Thông tin chính thức vui lòng xem tại website của Học viện.</p></details>
   <details><summary>Tạo tài khoản có mất phí không?</summary><p>Hoàn toàn miễn phí. Bạn chỉ cần email và nên điền mã sinh viên để hồ sơ hoạt động chính xác.</p></details>
   <details><summary>Làm sao để gửi bài viết về hoạt động của mình?</summary><p>Đăng nhập rồi bấm “Gửi bài viết”. Ban biên tập sẽ đọc, góp ý và đăng bài trong vòng một tuần.</p></details>
-  <details><summary>CLB của mình muốn đăng tin tuyển thành viên?</summary><p>Liên hệ nhóm qua email ở cuối trang. Chúng mình sẽ đăng tin và thêm CLB vào danh bạ miễn phí.</p></details>
-  <details><summary>Dữ liệu cá nhân của mình được dùng thế nào?</summary><p>Chỉ dùng để quản lý tài khoản và đăng ký hoạt động. Xem chi tiết tại <a href="#chinh-sach">Chính sách quyền riêng tư</a>.</p></details>
+  <details><summary>CLB của mình muốn đăng tin tuyển thành viên?</summary><p>Bấm “Gửi bài, góp ý cho ban biên tập” ở cuối trang và để lại thông tin CLB. Chúng mình sẽ đăng tin và cập nhật danh bạ miễn phí.</p></details>
+  <details><summary>Dữ liệu cá nhân của mình được dùng thế nào?</summary><p>Chỉ dùng để quản lý tài khoản, lưu bài, bình luận và xử lý bài viết bạn gửi. Xem chi tiết tại <a href="#chinh-sach">Chính sách quyền riêng tư</a>.</p></details>
  </div></section>`;setTitle('Giới thiệu')};
 
 /* ===== Chính sách ===== */
-const policyPage=()=>{app.innerHTML=`${pageHead([['Chính sách quyền riêng tư']],'Chính sách quyền riêng tư','Cập nhật ngày 09/12/2026. Chúng mình chỉ thu thập những gì thật sự cần.')}
+const policyPage=()=>{app.innerHTML=`${pageHead([['Chính sách quyền riêng tư']],'Chính sách quyền riêng tư','Cập nhật ngày 10/12/2026. Chúng mình chỉ thu thập những gì thật sự cần.')}
  <section class="band"><div class="wrap prose">
-  <h2>1. Thông tin được thu thập</h2><ul><li>Họ tên, mã sinh viên và email khi bạn tạo tài khoản.</li><li>Danh sách hoạt động bạn đăng ký, bài viết bạn lưu hoặc thích.</li><li>Số lượt truy cập tổng (không gắn với cá nhân).</li></ul>
-  <h2>2. Mục đích sử dụng</h2><p>Quản lý tài khoản, xác nhận đăng ký hoạt động, gửi thông báo liên quan đến hoạt động bạn đã đăng ký. Chúng mình không bán hay chia sẻ dữ liệu cho bên thứ ba vì mục đích quảng cáo.</p>
-  <h2>3. Lưu trữ và bảo mật</h2><p>Tài khoản được quản lý bởi dịch vụ Supabase (máy chủ tại Singapore). Mật khẩu được mã hóa và nhóm thực hiện không thể xem. Một số tùy chọn như bài đã lưu được ghi trên trình duyệt của bạn (localStorage).</p>
-  <h2>4. Quyền của bạn</h2><p>Bạn có thể sửa thông tin trong Trang cá nhân, hoặc gửi email yêu cầu xóa tài khoản và toàn bộ dữ liệu. Yêu cầu được xử lý trong 7 ngày.</p>
-  <h2>5. Liên hệ</h2><p>Mọi câu hỏi về quyền riêng tư, vui lòng liên hệ nhóm thực hiện qua email ở cuối trang.</p>
+  <h2>1. Thông tin được thu thập</h2><ul><li>Họ tên, mã sinh viên và email khi bạn tạo tài khoản.</li><li>Bài viết bạn lưu hoặc thích, bình luận, câu lạc bộ bạn theo dõi và bài viết bạn gửi.</li><li>Số lượt truy cập tổng (không gắn với cá nhân).</li></ul>
+  <h2>2. Mục đích sử dụng</h2><p>Quản lý tài khoản, hiển thị bình luận, duyệt và phản hồi bài viết bạn gửi. Chúng mình không bán hay chia sẻ dữ liệu cho bên thứ ba vì mục đích quảng cáo.</p>
+  <h2>3. Lưu trữ và bảo mật</h2><p>Tài khoản được quản lý bởi dịch vụ Supabase (máy chủ tại Singapore). Mật khẩu được mã hóa và nhóm thực hiện không thể xem. Một số tùy chọn được ghi trên trình duyệt của bạn (localStorage). Trợ lý hỏi đáp chạy ngay trên trình duyệt, câu hỏi của bạn không được gửi đi đâu.</p>
+  <h2>4. Quyền của bạn</h2><p>Bạn có thể sửa thông tin trong Trang cá nhân, hoặc gửi yêu cầu xóa tài khoản và toàn bộ dữ liệu qua mục “Gửi bài, góp ý cho ban biên tập”. Yêu cầu được xử lý trong 7 ngày.</p>
+  <h2>5. Liên hệ</h2><p>Mọi câu hỏi về quyền riêng tư, bạn gửi cho nhóm thực hiện qua mục “Gửi bài, góp ý cho ban biên tập” ở cuối trang.</p>
  </div></section>`;setTitle('Chính sách quyền riêng tư')};
 
 /* ===== Trang cá nhân ===== */
 const profilePage=()=>{
- if(!me){app.innerHTML=`${pageHead([['Trang cá nhân']],'Trang cá nhân','')}<section class="band"><div class="wrap"><div class="gate"><div class="ic" style="margin:0 auto 14px">${icon('hoc-thuat',36)}</div><h2>Đăng nhập để xem hồ sơ hoạt động</h2><p class="muted">Hồ sơ lưu các hoạt động bạn đã đăng ký, bài viết đã lưu và câu lạc bộ bạn theo dõi.</p><div class="acts"><button class="btn fill" type="button" data-open="login">Đăng nhập</button><button class="btn" type="button" data-open="signup">Tạo tài khoản</button></div></div></div></section>`;setTitle('Trang cá nhân');return}
+ if(!me){app.innerHTML=`${pageHead([['Trang cá nhân']],'Trang cá nhân','')}<section class="band"><div class="wrap"><div class="gate"><div class="ic" style="margin:0 auto 14px">${icon('hoc-thuat',36)}</div><h2>Đăng nhập để xem hồ sơ hoạt động</h2><p class="muted">Hồ sơ lưu bài viết bạn đã lưu, bài bạn đã gửi và câu lạc bộ bạn theo dõi.</p><div class="acts"><button class="btn fill" type="button" data-open="login">Đăng nhập</button><button class="btn" type="button" data-open="signup">Tạo tài khoản</button></div></div></div></section>`;setTitle('Trang cá nhân');return}
  const md=me.user_metadata||{},regs=getRegs(),saved=getSaved(),fol=getFollow(),lk=getLiked();
  const subs=getSubs().map(x=>({id:x.id,t:x.title||x.t,cat:x.cat,ts:x.created_at?Date.parse(x.created_at):x.ts,st:x.status||'pending',note:x.review_note,n:x.body?x.body.length:0}));
  const rl=Object.entries(regs).map(([id,ts])=>({o:OPP.find(x=>x.id===id),ts})).filter(x=>x.o).sort((a,b)=>b.ts-a.ts);
  app.innerHTML=`<section class="band pagehead"><div class="wrap">${crumb([['Trang cá nhân']])}<div class="prof"><div class="avatar" aria-hidden="true">${esc(initials(nameOf(me)))}</div><div style="flex:1"><h1>${esc(nameOf(me))}</h1><p class="lead" style="margin-top:4px">${md.student_id?'MSSV '+esc(md.student_id)+' · ':''}${md.class_name?'Lớp '+esc(md.class_name)+' · ':''}${esc(me.email||'')}</p>${me.created_at?`<span class="meta">Thành viên từ ${vn(new Date(me.created_at))}</span>`:''}</div>${CLOUD.admin?'<a class="btn sm" href="#quan-tri">Mở trang quản trị</a>':''}</div></div></section>
  <section class="band"><div class="wrap">
-  <div class="stats4"><div class="stat"><b>${rl.length}</b><span>hoạt động đã đăng ký</span></div><div class="stat"><b>${saved.length}</b><span>bài viết đã lưu</span></div><div class="stat"><b>${subs.length}</b><span>bài viết đã gửi</span></div><div class="stat"><b>${fol.length}</b><span>CLB đang theo dõi</span></div></div>
+  <div class="stats4">${rl.length?`<div class="stat"><b>${rl.length}</b><span>hoạt động đã đăng ký</span></div>`:`<div class="stat"><b>${lk.length}</b><span>bài viết đã thích</span></div>`}<div class="stat"><b>${saved.length}</b><span>bài viết đã lưu</span></div><div class="stat"><b>${subs.length}</b><span>bài viết đã gửi</span></div><div class="stat"><b>${fol.length}</b><span>CLB đang theo dõi</span></div></div>
   <div class="two">
    <div>
     <h2 class="h2">Hồ sơ hoạt động</h2>
-    ${rl.length?`<ul class="tl">${rl.map(({o,ts})=>`<li><div><b>${esc(o.t)}</b><span class="meta" style="display:block">${esc(o.k)} · ${esc(o.org)} · Đăng ký ngày ${vn(new Date(ts))}</span></div>${left(o.d)>=0?'<span class="dl">Chờ diễn ra</span>':'<span class="dl off">Đã đóng</span>'}</li>`).join('')}</ul>`:`<div class="empty" style="margin-bottom:28px">Bạn chưa đăng ký hoạt động nào. <a class="more" href="#co-hoi">Xem cơ hội đang mở →</a></div>`}
+    ${rl.length?`<ul class="tl">${rl.map(({o,ts})=>`<li><div><b>${esc(o.t)}</b><span class="meta" style="display:block">${esc(o.k)} · ${esc(o.org)} · Đăng ký ngày ${vn(new Date(ts))}</span></div>${left(o.d)>=0?'<span class="dl">Chờ diễn ra</span>':'<span class="dl off">Đã đóng</span>'}</li>`).join('')}</ul>`:`<div class="empty" style="margin-bottom:28px">Hiện các hoạt động nhận đăng ký qua thông báo gốc của Phân hiệu. <a class="more" href="#co-hoi">Xem cơ hội đang mở →</a></div>`}
     <div class="head" style="margin-bottom:10px"><h2 class="h2" style="margin:0">Bài viết đã gửi</h2><button class="btn sm" type="button" data-open="submit">+ Gửi bài mới</button></div>
     ${subs.length?`<ul class="tl">${subs.map(x=>{const post=x.st==='approved'&&P.find(p=>p.subId===x.id);return `<li><div><b>${post?`<a class="more" href="#bai-${post.id}">${esc(x.t)}</a>`:esc(x.t)}</b><span class="meta" style="display:block">${esc(CATS[x.cat].short)} · Gửi ngày ${vn(new Date(x.ts))}${x.n?' · '+x.n+' ký tự':''}</span>${x.st==='rejected'&&x.note?`<span class="rnote" style="display:block">Phản hồi của ban biên tập: ${esc(x.note)}</span>`:''}</div><span class="dl${ST[x.st][1]}">${x.st==='rejected'?'Chưa được duyệt':ST[x.st][0]}</span></li>`}).join('')}</ul>`:'<div class="empty" style="margin-bottom:28px">Bạn chưa gửi bài nào. Chia sẻ trải nghiệm của bạn để giúp các bạn khóa sau nhé.</div>'}
     <h2 class="h2">Bài viết đã lưu</h2>
@@ -1246,58 +1256,194 @@ document.getElementById('sbtn').addEventListener('click',()=>openSearch());
 
 /* ===== Trợ lý hỏi đáp =====
    Chạy hoàn toàn trên trình duyệt, không gọi AI hay máy chủ nào. Chỉ trả lời từ thông tin đã kiểm chứng
-   (website Phân hiệu, bài x_126 "Một năm nhìn lại") và dữ liệu thật trên trang (bài viết, cơ hội, lịch, CLB).
+   (website Phân hiệu, bài x_126 "Một năm nhìn lại", banner Tuyển sinh 2026) và dữ liệu thật trên trang (bài viết, cơ hội, lịch, CLB).
+   Cách hiểu câu hỏi: bỏ dấu, mở rộng từ viết tắt (sdt, ko, j, ntn, clb…), chấp nhận gõ sai 1 ký tự ở từ dài,
+   chấm điểm theo cụm từ khóa. Câu hỏi cụ thể (chỉ hỏi số điện thoại, năm thành lập, hạn nộp…) có câu trả lời riêng;
+   hỏi về một sự kiện thì trả lời đúng thời gian hoặc địa điểm, và nhớ sự kiện đó cho câu hỏi tiếp theo.
    Học phí, điểm chuẩn thay đổi theo năm nên luôn dẫn về trang tuyển sinh chính thức. */
-const BR={addr:'Số B2/1A, đường 385, phường Tăng Nhơn Phú, TP. Hồ Chí Minh',tel:['0983 069 688','0961 767 688'],mail:'phanhieuhcm@hvtc.edu.vn',web:'https://phanhieuhcm.hvtc.edu.vn/',ts:'https://phanhieuhcm.hvtc.edu.vn/Tuyen-sinh-Dai-hoc-chinh-quy_77.html',fb:'https://www.facebook.com/AOF.HCMC',nam:'https://phanhieuhcm.hvtc.edu.vn/x_126.html'};
+const BR={addr:'Số B2/1A, đường 385, phường Tăng Nhơn Phú, TP. Hồ Chí Minh',tel:['0983 069 688','0961 767 688'],mail:'phanhieuhcm@hvtc.edu.vn',web:'https://phanhieuhcm.hvtc.edu.vn/',ts:'https://phanhieuhcm.hvtc.edu.vn/Tuyen-sinh-Dai-hoc-chinh-quy_77.html',fb:'https://www.facebook.com/AOF.HCMC',nam:'https://phanhieuhcm.hvtc.edu.vn/x_126.html',code:'HTS'};
+/* Linh vật của trợ lý: robot sinh viên đội mũ cử nhân, nhóm tự vẽ bằng SVG */
+const MFACE=`<rect x="4.5" y="33" width="8" height="15" rx="4" fill="#d9f0e1" stroke="#0b5e2f" stroke-width="2.6"/><rect x="51.5" y="33" width="8" height="15" rx="4" fill="#d9f0e1" stroke="#0b5e2f" stroke-width="2.6"/><rect x="10" y="21" width="44" height="38" rx="15" fill="#fff" stroke="#0b5e2f" stroke-width="3"/><rect x="16" y="29" width="32" height="22" rx="10" fill="#0b5e2f"/><path class="eye" d="M22.5 41.5q3.5-5.5 7 0M34.5 41.5q3.5-5.5 7 0" stroke="#a6f0c4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M29 45.5q3 2.6 6 0" stroke="#f6cf57" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M19 19.5h26v5.5q-13 4.5-26 0z" fill="#0b5e2f"/><path d="M32 5l26 9.5-26 9.5-26-9.5z" fill="#0f7a3d" stroke="#0b5e2f" stroke-width="2" stroke-linejoin="round"/><path d="M32 14.5l19 3.2v8.3" stroke="#f6cf57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="27.5" r="2.8" fill="#f6cf57"/>`;
+const mascot=s=>`<svg class="mascot" viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true" focusable="false">${MFACE}</svg>`;
+const mascotFull=s=>`<svg class="mascot full" viewBox="0 0 120 124" width="${s}" height="${Math.round(s*124/120)}" aria-hidden="true" focusable="false"><ellipse cx="60" cy="118" rx="30" ry="4.5" fill="#e8f1eb"/><rect x="9" y="14" width="30" height="21" rx="9" fill="#fff" stroke="#0b5e2f" stroke-width="2.4"/><path d="M26 34.5l-3 6.5 9-6.5" fill="#fff" stroke="#0b5e2f" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 34h4" stroke="#fff" stroke-width="3"/><circle class="d1" cx="17.5" cy="24.5" r="2.4" fill="#0f7a3d"/><circle class="d2" cx="24" cy="24.5" r="2.4" fill="#0f7a3d"/><circle class="d3" cx="30.5" cy="24.5" r="2.4" fill="#0f7a3d"/><path d="M103 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6cf57"/><path d="M111 36l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#f6cf57"/><rect x="54" y="80" width="12" height="7" fill="#0b5e2f"/><path d="M40 94C31 97 28 104 30 110" stroke="#0b5e2f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="30.5" cy="110" r="5" fill="#fff" stroke="#0b5e2f" stroke-width="2.6"/><g class="wave"><path d="M80 93C90 88 94 79 93 70" stroke="#0b5e2f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="93" cy="68" r="5" fill="#fff" stroke="#0b5e2f" stroke-width="2.6"/></g><rect x="37" y="85" width="46" height="29" rx="13" fill="#fff" stroke="#0b5e2f" stroke-width="3"/><rect x="49" y="92" width="22" height="14" rx="4.5" fill="#eef7f1"/><path d="M53.5 97h13M53.5 101.5h8" stroke="#0f7a3d" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(28 22)">${MFACE}</g></svg>`;
 const xl=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`;
 const il=(h,t)=>`<a href="${esc(h)}">${esc(t)}</a>`;
 const telL=()=>BR.tel.map(t=>`<a href="tel:${t.replace(/\s/g,'')}">${t}</a>`).join(' hoặc ');
+const mapQ=encodeURIComponent('Phân hiệu Học viện Tài chính, '+BR.addr);
+const rel=d=>{const n=left(d);return n===0?'hôm nay':n===1?'ngày mai':n>0?'còn '+n+' ngày':n===-1?'hôm qua':'đã diễn ra'};
+const when=e=>`${e.time?e.time.toLowerCase()+' ':''}${vn(e.d)}`;
+
+/* ---- Hiểu câu hỏi ---- */
+const ABBR={j:'gi',gj:'gi',z:'vay',v:'vay',ko:'khong',k:'khong',kh:'khong',hok:'khong',hong:'khong',khg:'khong',kg:'khong',ntn:'nhu the nao',bn:'bao nhieu',bnh:'bao nhieu',sdt:'so dien thoai',sđt:'so dien thoai',dt:'dien thoai',hp:'hoc phi',clb:'cau lac bo',ktx:'ky tuc xa',sv:'sinh vien',gv:'giang vien',hvtc:'hoc vien tai chinh',aof:'hoc vien tai chinh',dk:'dang ky',dki:'dang ky',dky:'dang ky',dkxt:'dang ky xet tuyen',nckh:'nghien cuu khoa hoc',lh:'lien he',fb:'facebook',ib:'nhan tin',dc:'duoc',r:'roi',tks:'cam on',thks:'cam on',thanks:'cam on',thank:'cam on',ty:'cam on',cty:'cong ty',dn:'doanh nghiep',tt:'thuc tap',bctt:'bao cao thuc te',ncs:'nghien cuu sinh',ths:'thac si',ts:'tien si',lcd:'lien chi doan',hcm:'tp hcm',tphcm:'tp hcm',hn:'ha noi',ad:'ban',mk:'mat khau',tk:'tai khoan'};
+const tokz=q=>norm(q).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).flatMap(w=>(ABBR[w]||w).split(' '));
+/* gần đúng: sai 1 ký tự (thêm, bớt, thay, đảo chỗ), giữ nguyên 2 chữ đầu; không coi "doan" và "doanh", "thang" và "trang" là một */
+const near=(a,b)=>{if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1||Math.min(la,lb)<3||Math.max(la,lb)<4||a.slice(0,2)!==b.slice(0,2)||/\d/.test(a+b)||a.startsWith(b)||b.startsWith(a))return false;
+ const d=[];for(let i=0;i<=la;i++){d[i]=[i];for(let j=1;j<=lb;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=la;i++)for(let j=1;j<=lb;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+ return d[la][lb]<=1};
+const findAt=(T,k)=>{const w=k.split(' ');for(let i=0;i+w.length<=T.length;i++){let ex=0,fz=0,okk=true;for(let j=0;j<w.length;j++){if(T[i+j]===w[j])ex++;else if(near(T[i+j],w[j]))fz++;else{okk=false;break}}
+ if(okk&&(fz===0||(w.length>1?fz===1&&ex>=1:w[0].length>=5&&T[i].length>=4)))return i}return -1};
+const match=(T,ks)=>{let s=0,w=0;const cov=new Set();ks.forEach(k0=>{const weak=k0[0]==='~',k=weak?k0.slice(1):k0,at=findAt(T,k);if(at<0)return;k.split(' ').forEach((_,i)=>cov.add(at+i));if(weak)w+=k.length;else s+=k.length});return{s,w,cov}};
+const hasK=(T,ks)=>ks.some(k=>findAt(T,k)>=0);
+const SLOT={where:['o dau','dia diem','cho nao','tai dau','noi nao','phong nao'],when:['khi nao','luc nao','bao gio','ngay nao','may gio','thoi gian','hom nao','ngay may','gio nao','thang may']};
+const FILL=new Set('vay the a oi nhi nha nhe ha con thi la co khong ban minh em anh chi ad su kien hoat dong do nay kia day'.split(' '));
+const slotOnly=T=>{const rest=T.filter((t,i)=>!FILL.has(t)&&![...SLOT.where,...SLOT.when,'dang ky','tham gia','the nao','nhu the nao','lam sao','link'].some(k=>{const at=findAt(T,k);return at>=0&&i>=at&&i<at+k.split(' ').length}));return T.length>0&&rest.length===0};
+const slotOf=T=>hasK(T,SLOT.where)?'where':hasK(T,SLOT.when)?'when':hasK(T,['dang ky','tham gia','lam sao','the nao','nhu the nao','link'])?'how':'';
+
+/* ---- Khoảng thời gian: hôm nay, tuần này, tháng 12… ---- */
+const span=T=>{const t=' '+T.join(' ')+' ',d0=new Date(today),D=(y,m,d)=>new Date(y,m,d),y=today.getFullYear(),m=today.getMonth(),wd=(today.getDay()+6)%7;
+ if(t.includes(' hom nay '))return['hôm nay',d0,d0];
+ if(t.includes(' ngay mai '))return['ngày mai',D(y,m,today.getDate()+1),D(y,m,today.getDate()+1)];
+ if(/ tuan (sau|toi) /.test(t))return['tuần sau',D(y,m,today.getDate()-wd+7),D(y,m,today.getDate()-wd+13)];
+ if(t.includes(' tuan nay '))return['tuần này',D(y,m,today.getDate()-wd),D(y,m,today.getDate()-wd+6)];
+ if(/ tuan truoc /.test(t))return['tuần trước',D(y,m,today.getDate()-wd-7),D(y,m,today.getDate()-wd-1)];
+ if(/ thang (sau|toi) /.test(t))return['tháng sau',D(y,m+1,1),D(y,m+2,0)];
+ if(t.includes(' thang nay '))return['tháng này',D(y,m,1),D(y,m+1,0)];
+ if(t.includes(' thang truoc '))return['tháng trước',D(y,m-1,1),D(y,m,0)];
+ const mm=t.match(/ thang (\d{1,2}) /);if(mm&&+mm[1]>=1&&+mm[1]<=12)return['tháng '+mm[1],D(y,+mm[1]-1,1),D(y,+mm[1],0)];
+ return null};
+
+/* ---- Câu lạc bộ: nhận ra CLB cụ thể khi câu hỏi có chữ "CLB" ---- */
+const CLA={'clb-nckh':['nghien cuu khoa hoc','nghien cuu'],'clb-ke-toan-kiem-toan':['ke toan','kiem toan'],'clb-tai-chinh-ngan-hang':['tai chinh ngan hang','ngan hang','tai chinh'],'clb-ai-truyen-thong':['ai','truyen thong','cong nghe','tri tue nhan tao','media'],'clb-van-nghe-the-thao':['van nghe','the thao','am nhac','ca hat','nhay','bong da','bong chuyen','cau long']};
+const clubOf=T=>{if(!hasK(T,['cau lac bo']))return null;let best=null,bs=0;CLUBS.forEach(c=>{const r=match(T,CLA[c.id]||[]);if(r.s>bs){bs=r.s;best=c}});return best};
+const clubA=c=>`<b>${esc(c.n)}</b> (${esc(c.type)}): ${esc(c.s)}<br>CLB ra mắt ngày 09/11/2026, trực thuộc Liên chi đoàn Phân hiệu. Bạn bấm <b>Theo dõi</b> ở trang Câu lạc bộ để nhận tin; thông tin tuyển thành viên bạn xem trên ${xl(BR.fb,'fanpage Phân hiệu')}.<br>${il('#cau-lac-bo','Xem trang Câu lạc bộ →')}`;
+
+/* ---- Bài viết và sự kiện ---- */
+const STOP=new Set('la gi cua va co khong o cho toi minh ban the nao nhu duoc voi cac nhung mot khi ve tai sao bao nhieu hoi phan hieu hoc vien tai chinh truong sinh vien em anh chi a oi vay thi ma de can muon biet xem nay do hay nhe ha nao dau luc gio ngay thoi gian dia diem ai tp hcm'.split(' '));
+const pad=s=>' '+tokz(s).join(' ')+' ';
+const PIX=new Map();const pix=p=>{if(!PIX.has(p.id))PIX.set(p.id,{T:pad(p.t),G:pad(p.tags.join(' ')),B:pad(p.s+' '+(p.body||''))});return PIX.get(p.id)};
+const findPosts=T=>{const toks=[...new Set(T.filter(w=>w.length>1&&!STOP.has(w)))];if(!toks.length)return[];
+ return P.map(p=>{const x=pix(p);let sc=0,hit=0,th=0;toks.forEach(w=>{const k=' '+w+' ';let h=0;if(x.T.includes(k)){sc+=3;h=1;th++}if(x.G.includes(k)){sc+=2;h=1}if(x.B.includes(k)){sc+=1;h=1}hit+=h});return{p,sc,hit,th,n:toks.length}})
+  .filter(x=>x.sc>=3&&x.hit>=Math.min(2,x.n)).sort((a,b)=>b.sc-a.sc||pts(b.p)-pts(a.p)).slice(0,3)};
+const evOf=p=>EVENTS.filter(e=>e.post===p.id).sort((a,b)=>a.d-b.d)[0];
+const postA=(p,slot,more)=>{const e=evOf(p);let h;
+ if(e&&slot==='where')h=`${esc(e.t)} diễn ra tại <b>${esc(e.w||'Phân hiệu')}</b>, ${when(e)} (${rel(e.d)}).`;
+ else if(e&&slot==='when')h=`${esc(e.t)} diễn ra <b>${when(e)}</b>${e.w?', tại '+esc(e.w):''} (${rel(e.d)}).`;
+ else h=`<b>${esc(p.t)}</b><br>${esc(p.s)}${e?`<small>${left(e.d)>=0?'Sắp diễn ra':'Thời gian'}: ${when(e)}${e.w?' · '+esc(e.w):''}</small>`:''}`;
+ h+=`<br>${il('#bai-'+p.id,'Đọc bài đầy đủ →')}`;
+ if(more&&more.length)h+=`<small>Bài liên quan: ${more.map(x=>il('#bai-'+x.id,x.t)).join(' · ')}</small>`;
+ return h};
+const evList=xs=>`<ul>${xs.map(e=>`<li><b>${when(e)}</b>: ${e.post?il('#bai-'+e.post,e.t):esc(e.t)}</li>`).join('')}</ul>`;
+
+/* ---- Kho câu trả lời. Từ khóa viết không dấu; "~" là từ khóa yếu, chỉ dùng khi không có gì khớp rõ hơn ---- */
 const QA=[
- {id:'chao',k:['xin chao','chao ban','chao','hello','hi','alo','hey'],a:()=>'Chào bạn! Mình là trợ lý của trang Sinh viên Thực tiễn. Bạn có thể hỏi về Phân hiệu, ngành đào tạo, cơ hội đang mở, lịch hoạt động hay câu lạc bộ.'},
- {id:'diachi',k:['o dau','dia chi','dia diem','duong nao','ban do','di den','di toi','nam o','cho nao','vi tri','co so','duong di'],a:()=>`Phân hiệu Học viện Tài chính tại TP.HCM ở <b>${esc(BR.addr)}</b>.<br>${xl('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Phân hiệu Học viện Tài chính, '+BR.addr),'Xem trên Google Maps')}`},
- {id:'lienhe',k:['lien he','so dien thoai','dien thoai','sdt','hotline','email','mail','goi cho','fanpage','facebook','zalo'],a:()=>`Liên hệ chính thức của Phân hiệu:<ul><li>Điện thoại: ${telL()}</li><li>Email: <a href="mailto:${BR.mail}">${BR.mail}</a></li><li>${xl(BR.web,'Website Phân hiệu')} · ${xl(BR.fb,'Fanpage')}</li></ul>`},
- {id:'gioithieu',k:['gioi thieu','phan hieu la gi','thanh lap','lich su','ra doi','nam nao','bao nhieu sinh vien','quy mo','moi thanh lap'],a:()=>`Phân hiệu Học viện Tài chính tại TP.HCM được Bộ Giáo dục và Đào tạo quyết định thành lập ngày <b>14/11/2025</b>. Lễ công bố quyết định diễn ra ngày 20/9/2026.<br>Năm học 2026–2027 là năm học đầu tiên, với gần 150 sinh viên đại học chính quy Khóa 64 (CQ64) và 50 học viên cao học, nghiên cứu sinh.<small>Nguồn: ${xl(BR.nam,'website Phân hiệu')}</small>`},
- {id:'nganh',k:['nganh','dao tao','chuong trinh','chat luong cao','hoc gi','chuyen nganh','acca','icaew','thac si','tien si','sau dai hoc','cao hoc'],a:()=>`Năm 2026, Phân hiệu tuyển sinh 3 ngành đại học chính quy: <b>Tài chính – Ngân hàng, Kế toán và Kiểm toán</b>, với 5 chương trình chất lượng cao theo định hướng chứng chỉ quốc tế. Phân hiệu hợp tác với ACCA và ICAEW.<br>Phân hiệu cũng đào tạo thạc sĩ và tiến sĩ.<small>Chương trình mở mỗi năm có thể khác, bạn xem ${xl(BR.ts,'trang tuyển sinh chính thức')}.</small>`},
- {id:'tuyensinh',k:['tuyen sinh','xet tuyen','diem chuan','diem san','diem','hoc phi','ma truong','to hop','nguyen vong','ho so','chi tieu','hoc bong','thi vao','vao truong','bao nhieu tien','chi phi'],a:()=>`Điểm chuẩn, học phí, học bổng, chỉ tiêu và cách xét tuyển thay đổi theo từng năm, nên mình không tự trả lời để tránh sai.<br>Bạn xem thông báo chính thức ở ${xl(BR.ts,'trang Tuyển sinh của Phân hiệu')} hoặc gọi ${telL()}.`},
- {id:'cohoi',k:['co hoi','cuoc thi','dang ky tham gia','hoi thao','nop bai','han chot','deadline','thi gi','tham gia gi'],a:()=>{const xs=openOpps().sort((a,b)=>a.d-b.d);return xs.length?`Đang có ${xs.length} cơ hội mở:<ul>${xs.map(o=>`<li><b>${esc(o.t)}</b>, ${esc((o.dll||'hạn').toLowerCase())} ${esc(o.dlt||vn(o.d))}. ${o.post?il('#bai-'+o.post,'Xem thể lệ'):''}</li>`).join('')}</ul>${il('#co-hoi','Xem tất cả cơ hội →')}`:`Hiện chưa có cơ hội nào đang mở. Ban biên tập sẽ cập nhật ngay khi Phân hiệu thông báo, bạn cũng có thể theo dõi ${xl(BR.fb,'fanpage Phân hiệu')}.`}},
- {id:'sukien',k:['su kien','lich','sap toi','sap dien ra','hoat dong','tuan nay','thang nay','khi nao','dien ra'],a:()=>{const up=upcoming().slice(0,3),rc=recentEv().slice(0,3);return `${up.length?`Sắp diễn ra:<ul>${up.map(e=>`<li><b>${vn(e.d)}</b>: ${e.post?il('#bai-'+e.post,e.t):esc(e.t)}</li>`).join('')}</ul>`:'Chưa có sự kiện mới được công bố.<br>'}${rc.length?`Vừa diễn ra:<ul>${rc.map(e=>`<li>${vn(e.d)}: ${e.post?il('#bai-'+e.post,e.t):esc(e.t)}</li>`).join('')}</ul>`:''}${il('#lich','Mở lịch hoạt động →')}`}},
- {id:'clb',k:['clb','cau lac bo','dang ky clb','tham gia clb','vao clb','doan','lien chi doan','hoi sinh vien','ngoai khoa','van nghe','the thao','tinh nguyen'],a:()=>`Phân hiệu có ${CLUBS.length} câu lạc bộ trực thuộc Liên chi đoàn, ra mắt ngày 09/11/2026:<ul>${CLUBS.map(c=>`<li>${esc(c.n)}</li>`).join('')}</ul>${il('#cau-lac-bo','Xem và theo dõi câu lạc bộ →')}<small>Thông báo tuyển thành viên sẽ có trên ${xl(BR.fb,'fanpage Phân hiệu')}.</small>`},
- {id:'nghe',k:['doanh nghiep','thuc tap','kien tap','viec lam','tuyen dung','doi tac','ngan hang nao','ra truong','nghe nghiep','bao cao thuc te','lam o dau'],a:()=>`Phân hiệu đã kết nối với nhiều đơn vị như Vietcombank, Agribank, VietinBank, Kiểm toán TLC, Tân cảng Sóng Thần, Terra Logistics và Hội Doanh nghiệp phường Tăng Nhơn Phú. Học kỳ này có chuỗi 5 buổi báo cáo thực tế với chuyên gia ngân hàng, kế toán, AI, hải quan và logistics.<br>${il('#kien-tap','Đọc bài về kiến tập, doanh nghiệp →')}`},
- {id:'lanhdao',k:['giam doc','lanh dao','hieu truong','ban giam doc','pho giam doc','ai quan ly'],a:()=>`Giám đốc Phân hiệu là <b>PGS.TS Vũ Văn Ninh</b>, Phó Giám đốc là <b>TS. Phạm Minh Việt</b>.`},
- {id:'ktx',k:['ky tuc xa','ktx','cho o','noi o','phong tro'],a:()=>`Phân hiệu có ký túc xá cho sinh viên, nơi có phong trào ${il('#bai-chu-nhat-xanh-ky-tuc-xa','“Chủ nhật Xanh”')}. Điều kiện và cách đăng ký chỗ ở, bạn hỏi Phòng Đào tạo và Công tác sinh viên qua số ${telL()}.`},
- {id:'thanhtich',k:['thanh tich','giai thuong','giai nhat','nckh','nghien cuu khoa hoc','de tai'],a:()=>`Năm 2026, Học viện có 7 đề tài sinh viên vào vòng cấp Bộ và giành 1 giải Nhất, 3 giải Ba, 1 giải Khuyến khích (${il('#bai-nckh-cap-bo-2026','đọc bài')}). Ở Phân hiệu, bạn có thể tham gia CLB Sinh viên Nghiên cứu khoa học và ${il('#bai-hoi-thao-khsv-2026-2027','Hội thảo khoa học sinh viên 2026–2027')}.`},
- {id:'guibai',k:['gui bai','dang bai','viet bai','chia se bai','dong gop','gop y','cong tac vien'],a:()=>`Bạn đăng nhập, rồi bấm <b>Gửi bài viết</b> và điền tiêu đề, chuyên mục, nội dung (ít nhất 200 ký tự). Ban biên tập duyệt xong sẽ đăng lên trang.<br><button class="link" type="button" data-open="submit">Gửi bài viết ngay</button>`},
- {id:'taikhoan',k:['tai khoan','dang nhap','dang ky tai khoan','tao tai khoan','quen mat khau','mat khau','dang xuat','dang ky'],a:()=>`Tài khoản giúp bạn lưu bài, thả tim, bình luận, theo dõi CLB và gửi bài viết. Quên mật khẩu thì bấm “Quên mật khẩu?” trong khung đăng nhập.<br><button class="link" type="button" data-open="login">Đăng nhập</button> · <button class="link" type="button" data-open="signup">Tạo tài khoản</button>`},
- {id:'trangnay',k:['trang nay','website nay','web nay','ai lam','chinh thuc','nhom nao','du an'],a:()=>`Đây là dự án của nhóm sinh viên Phân hiệu, <b>không phải website chính thức</b> của Học viện Tài chính. Bài viết được ban biên tập tóm tắt từ website và fanpage của Phân hiệu, có ghi nguồn. ${il('#gioi-thieu','Tìm hiểu về dự án →')}`},
- {id:'camon',k:['cam on','thank','thanks','tuyet voi','hay qua'],a:()=>'Rất vui được giúp bạn! Cần gì cứ hỏi tiếp nhé.'}
+ {id:'chao',k:['xin chao','chao ban','chao','hello','hi','alo','hey','helo','chao buoi sang','chao buoi toi'],soft:1,a:()=>'Chào bạn! Mình là trợ lý hỏi đáp của trang Sinh viên Thực tiễn. Bạn muốn hỏi gì về Phân hiệu: địa chỉ, ngành học, tuyển sinh, CLB hay sự kiện?',next:['Phân hiệu ở đâu?','Đào tạo ngành gì?','Sự kiện sắp tới']},
+ {id:'bot',k:['ban la ai','ban ten gi','ten ban','ten gi','la bot','chatbot','chat gpt','chatgpt','tro ly','ban la gi','robot','ai tao ra ban','nguoi that'],soft:1,a:()=>'Mình là trợ lý hỏi đáp của trang Sinh viên Thực tiễn, chạy ngay trên trình duyệt của bạn. Mình chỉ trả lời từ thông tin đã kiểm chứng trên website, fanpage của Phân hiệu và dữ liệu của trang. Câu nào chưa chắc, mình chỉ bạn tới nguồn chính thức thay vì đoán.',next:['Phân hiệu ở đâu?','Học phí, điểm chuẩn','Có những CLB nào?']},
+ {id:'diachi',k:['dia chi','duong nao','ban do','di den','di toi','duong di','quan nao','phuong nao','chi duong','huong dan duong','xe buyt','bus','di bang gi','gui xe','google map','map','~o dau','~dia diem','~cho nao','~nam o','~vi tri','~co so','~tai dau'],
+  a:()=>`Phân hiệu Học viện Tài chính tại TP.HCM ở <b>${esc(BR.addr)}</b>.<br>${xl('https://www.google.com/maps/search/?api=1&query='+mapQ,'Xem trên Google Maps')} · ${xl('https://www.google.com/maps/dir/?api=1&destination='+mapQ,'Chỉ đường')}`,
+  sub:[{k:['xe buyt','bus','di bang gi','duong di','chi duong','huong dan duong','di den','di toi'],a:()=>`Mình không có dữ liệu tuyến xe buýt nên không đoán. Bạn mở ${xl('https://www.google.com/maps/dir/?api=1&destination='+mapQ,'chỉ đường Google Maps')} tới Phân hiệu (${esc(BR.addr)}), Maps sẽ gợi ý tuyến xe và đường đi phù hợp.`}],
+  next:['Số điện thoại Phân hiệu','Có ký túc xá không?','Đào tạo ngành gì?']},
+ {id:'lienhe',k:['lien he','so dien thoai','dien thoai','hotline','email','mail','gmail','goi cho','fanpage','facebook','zalo','website','trang web chinh thuc','web chinh thuc','nhan tin','inbox','so may'],
+  a:()=>`Liên hệ chính thức của Phân hiệu:<ul><li>Điện thoại: ${telL()}</li><li>Email: <a href="mailto:${BR.mail}">${BR.mail}</a></li><li>${xl(BR.web,'Website Phân hiệu')} · ${xl(BR.fb,'Fanpage AOF.HCMC')}</li></ul>`,
+  sub:[{k:['so dien thoai','dien thoai','hotline','goi cho','zalo','so may'],a:()=>`Số điện thoại của Phân hiệu: ${telL()}.`},
+   {k:['email','mail','gmail'],a:()=>`Email của Phân hiệu: <a href="mailto:${BR.mail}">${BR.mail}</a>.`},
+   {k:['fanpage','facebook','nhan tin','inbox'],a:()=>`Fanpage chính thức của Phân hiệu: ${xl(BR.fb,'facebook.com/AOF.HCMC')}.`},
+   {k:['website','trang web chinh thuc','web chinh thuc'],a:()=>`Website chính thức của Phân hiệu: ${xl(BR.web,'phanhieuhcm.hvtc.edu.vn')}.`}],
+  next:['Phân hiệu ở đâu?','Học phí, điểm chuẩn','Gửi bài viết thế nào?']},
+ {id:'gioithieu',k:['gioi thieu','phan hieu la gi','thanh lap','lich su','ra doi','bao nhieu sinh vien','quy mo','moi thanh lap','nam thu may','khoa dau','khoa 64','cq64','khoa dau tien','so sinh vien','phan hieu co gi','nam hoc dau tien'],
+  a:()=>`Phân hiệu Học viện Tài chính tại TP.HCM được Bộ Giáo dục và Đào tạo quyết định thành lập ngày <b>14/11/2025</b>, lễ công bố quyết định diễn ra ngày 20/9/2026.<br>Năm học 2026–2027 là năm học đầu tiên, với gần 150 sinh viên đại học chính quy Khóa 64 (CQ64) và 50 học viên cao học, nghiên cứu sinh.<small>Nguồn: ${xl(BR.nam,'website Phân hiệu')}</small>`,
+  sub:[{k:['thanh lap','ra doi','nam nao','khi nao','tu bao gio','bao lau','cong bo','moi thanh lap'],a:()=>`Phân hiệu được Bộ Giáo dục và Đào tạo quyết định thành lập ngày <b>14/11/2025</b>. Lễ công bố quyết định diễn ra ngày 20/9/2026.<small>Nguồn: ${xl(BR.nam,'website Phân hiệu')}</small>`},
+   {k:['bao nhieu sinh vien','so sinh vien','quy mo','bao nhieu ban','so luong','dong khong'],a:()=>`Năm học 2026–2027, Phân hiệu có gần <b>150 sinh viên</b> đại học chính quy Khóa 64 (CQ64) và <b>50 học viên</b> cao học, nghiên cứu sinh.<small>Nguồn: ${xl(BR.nam,'website Phân hiệu')}</small>`},
+   {k:['khoa dau','khoa 64','cq64','khoa dau tien','khoa may','nam hoc dau tien'],a:()=>`Khóa đầu tiên của Phân hiệu là <b>Khóa 64 (CQ64)</b>, làm lễ nhập học ngày 23/8/2026. Năm học 2026–2027 là năm học đầu tiên. ${il('#bai-le-nhap-hoc-khoa-64','Đọc bài lễ nhập học →')}`}],
+  next:['Đào tạo ngành gì?','Ai là Giám đốc Phân hiệu?','Có những CLB nào?']},
+ {id:'nganh',k:['nganh','dao tao','chuong trinh','chat luong cao','hoc gi','chuyen nganh','acca','icaew','chung chi quoc te','thac si','tien si','sau dai hoc','cao hoc','nghien cuu sinh','clc','khoa hoc gi','~ke toan','~kiem toan','~tai chinh ngan hang'],
+  a:()=>`Năm 2026, Phân hiệu tuyển sinh 3 ngành đại học chính quy: <b>Tài chính – Ngân hàng, Kế toán và Kiểm toán</b>, với 5 chương trình chất lượng cao theo định hướng chứng chỉ quốc tế, hợp tác với ACCA và ICAEW. Phân hiệu cũng đào tạo thạc sĩ và tiến sĩ.<small>Chương trình mở mỗi năm có thể khác, bạn xem ${xl(BR.ts,'trang tuyển sinh chính thức')}.</small>`,
+  sub:[{k:['acca','icaew','chung chi quoc te','quoc te'],a:()=>`Phân hiệu hợp tác với <b>ACCA</b> và <b>ICAEW</b>. Năm 2026 có 5 chương trình chất lượng cao theo định hướng chứng chỉ quốc tế, thuộc 3 ngành Tài chính – Ngân hàng, Kế toán và Kiểm toán.`},
+   {k:['thac si','tien si','cao hoc','sau dai hoc','nghien cuu sinh'],a:()=>`Có. Phân hiệu đào tạo cả thạc sĩ và tiến sĩ. Năm học 2026–2027 có 50 học viên cao học và nghiên cứu sinh.<small>Thông tin tuyển sinh sau đại học: ${xl(BR.web,'website Phân hiệu')}</small>`},
+   {k:['chat luong cao','clc'],a:()=>`Năm 2026, Phân hiệu có <b>5 chương trình chất lượng cao</b> theo định hướng chứng chỉ quốc tế (hợp tác với ACCA và ICAEW), thuộc 3 ngành Tài chính – Ngân hàng, Kế toán và Kiểm toán.`},
+   {k:['ke toan','kiem toan','tai chinh ngan hang'],a:T=>{const m=[['tai chinh ngan hang','Tài chính – Ngân hàng'],['kiem toan','Kiểm toán'],['ke toan','Kế toán']].filter(([k])=>findAt(T,k)>=0).map(x=>x[1]);return `Có. ${m.join(', ')} ${m.length>1?'đều là':'là một trong'} 3 ngành đại học chính quy Phân hiệu tuyển sinh năm 2026 (cùng ${['Tài chính – Ngân hàng','Kế toán','Kiểm toán'].filter(x=>!m.includes(x)).join(', ')||'các ngành còn lại'}).<small>Chi tiết chương trình: ${xl(BR.ts,'trang tuyển sinh chính thức')}</small>`}}],
+  next:['Học phí, điểm chuẩn','Mã tuyển sinh là gì?','Có đào tạo thạc sĩ không?']},
+ {id:'tuyensinh',k:['tuyen sinh','xet tuyen','diem chuan','diem san','hoc phi','ma truong','ma tuyen sinh','to hop','nguyen vong','ho so','chi tieu','hoc bong','thi vao','vao truong','bao nhieu tien','chi phi','dang ky xet tuyen','phuong thuc','tien hoc','dong tien','bao nhieu diem','~diem'],
+  a:()=>`Điểm chuẩn, học phí, học bổng, chỉ tiêu và cách xét tuyển thay đổi theo từng năm, nên mình không tự trả lời để tránh sai.<br>Bạn xem thông báo chính thức ở ${xl(BR.ts,'trang Tuyển sinh của Phân hiệu')} hoặc gọi ${telL()}.`,
+  sub:[{k:['ma truong','ma tuyen sinh'],a:()=>`Theo banner Tuyển sinh 2026 trên website Phân hiệu, mã tuyển sinh của Phân hiệu là <b>${BR.code}</b>.<small>Bạn kiểm tra lại trước khi nộp nguyện vọng tại ${xl(BR.ts,'trang Tuyển sinh')}.</small>`},
+   {k:['hoc phi','bao nhieu tien','chi phi','tien hoc','dong tien'],a:()=>`Học phí thay đổi theo từng năm và từng chương trình, nên mình không tự trả lời con số để tránh sai. Bạn xem mức học phí mới nhất ở ${xl(BR.ts,'trang Tuyển sinh của Phân hiệu')} hoặc gọi ${telL()}.`},
+   {k:['diem chuan','diem san','bao nhieu diem','~diem'],a:()=>`Điểm chuẩn công bố theo từng năm và từng phương thức, nên mình không tự trả lời để tránh sai. Bạn xem điểm chuẩn chính thức ở ${xl(BR.ts,'trang Tuyển sinh của Phân hiệu')}.`},
+   {k:['hoc bong'],a:()=>`Chính sách học bổng do Phân hiệu công bố theo từng năm, mình không tự trả lời để tránh sai. Bạn xem ${xl(BR.ts,'trang Tuyển sinh')} hoặc hỏi ${xl(BR.fb,'fanpage Phân hiệu')}.`}],
+  next:['Mã tuyển sinh là gì?','Đào tạo ngành gì?','Số điện thoại Phân hiệu']},
+ {id:'cohoi',k:['co hoi','cuoc thi','dang ky tham gia','hoi thao','nop bai','han chot','deadline','thi gi','tham gia gi','gui bai hoi thao','bai du thi','het han','han nop'],
+  a:()=>{const xs=openOpps().sort((a,b)=>a.d-b.d);return xs.length?`Đang có ${xs.length} cơ hội mở:<ul>${xs.map(o=>`<li><b>${esc(o.t)}</b>, ${esc((o.dll||'hạn').toLowerCase())} ${esc(o.dlt||vn(o.d))} (${rel(o.d)}). ${o.post?il('#bai-'+o.post,'Xem thể lệ'):''}</li>`).join('')}</ul>${il('#co-hoi','Xem tất cả cơ hội →')}`:`Hiện chưa có cơ hội nào đang mở. Ban biên tập sẽ cập nhật ngay khi Phân hiệu thông báo, bạn cũng có thể theo dõi ${xl(BR.fb,'fanpage Phân hiệu')}.`},
+  sub:[{k:['han chot','deadline','het han','han nop','con may ngay','bao gio het','khi nao het','han cuoi'],a:()=>{const xs=openOpps().sort((a,b)=>a.d-b.d);return xs.length?xs.map(o=>`${esc(o.dll||'Hạn')} <b>${esc(o.t)}</b>: <b>${esc(o.dlt||vn(o.d))}</b> (${rel(o.d)}). ${o.post?il('#bai-'+o.post,'Xem thể lệ →'):''}`).join('<br>'):'Hiện không có cơ hội nào đang nhận hồ sơ.'}}],
+  next:['Hạn nộp bài hội thảo?','Sự kiện sắp tới','Gửi bài viết thế nào?']},
+ {id:'sukien',k:['su kien','lich hoat dong','sap toi','sap dien ra','hoat dong gi','hoat dong nao','co gi','~lich','~hoat dong'],
+  a:()=>{const up=upcoming().slice(0,3),rc=recentEv().slice(0,3);return `${up.length?`Sắp diễn ra:${evList(up)}`:'Chưa có sự kiện mới được công bố.<br>'}${rc.length?`Vừa diễn ra:${evList(rc)}`:''}${il('#lich','Mở lịch hoạt động →')}`},
+  next:['Tháng này có gì?','Cơ hội đang mở','Có những CLB nào?']},
+ {id:'moi',k:['tin moi','bai moi','co gi moi','moi nhat','tin tuc','bai viet moi'],a:()=>`3 bài mới nhất trên trang:<ul>${byNew.slice(0,3).map(p=>`<li>${il('#bai-'+p.id,p.t)} <small style="display:inline">(${esc(p.d)})</small></li>`).join('')}</ul>${il('#bai-viet','Xem tất cả bài viết →')}`,next:['Sự kiện sắp tới','Cơ hội đang mở']},
+ {id:'clb',k:['cau lac bo','lien chi doan','doan thanh nien','hoi sinh vien','ngoai khoa','~doan'],
+  a:()=>`Phân hiệu có ${CLUBS.length} câu lạc bộ trực thuộc Liên chi đoàn, ra mắt ngày 09/11/2026:<ul>${CLUBS.map(c=>`<li>${esc(c.n)}</li>`).join('')}</ul>${il('#cau-lac-bo','Xem và theo dõi câu lạc bộ →')}`,
+  sub:[{k:['dang ky','tham gia','gia nhap','tuyen thanh vien','ung tuyen','lam sao','vao clb','vao cau lac bo'],a:()=>`Để tham gia câu lạc bộ: bạn bấm <b>Theo dõi</b> CLB mình thích ở ${il('#cau-lac-bo','trang Câu lạc bộ')} để nhận tin, rồi để ý thông báo tuyển thành viên trên ${xl(BR.fb,'fanpage Phân hiệu')} hoặc hỏi Liên chi đoàn Phân hiệu.`},
+   {k:['bao nhieu','may clb','may cau lac bo'],a:()=>`Phân hiệu có <b>${CLUBS.length} câu lạc bộ</b>: ${CLUBS.map(c=>esc(c.n.replace('CLB ',''))).join(', ')}.`}],
+  next:['CLB AI – Truyền thông','Cách tham gia CLB?','Sự kiện sắp tới']},
+ {id:'nghe',k:['doanh nghiep','thuc tap','kien tap','viec lam','tuyen dung','doi tac','ngan hang nao','ra truong','nghe nghiep','bao cao thuc te','lam o dau','cong ty','chuyen gia'],
+  a:()=>`Phân hiệu đã kết nối với nhiều đơn vị như Vietcombank, Agribank, VietinBank, Kiểm toán TLC, Tân cảng Sóng Thần, Terra Logistics và Hội Doanh nghiệp phường Tăng Nhơn Phú. Học kỳ này có chuỗi 5 buổi báo cáo thực tế với chuyên gia ngân hàng, kế toán, AI, hải quan và logistics.<br>${il('#kien-tap','Đọc bài về kiến tập, doanh nghiệp →')}`,
+  sub:[{k:['bao cao thuc te','chuyen gia'],a:()=>{const xs=P.filter(p=>p.id.startsWith('bao-cao-thuc-te')).sort((a,b)=>pts(a)-pts(b));return `Chuỗi báo cáo thực tế học kỳ này:<ul>${xs.map(p=>`<li>${il('#bai-'+p.id,p.t)}</li>`).join('')}</ul>`}}],
+  next:['Báo cáo thực tế','Sự kiện sắp tới','Đào tạo ngành gì?']},
+ {id:'lanhdao',k:['giam doc','lanh dao','hieu truong','ban giam doc','pho giam doc','ai quan ly','hieu pho'],
+  a:T=>hasK(T,['pho giam doc','hieu pho'])&&!hasK(T,['ban giam doc','lanh dao'])?`Phó Giám đốc Phân hiệu là <b>TS. Phạm Minh Việt</b>.`:hasK(T,['ban giam doc','lanh dao','ai quan ly'])?`Ban Giám đốc Phân hiệu: Giám đốc <b>PGS.TS Vũ Văn Ninh</b>, Phó Giám đốc <b>TS. Phạm Minh Việt</b>.`:`Giám đốc Phân hiệu là <b>PGS.TS Vũ Văn Ninh</b>. Phó Giám đốc là TS. Phạm Minh Việt.`,
+  next:['Phân hiệu thành lập khi nào?','Đào tạo ngành gì?']},
+ {id:'ktx',k:['ky tuc xa','cho o','noi o','phong tro','o noi tru','luu tru'],a:()=>`Phân hiệu có ký túc xá cho sinh viên, nơi có phong trào ${il('#bai-chu-nhat-xanh-ky-tuc-xa','“Chủ nhật Xanh”')}. Điều kiện và cách đăng ký chỗ ở, bạn hỏi Phân hiệu qua số ${telL()}.`,next:['Phân hiệu ở đâu?','Có những CLB nào?']},
+ {id:'thanhtich',k:['thanh tich','giai thuong','giai nhat','de tai','nghien cuu khoa hoc','cap bo'],a:()=>`Năm 2026, Học viện có 7 đề tài sinh viên vào vòng cấp Bộ và giành 1 giải Nhất, 3 giải Ba, 1 giải Khuyến khích (${il('#bai-nckh-cap-bo-2026','đọc bài')}). Ở Phân hiệu, bạn có thể tham gia CLB Sinh viên Nghiên cứu khoa học và ${il('#bai-hoi-thao-khsv-2026-2027','Hội thảo khoa học sinh viên 2026–2027')}.`,next:['Hạn nộp bài hội thảo?','CLB Nghiên cứu khoa học']},
+ {id:'hocvu',k:['thoi khoa bieu','lich hoc','lich thi','gio hoc','diem thi','xem diem','hoc lai','nghi hoc','giay xac nhan','the sinh vien','co van hoc tap','phong dao tao'],a:()=>`Việc học vụ như thời khóa biểu, lịch thi, điểm hay giấy xác nhận do Phân hiệu quản lý trên hệ thống riêng, trang này không có dữ liệu đó. Bạn hỏi cố vấn học tập, hoặc liên hệ Phân hiệu qua số ${telL()}.`,next:['Số điện thoại Phân hiệu','Email Phân hiệu']},
+ {id:'guibai',k:['gui bai','dang bai','viet bai','chia se bai','dong gop','gop y','cong tac vien','bao loi'],a:()=>`Bạn đăng nhập, rồi bấm <b>Gửi bài viết</b> và điền tiêu đề, chuyên mục, nội dung (ít nhất 200 ký tự). Ban biên tập duyệt xong sẽ đăng lên trang.<br><button class="link" type="button" data-open="submit">Gửi bài viết ngay</button>`,next:['Tạo tài khoản thế nào?','Trang này của ai?']},
+ {id:'taikhoan',k:['tai khoan','dang nhap','dang ky tai khoan','tao tai khoan','quen mat khau','mat khau','dang xuat','~dang ky'],a:()=>`Tài khoản giúp bạn lưu bài, thả tim, bình luận, theo dõi CLB và gửi bài viết. Quên mật khẩu thì bấm “Quên mật khẩu?” trong khung đăng nhập.<br><button class="link" type="button" data-open="login">Đăng nhập</button> · <button class="link" type="button" data-open="signup">Tạo tài khoản</button>`,next:['Gửi bài viết thế nào?','Có những CLB nào?']},
+ {id:'trangnay',k:['trang nay','website nay','web nay','ai lam','chinh thuc','nhom nao','du an'],a:()=>`Đây là dự án của nhóm sinh viên Phân hiệu, <b>không phải website chính thức</b> của Học viện Tài chính. Bài viết được ban biên tập tóm tắt từ website và fanpage của Phân hiệu, có ghi nguồn. ${il('#gioi-thieu','Tìm hiểu về dự án →')}`,next:['Gửi bài viết thế nào?','Website chính thức của Phân hiệu']},
+ {id:'camon',k:['cam on','tuyet voi','hay qua','tot qua','ok','oke','duoc roi','hieu roi'],soft:1,a:()=>'Rất vui được giúp bạn! Cần gì cứ hỏi tiếp nhé.',next:['Sự kiện sắp tới','Cơ hội đang mở']}
 ];
-const CSUG=[['Phân hiệu ở đâu?'],['Đào tạo ngành gì?'],['Cơ hội đang mở'],['Sự kiện sắp tới'],['Có những CLB nào?'],['Học phí, điểm chuẩn'],['Gửi bài viết thế nào?']];
-const STOP=new Set('la gi cua va co khong o cho toi minh ban the nao nhu duoc voi cac nhung mot khi ve tai sao bao nhieu hoi phan hieu hoc vien tai chinh truong sinh vien em anh chi a oi vay thi ma de can muon biet xem nay do hay nhe ha khong'.split(' '));
-const pad=q=>' '+norm(q).replace(/[^a-z0-9]+/g,' ').trim()+' ';
-const findPosts=q=>{const toks=[...new Set(norm(q).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>1&&!STOP.has(w)))];if(!toks.length)return[];
- return P.map(p=>{const T=pad(p.t),G=pad(p.tags.join(' ')),B=pad(p.s+' '+(p.body||''));let sc=0,hit=0;toks.forEach(w=>{const k=' '+w+' ';let h=0;if(T.includes(k)){sc+=3;h=1}if(G.includes(k)){sc+=2;h=1}if(B.includes(k)){sc+=1;h=1}hit+=h});return{p,sc,hit}})
-  .filter(x=>x.hit>=Math.min(2,toks.length)&&x.sc>=3).sort((a,b)=>b.sc-a.sc||pts(b.p)-pts(a.p)).slice(0,3).map(x=>x.p)};
-const answer=q=>{const t=pad(q);let best=null,bs=0;
- QA.forEach(x=>{let sc=0;x.k.forEach(k=>{if(t.includes(' '+k+' '))sc+=k.length});if(sc>bs){bs=sc;best=x}});
- if(best)return best.a();
- const ps=findPosts(q);
- if(ps.length)return `Mình tìm thấy ${ps.length} bài liên quan:<ul>${ps.map(p=>`<li>${il('#bai-'+p.id,p.t)} <small style="display:inline">(${esc(p.d)})</small></li>`).join('')}</ul>`;
- return `Mình chưa có thông tin cho câu này. Bạn thử hỏi cách khác, hoặc liên hệ Phân hiệu qua ${telL()}, ${xl(BR.fb,'fanpage')}.`};
-const chat=document.getElementById('bot'),cbtn=document.getElementById('botbtn'),clog=document.getElementById('botlog'),cform=document.getElementById('botform'),cq=document.getElementById('botq');
-const addMsg=(who,html)=>{const d=document.createElement('div');d.className='cmsg '+who;d.innerHTML=html;clog.appendChild(d);clog.scrollTop=clog.scrollHeight;return d};
-const drawSug=()=>{document.getElementById('botsug').innerHTML=CSUG.map(([t])=>`<button type="button" data-cs="${esc(t)}">${esc(t)}</button>`).join('')};
-const ask=q=>{q=String(q||'').trim().slice(0,300);if(!q)return;addMsg('me',esc(q));const ty=addMsg('bot typing','Đang tìm câu trả lời…');
- setTimeout(()=>{ty.remove();let h;try{h=answer(q)}catch(e){h='Xin lỗi, mình gặp lỗi khi tìm câu trả lời. Bạn thử lại nhé.'}addMsg('bot',h)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:280)};
-const openChat=()=>{if(!clog.childElementCount){addMsg('bot','Chào bạn! Mình trả lời nhanh các câu hỏi về Phân hiệu và hoạt động sinh viên, dựa trên thông tin đã kiểm chứng. Bạn chọn một câu gợi ý hoặc tự nhập câu hỏi nhé.');drawSug()}
+const CSUG=['Phân hiệu ở đâu?','Đào tạo ngành gì?','Cơ hội đang mở','Sự kiện sắp tới','Có những CLB nào?','Học phí, điểm chuẩn','Gửi bài viết thế nào?'];
+const FALLBACK=()=>({h:`Mình chưa có thông tin chắc chắn cho câu này nên không đoán. Bạn thử hỏi ngắn hơn (ví dụ “học phí”, “CLB AI”, “tháng 11 có gì”), hoặc liên hệ Phân hiệu qua ${telL()}, ${xl(BR.fb,'fanpage')}.`,next:['Phân hiệu ở đâu?','Sự kiện sắp tới','Có những CLB nào?']});
+const ctx={last:null};
+const runQA=(x,T)=>{const subs=(x.sub||[]).filter(s=>match(T,s.k).s>0);return subs.length?subs.map(s=>s.a(T)).join('<br>'):x.a(T)};
+const answer=q=>{const T=tokz(q);if(!T.length)return FALLBACK();const r=answer0(T);return r.soft?r:{...r,h:(r.hi?'Chào bạn! ':'')+r.h}};
+const answer0=T=>{
+ const sc=QA.map(x=>({x,...match(T,x.k)}));
+ /* 1. CLB cụ thể */
+ const c=clubOf(T);if(c){ctx.last={club:c};return{h:clubA(c),next:['Cách tham gia CLB?','Có những CLB nào?']}}
+ /* 2. Ý định rõ ràng; câu hỏi gồm hai ý (ví dụ địa chỉ và số điện thoại) thì trả lời cả hai */
+ const strong=sc.filter(r=>r.s>0).sort((a,b)=>b.s-a.s||b.w-a.w);
+ const hi=strong.some(r=>r.x.id==='chao'),hard=strong.filter(r=>!r.x.soft),main=hard.length?hard:[];
+ const sp=span(T);
+ if(main.length&&!(sp&&main[0].x.id==='sukien')){const a=main[0],b=main.find(r=>r!==a&&[...r.cov].every(i=>!a.cov.has(i)));
+  ctx.last=null;return{h:runQA(a.x,T)+(b?'<hr>'+runQA(b.x,T):''),next:a.x.next,soft:a.x.soft,hi:!a.x.soft&&strong.some(r=>r.x.id==='chao')}}
+ /* 3. Khoảng thời gian: tuần này, tháng 12… */
+ if(sp){const [lb,f,t]=sp,xs=EVENTS.filter(e=>e.d>=f&&e.d<=t).sort((a,b)=>a.d-b.d);
+  return{hi,h:xs.length?`${lb[0].toUpperCase()+lb.slice(1)} có ${xs.length} hoạt động:${evList(xs)}${il('#lich','Mở lịch hoạt động →')}`:`${lb[0].toUpperCase()+lb.slice(1)} chưa có hoạt động nào được công bố.${upcoming().length?` Sắp tới:${evList(upcoming().slice(0,2))}`:''}`,next:['Sự kiện sắp tới','Cơ hội đang mở']}}
+ /* 4. Hỏi tiếp về sự kiện vừa nói: "ở đâu?", "mấy giờ?" */
+ const slot=slotOf(T);
+ if(ctx.last&&slotOnly(T)){if(ctx.last.post)return{h:postA(ctx.last.post,slot||'when'),next:['Sự kiện sắp tới']};if(ctx.last.club)return{h:clubA(ctx.last.club),next:['Có những CLB nào?']}}
+ /* 5. Bài viết, sự kiện cụ thể */
+ const softCov=new Set(strong.filter(r=>r.x.soft).flatMap(r=>[...r.cov])),ps=findPosts(T.filter((_,i)=>!softCov.has(i)));
+ if(ps.length&&(ps[0].hit>=2||ps[0].th>=1||!sc.some(r=>r.w>0))){ctx.last={post:ps[0].p};return{hi,h:postA(ps[0].p,slot,slot?[]:ps.slice(1).filter(x=>x.hit>=ps[0].hit&&x.sc>=ps[0].sc*.75).map(x=>x.p)),next:evOf(ps[0].p)?['Ở đâu?','Khi nào?','Sự kiện sắp tới']:['Sự kiện sắp tới','Bài viết mới']}}
+ /* 6. Từ khóa yếu */
+ const weak=sc.filter(r=>r.w>0).sort((a,b)=>b.w-a.w);
+ if(weak.length){ctx.last=null;return{hi,h:runQA(weak[0].x,T),next:weak[0].x.next}}
+ if(strong.length){const a=strong[0];return{h:runQA(a.x,T),next:a.x.next,soft:1}}
+ return FALLBACK()};
+
+/* ---- Giao diện ---- */
+const chat=document.getElementById('bot'),cbtn=document.getElementById('botbtn'),clog=document.getElementById('botlog'),cform=document.getElementById('botform'),cq=document.getElementById('botq'),csug=document.getElementById('botsug'),nudge=document.getElementById('botnudge');
+cbtn.insertAdjacentHTML('afterbegin',`<span class="cface">${mascot(34)}</span>`);
+document.getElementById('botav').innerHTML=mascot(40);
+const addMsg=(who,html)=>{const row=document.createElement('div');row.className='crow '+who;const d=document.createElement('div');d.className='cmsg '+who;d.innerHTML=html;
+ if(who.startsWith('bot')&&!who.includes('wel'))row.innerHTML=`<span class="cav">${mascot(28)}</span>`;row.appendChild(d);clog.appendChild(row);clog.scrollTop=clog.scrollHeight;return row};
+const drawSug=xs=>{csug.innerHTML=(xs||CSUG).map(t=>`<button type="button" data-cs="${esc(t)}">${esc(t)}</button>`).join('')};
+const welcome=()=>{clog.innerHTML='';ctx.last=null;addMsg('bot wel',`<div class="cwel">${mascotFull(84)}<div><b>Chào bạn!</b> Mình là trợ lý hỏi đáp của trang. Hỏi mình về Phân hiệu, ngành học, tuyển sinh, CLB hay sự kiện, mình trả lời ngay từ thông tin đã kiểm chứng.</div></div>`);drawSug()};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ask=q=>{q=String(q||'').trim().slice(0,300);if(!q)return;addMsg('me',esc(q));const ty=addMsg('bot typing','<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Trợ lý đang trả lời</span>');
+ setTimeout(()=>{ty.remove();let r;try{r=answer(q)}catch(e){r={h:'Xin lỗi, mình gặp lỗi khi tìm câu trả lời. Bạn thử lại nhé.'}}addMsg('bot',r.h);drawSug((r.next&&r.next.length?r.next:CSUG).filter(t=>norm(t).replace(/[^a-z0-9]/g,'')!==norm(q).replace(/[^a-z0-9]/g,'')))},RM?0:380)};
+const openChat=()=>{if(nudge)nudge.hidden=true;if(!clog.childElementCount)welcome();
  chat.hidden=false;requestAnimationFrame(()=>chat.classList.add('show'));cbtn.setAttribute('aria-expanded','true');setTimeout(()=>cq.focus(),60)};
 const closeChat=back=>{chat.classList.remove('show');cbtn.setAttribute('aria-expanded','false');setTimeout(()=>{if(!chat.classList.contains('show'))chat.hidden=true},220);if(back)cbtn.focus()};
 const chatOpen=()=>chat.classList.contains('show');
 cbtn.addEventListener('click',()=>chatOpen()?closeChat(true):openChat());
 document.getElementById('botclose').addEventListener('click',()=>closeChat(true));
+document.getElementById('botreset').addEventListener('click',()=>{welcome();cq.focus()});
 cform.addEventListener('submit',e=>{e.preventDefault();ask(cq.value);cq.value=''});
 chat.addEventListener('click',e=>{const s=e.target.closest('[data-cs]');if(s){ask(s.dataset.cs);return}
  if(e.target.closest('[data-open]'))closeChat(false);
  else if(e.target.closest('a[href^="#"]')&&innerWidth<700)closeChat(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bot]');if(!b)return;e.preventDefault();openChat();if(b.dataset.bot)ask(b.dataset.bot)});
+/* Lời chào nhỏ cạnh nút, một lần mỗi phiên, chỉ trên màn hình rộng */
+if(nudge&&innerWidth>=700&&!sessionStorage.getItem('svtt_nudge')){setTimeout(()=>{if(chatOpen()||document.querySelector('.modal.show'))return;nudge.hidden=false;sessionStorage.setItem('svtt_nudge','1');setTimeout(()=>{nudge.hidden=true},9000)},6000)}
+if(nudge)nudge.addEventListener('click',()=>openChat());
 
 /* ===== Bấm chuột, bàn phím toàn trang ===== */
 document.addEventListener('click',e=>{const t=e.target;

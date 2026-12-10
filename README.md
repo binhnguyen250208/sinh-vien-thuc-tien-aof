@@ -37,9 +37,18 @@ Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `index.
 
 ## Trợ lý hỏi đáp
 
-Nút **Hỏi đáp** ở góc phải mở trợ lý trả lời nhanh về Phân hiệu (địa chỉ, liên hệ, ngành đào tạo, lãnh đạo, đối tác), cơ hội đang mở, lịch hoạt động, câu lạc bộ, cách gửi bài và tài khoản. Câu nào không khớp, trợ lý tìm trong 25 bài viết và đưa link bài liên quan.
+Nút **Hỏi đáp** (linh vật robot sinh viên đội mũ cử nhân, nhóm tự vẽ bằng SVG) mở trợ lý trả lời về Phân hiệu: địa chỉ, chỉ đường, liên hệ, năm thành lập, quy mô, ngành đào tạo, mã tuyển sinh, lãnh đạo, đối tác, ký túc xá, cơ hội đang mở, lịch hoạt động, câu lạc bộ, cách gửi bài và tài khoản.
 
+- Hỏi gì đáp nấy: câu hỏi cụ thể có câu trả lời riêng (chỉ hỏi số điện thoại thì chỉ trả lời số điện thoại; hỏi "thành lập năm nào" thì trả lời ngày thành lập). Câu hỏi gồm hai ý (ví dụ "địa chỉ và số điện thoại") được trả lời cả hai.
+- Hiểu tiếng Việt không dấu, từ viết tắt (sdt, ko, j, ntn, clb, ktx, hp…) và lỗi gõ sai một ký tự ở từ dài.
+- Hỏi về một sự kiện ("giải thể thao ở đâu", "khai giảng khi nào") thì trả lời đúng địa điểm hoặc thời gian, và nhớ sự kiện đó cho câu hỏi tiếp theo ("mấy giờ?").
+- Hiểu khoảng thời gian: hôm nay, tuần này, tuần sau, tháng này, tháng 11…
+- Không khớp câu nào thì tìm trong 25 bài viết và tóm tắt bài phù hợp nhất. Không chắc thì nói không biết và chỉ tới nguồn chính thức.
 - Chạy hoàn toàn trên trình duyệt, không gọi AI hay máy chủ, câu hỏi không được lưu.
-- Thông tin cố định nằm trong `BR` và `QA` ở `index.html`, lấy từ website Phân hiệu (chân trang và bài x_126 "Một năm nhìn lại"). Khi thông tin đổi, sửa ở đó.
+- Thông tin cố định nằm trong `BR` và `QA` ở `index.html`, lấy từ website Phân hiệu (chân trang, bài x_126 "Một năm nhìn lại", banner Tuyển sinh 2026). Khi thông tin đổi, sửa ở đó.
 - Học phí, điểm chuẩn, học bổng thay đổi theo năm nên trợ lý luôn dẫn về trang tuyển sinh chính thức, không tự trả lời.
 - Muốn nâng lên chatbot AI sau này: gọi qua Supabase Edge Function giữ khóa API ở máy chủ, không đặt khóa trong `index.html`.
+
+## Ảnh trang chủ
+
+`assets/hero.webp` (1200px) và `assets/hero-s.webp` (640px) là ảnh tòa nhà chính của Phân hiệu, lấy từ album "Phân hiệu" trong Thư viện ảnh trên website Phân hiệu. `assets/og.jpg` là ảnh hiện khi chia sẻ link trang.
