@@ -34,3 +34,12 @@ insert into public.admins (user_id) select id from auth.users where email = 'ema
 Ảnh bìa của 25 bài nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
 
 Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `index.html` chỉ chứa thông tin có thật: Hội thảo khoa học sinh viên 2026–2027 (hạn gửi bài trước 17/12/2026), các hoạt động đã đăng trên website Phân hiệu và 5 CLB ra mắt ngày 09/11/2026. Cơ hội không có `slot` sẽ dẫn tới thể lệ và thông báo gốc thay vì cho đăng ký trên trang.
+
+## Trợ lý hỏi đáp
+
+Nút **Hỏi đáp** ở góc phải mở trợ lý trả lời nhanh về Phân hiệu (địa chỉ, liên hệ, ngành đào tạo, lãnh đạo, đối tác), cơ hội đang mở, lịch hoạt động, câu lạc bộ, cách gửi bài và tài khoản. Câu nào không khớp, trợ lý tìm trong 25 bài viết và đưa link bài liên quan.
+
+- Chạy hoàn toàn trên trình duyệt, không gọi AI hay máy chủ, câu hỏi không được lưu.
+- Thông tin cố định nằm trong `BR` và `QA` ở `index.html`, lấy từ website Phân hiệu (chân trang và bài x_126 "Một năm nhìn lại"). Khi thông tin đổi, sửa ở đó.
+- Học phí, điểm chuẩn, học bổng thay đổi theo năm nên trợ lý luôn dẫn về trang tuyển sinh chính thức, không tự trả lời.
+- Muốn nâng lên chatbot AI sau này: gọi qua Supabase Edge Function giữ khóa API ở máy chủ, không đặt khóa trong `index.html`.
