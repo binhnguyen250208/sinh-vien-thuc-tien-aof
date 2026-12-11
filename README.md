@@ -4,10 +4,12 @@ Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài c
 
 ## Cấu trúc
 
-- `index.html`: toàn bộ giao diện (HTML/CSS/JS, không cần build), chạy trên GitHub Pages.
+- `index.html`: khung trang (HTML), chạy trên GitHub Pages, không cần build.
+- `assets/site.css`: toàn bộ giao diện (CSS). `assets/app.js`: toàn bộ chức năng (JS). Khi sửa hai file này, tăng số `?v=` trong `index.html` để trình duyệt tải bản mới.
 - `assets/`: logo, ảnh, favicon, ảnh chia sẻ mạng xã hội.
 - `supabase/schema.sql`: cơ sở dữ liệu và phân quyền (chạy một lần trong Supabase, mục SQL Editor).
 - `supabase/v13.sql`: bản cập nhật thêm bình luận, thả tim, nguồn bài viết và 25 bài hoạt động thật (chạy sau `schema.sql`).
+- `supabase/v16.sql`: bộ đếm lượt truy cập trên Supabase (bảng `site_stats`, `site_visits_daily`, hàm `site_visit`) và thêm số lượt truy cập vào thống kê quản trị (chạy sau `v13.sql`). Chưa chạy thì trang vẫn dùng bộ đếm countapi cũ; lần đầu chạy, số cũ được chuyển sang tự động.
 
 ## Máy chủ (Supabase)
 
@@ -33,7 +35,7 @@ insert into public.admins (user_id) select id from auth.users where email = 'ema
 
 Ảnh bìa của 25 bài nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
 
-Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `index.html` chỉ chứa thông tin có thật: Hội thảo khoa học sinh viên 2026–2027 (hạn gửi bài trước 17/12/2026), các hoạt động đã đăng trên website Phân hiệu và 5 CLB ra mắt ngày 09/11/2026. Cơ hội không có `slot` sẽ dẫn tới thể lệ và thông báo gốc thay vì cho đăng ký trên trang.
+Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `assets/app.js` chỉ chứa thông tin có thật: Hội thảo khoa học sinh viên 2026–2027 (hạn gửi bài trước 17/12/2026), các hoạt động đã đăng trên website Phân hiệu và 5 CLB ra mắt ngày 09/11/2026. Cơ hội không có `slot` sẽ dẫn tới thể lệ và thông báo gốc thay vì cho đăng ký trên trang.
 
 ## Trợ lý hỏi đáp
 
@@ -45,9 +47,9 @@ Nút **Hỏi đáp** (linh vật robot sinh viên đội mũ cử nhân, nhóm t
 - Hiểu khoảng thời gian: hôm nay, tuần này, tuần sau, tháng này, tháng 11…
 - Không khớp câu nào thì tìm trong 25 bài viết và tóm tắt bài phù hợp nhất. Không chắc thì nói không biết và chỉ tới nguồn chính thức.
 - Chạy hoàn toàn trên trình duyệt, không gọi AI hay máy chủ, câu hỏi không được lưu.
-- Thông tin cố định nằm trong `BR` và `QA` ở `index.html`, lấy từ website Phân hiệu (chân trang, bài x_126 "Một năm nhìn lại", banner Tuyển sinh 2026). Khi thông tin đổi, sửa ở đó.
+- Thông tin cố định nằm trong `BR` và `QA` ở `assets/app.js`, lấy từ website Phân hiệu (chân trang, bài x_126 "Một năm nhìn lại", banner Tuyển sinh 2026). Khi thông tin đổi, sửa ở đó.
 - Học phí, điểm chuẩn, học bổng thay đổi theo năm nên trợ lý luôn dẫn về trang tuyển sinh chính thức, không tự trả lời.
-- Muốn nâng lên chatbot AI sau này: gọi qua Supabase Edge Function giữ khóa API ở máy chủ, không đặt khóa trong `index.html`.
+- Muốn nâng lên chatbot AI sau này: gọi qua Supabase Edge Function giữ khóa API ở máy chủ, không đặt khóa trong mã trang.
 
 ## Ảnh trang chủ
 
