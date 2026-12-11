@@ -1,0 +1,38 @@
+name: Nen anh bia 5 bai moi (chay mot lan)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/covers.yml']
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Tai va nen anh
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp >/dev/null
+          get() {
+            curl -fsSL --retry 3 -A "Mozilla/5.0" -o "/tmp/$1.jpg" "$2"
+            cwebp -quiet -q 78 -resize 960 0 "/tmp/$1.jpg" -o "assets/posts/$1.webp"
+            cwebp -quiet -q 76 -resize 480 0 "/tmp/$1.jpg" -o "assets/posts/$1-s.webp"
+            echo "$1 $(webpinfo "assets/posts/$1.webp" | grep -m2 -E 'Width|Height' | tr -s ' ' | tr '\n' ' ')"
+          }
+          get tong-ket-tinh-nguyen-he-2026 "https://phanhieuhcm.hvtc.edu.vn/Uploads/TinTuc/2026/12/2/CDTNTNH%203_d8d02584_20261202105051.jpg"
+          get le-cong-bo-thanh-lap-phan-hieu "https://phanhieuhcm.hvtc.edu.vn/Uploads/TinTuc/2026/9/21/l%E1%BB%85%20c%C3%B4ng%20b%E1%BB%91%2010_5a22aa8e_20260921224943.jpg"
+          get hop-tac-vietcombank-tay-sai-gon "https://phanhieuhcm.hvtc.edu.vn/Uploads/TinTuc/2026/7/30/pic12_2_807faad2_20260730070012.jpg"
+          get hop-tac-benh-vien-le-van-viet "https://phanhieuhcm.hvtc.edu.vn/Uploads/TinTuc/2026/8/5/3_1f15c317_20260805151626.jpg"
+          get hop-tac-dao-tao-lai-xe-thu-duc "https://phanhieuhcm.hvtc.edu.vn/Uploads/TinTuc/2026/11/10/10.11.1_4de64716_20261110221818.jpg"
+      - name: Luu vao main va gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/covers.yml
+          git add assets/posts
+          git commit -m "Them anh bia da nen cho 5 bai moi (tu website Phan hieu); xoa tac vu chay mot lan"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages
