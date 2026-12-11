@@ -43,7 +43,7 @@ insert into public.admins (user_id) select id from auth.users where email = 'ema
 
 30 bài trên trang là bản tóm tắt do nhóm viết lại từ website Phân hiệu (phanhieuhcm.hvtc.edu.vn) và fanpage Facebook AOF.HCMC, mỗi bài có link về bài gốc. Khi đã chạy `v13.sql`, bài viết được lấy từ bảng `posts` (bài có `nw:1` trong mã vẫn hiện cho tới khi có trong bảng) và có thể sửa trong trang quản trị.
 
-Ảnh bìa của 25 bài đầu nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. 5 bài thêm ở bản 17 dùng ảnh gốc trên website Phân hiệu qua đường dẫn (`cover`); nếu ảnh không tải được, trang tự thay bằng hình minh họa. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
+Ảnh bìa của 30 bài nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. 5 bài thêm ở bản 17 cũng có ảnh nén trong `assets/posts/`. Bài có ảnh từ đường dẫn ngoài mà không tải được thì trang tự thay bằng hình minh họa. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
 
 Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `assets/app.js` chỉ chứa thông tin có thật: Hội thảo khoa học sinh viên 2026–2027 (hạn gửi bài trước 17/12/2026), các hoạt động đã đăng trên website Phân hiệu và 5 CLB ra mắt ngày 09/11/2026. Cơ hội không có `slot` sẽ dẫn tới thể lệ và thông báo gốc thay vì cho đăng ký trên trang.
 
