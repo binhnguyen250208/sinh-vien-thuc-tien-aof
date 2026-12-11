@@ -385,7 +385,7 @@ blockquote cite{display:block;margin-top:8px;font-size:14px;font-weight:500;font
 footer .flinks a{font-size:15px}
 @media(max-width:980px){.cal2,.steps{grid-template-columns:1fr}.stats4{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.facts,.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}.shint{display:none}.util .in{gap:6px}.stat-live{font-size:12px}.who #who{display:none}.who{padding:3px}.tools-r{width:100%}.search{flex:1 1 160px}.sov{padding-top:12px}}
-@media(prefers-reduced-motion:reduce){.float{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.rv{transform:none;transition:opacity .45s ease}}
 #menu>li:last-child .drop{min-width:440px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:980px){#menu>li:last-child .drop{min-width:0;grid-template-columns:1fr}}
 .stat-live[hidden]{display:none}
@@ -513,7 +513,7 @@ img.th{object-fit:cover;background:#f2f5f3}
 .cform2 button:hover{background:var(--g2)}
 .cnote{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--mute)}
 @media (max-width:560px){.chat{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:20px 20px 0 0}.cbtn{right:14px;bottom:14px;width:58px;height:58px;padding:0;justify-content:center}.cbtn .cface{width:46px;height:46px}.cbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.totop{right:19px;bottom:84px}.csug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.csug::-webkit-scrollbar{display:none}.csug button{flex:none}}
-@media (prefers-reduced-motion:reduce){.chat,.chat.show,.cbtn{transition:none}.dots i,.mascot.full .wave,.cnudge,.cbtn:hover .cface svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.chat,.chat.show{transform:none!important;transition:opacity .2s,visibility .2s}.cbtn{transition:none}.dots i,.mascot.full .wave,.cnudge,.cbtn:hover .cface svg{animation:none}}
 
 @media(max-width:980px){.s6{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.aed .g2{grid-template-columns:1fr}.hbars li{grid-template-columns:minmax(0,1fr) 44px;gap:6px 12px}.hbars .tr{grid-column:1/-1;grid-row:2}.util .btn{padding:0 11px}.util:has(#adminLink:not([hidden])) #visits{display:none}}
@@ -791,7 +791,16 @@ header.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
 @media(max-width:600px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cats.c4,.units,.vals{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums>div{border-left:0!important;border-top:1px solid var(--line)}.nums>div:nth-child(-n+2){border-top:0}.nums>div:nth-child(even){border-left:1px solid var(--line)!important}.nums>div:last-child{grid-column:1/-1}.miles::before{left:92px}.miles li{grid-template-columns:78px minmax(0,1fr);gap:30px}.miles li::before{left:87px}.miles time{font-size:13px}.hsearch .btn{padding:0 12px}.hero p{font-size:15.5px}.bigsearch input{font-size:16px}.sitem b{font-size:16px}.clist2 li{grid-template-columns:80px minmax(0,1fr)}}
 
 #m-moc .miles,#m-hoi-dap details,#m-hoi-dap .acts{max-width:880px}
-.tk div{gap:0;padding-left:0;animation:tk 70s linear infinite}.tk a{margin-right:56px;white-space:nowrap}
+.tk div{gap:0;padding-left:0;animation:tk var(--tkd,60s) linear infinite;backface-visibility:hidden}
+.tk.paused div,.tk:hover div,.tk:focus-within div{animation-play-state:paused}
+.tkp{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--g);cursor:pointer;padding:0}
+.tkp:hover{border-color:var(--g)}.tkp .pl{display:none}.tkp[aria-pressed=true] .pl{display:block}.tkp[aria-pressed=true] .ps{display:none}.tk a{margin-right:56px;white-space:nowrap}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tk:focus-within div{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.tk div{animation:none}}
+@media(max-width:700px){input,select,textarea{font-size:16px!important}}
+header{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .2s;will-change:transform}
+header.up{transform:translateY(-100%);box-shadow:none}
+header.up .prog{bottom:-3px}
+.subnav{transition:top .3s cubic-bezier(.2,.7,.2,1)}
+html.hdr-up .subnav{top:0!important}
+html.hdr-up{scroll-padding-top:72px}

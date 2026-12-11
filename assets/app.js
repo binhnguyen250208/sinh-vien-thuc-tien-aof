@@ -84,7 +84,7 @@ const CLUBS=[
 const PH='https://phanhieuhcm.hvtc.edu.vn/';
 const NOTICES=[
  {id:'x149',k:'Học vụ',t:'Lịch thi và hình thức thi kết thúc học phần các môn học giai đoạn 3 & 4, học kỳ I năm học 2026–2027',d:'02/12/2026',u:PH+'x_149.html'},
- {id:'x143',k:'Hành chính',t:'Thông báo về tên gọi của một số đơn vị thuộc Học viện Tài chính theo Quy chế tổ chức và hoạt động',d:'29/11/2026',u:PH+'x_143.html'},
+ {id:'x143',k:'Hành chính',t:'Thông báo về tên gọi của một số đơn vị thuộc Học viện Tài chính theo Quy chế tổ chức và hoạt động của Học viện',d:'29/11/2026',u:PH+'x_143.html'},
  {id:'x102',k:'Học vụ',t:'Lịch thi và hình thức thi kết thúc môn học CQ64 giai đoạn 1 & 2, học kỳ I năm học 2026–2027',d:'27/10/2026',u:PH+'x_102.html'},
  {id:'x98',k:'Học vụ',t:'Thông báo xác định thời gian tổ chức hoạt động giảng dạy và học tập năm học 2026–2027',d:'22/10/2026',u:PH+'x_98.html'},
  {id:'x100',k:'Học vụ',t:'Quyết định về việc xác định giờ tự học của các môn học trong chương trình đào tạo trình độ đại học',d:'22/10/2026',u:PH+'x_100.html'},
@@ -754,9 +754,10 @@ const guidePage=muc=>{
  setTitle('Cẩm nang sinh viên');
  const nav=app.querySelector('.subnav');
  const mark=k=>nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.muc===k));
- if(muc){const t=document.getElementById('m-'+muc);if(t){mark(muc);setTimeout(()=>t.scrollIntoView(),30)}}
+ const goSec=(t,sm)=>{const r=t.getBoundingClientRect(),sub=nav.offsetHeight,down=r.top>sub+hdr.offsetHeight;const top=Math.max(0,scrollY+r.top-(down?sub:sub+hdr.offsetHeight)+1);scrollTo({top,behavior:sm?'smooth':'auto'})};
+ if(muc){const t=document.getElementById('m-'+muc);if(t){mark(muc);setTimeout(()=>goSec(t,false),30)}}
  if('IntersectionObserver' in window){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id.slice(2))}),{rootMargin:'-45% 0px -50% 0px'});CNAV.forEach(([k])=>{const el=document.getElementById('m-'+k);if(el)ob.observe(el)})}
- nav.addEventListener('click',e=>{const a=e.target.closest('[data-muc]');if(!a)return;e.preventDefault();const t=document.getElementById('m-'+a.dataset.muc);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth'});history.replaceState(null,'','#cam-nang?muc='+a.dataset.muc);mark(a.dataset.muc)}})};
+ nav.addEventListener('click',e=>{const a=e.target.closest('[data-muc]');if(!a)return;e.preventDefault();const t=document.getElementById('m-'+a.dataset.muc);if(t){goSec(t,true);history.replaceState(null,'','#cam-nang?muc='+a.dataset.muc);mark(a.dataset.muc)}})};
 
 const notFound=()=>{app.innerHTML=`<section class="band"><div class="wrap nf"><b>404</b><h1>Không tìm thấy trang</h1><p class="muted">Đường dẫn có thể đã thay đổi hoặc bài viết đã được gỡ.</p><div class="acts" style="justify-content:center"><a class="btn fill" href="#trang-chu">Về trang chủ</a><button class="btn" type="button" data-search>Tìm kiếm</button></div></div></section>`;setTitle('Không tìm thấy trang')};
 
@@ -774,6 +775,7 @@ const menu=document.getElementById('menu'),burger=document.getElementById('burge
 const ROUTES={'thong-bao':noticePage,'co-hoi':oppPage,'lich':calPage,'cau-lac-bo':clubPage,'gioi-thieu':aboutPage,'chinh-sach':policyPage,'ca-nhan':profilePage,'quan-tri':()=>adminPage()};
 const MENUK={'co-hoi':'kham-pha','lich':'kham-pha','cau-lac-bo':'kham-pha','gioi-thieu':'kham-pha','chinh-sach':'kham-pha','cam-nang':'kham-pha','thong-bao':'kham-pha','tim-kiem':'kham-pha','ca-nhan':'kham-pha'};
 let firstRoute=true;
+let popY=null;
 function route(silent){
  let raw='trang-chu';try{raw=decodeURIComponent(location.hash.slice(1))||'trang-chu'}catch(e){}
  const [h,qs]=raw.split('?'),sp=new URLSearchParams(qs||''),q=sp.get('q');
@@ -789,7 +791,8 @@ function route(silent){
  else if(ROUTES[h])ROUTES[h]();
  else if(h==='trang-chu'||h==='bai-viet'||h==='lien-he'){if(h==='trang-chu'){state.cat='all';state.q='';state.n=6}home();setTitle('')}
  else notFound();
- if(!silent&&!(h==='cam-nang'&&sp.get('muc'))){if(h==='bai-viet'||h==='lien-he'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)}
+ if(!silent&&!(h==='cam-nang'&&sp.get('muc'))){if(h==='bai-viet'||h==='lien-he'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else if(popY!=null){const y=popY;window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),80)}else window.scrollTo(0,0)}
+ popY=null;
  const cur=CATS[h]?h:isPost?(P.find(p=>'bai-'+p.id===h)||{}).cat:MENUK[h]||'';
  menu.querySelectorAll(':scope>li').forEach(li=>{const on=li.dataset.k===cur;li.classList.toggle('cur',on);li.classList.remove('open');const b=li.firstElementChild;if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  menu.classList.remove('show');burger.setAttribute('aria-expanded','false');
@@ -799,6 +802,7 @@ function route(silent){
 }
 const closeDrops=()=>menu.querySelectorAll('li.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
 burger.addEventListener('click',()=>{const o=menu.classList.toggle('show');burger.setAttribute('aria-expanded',o);if(o){const f=menu.querySelector('button');if(f)f.focus()}});
+document.addEventListener('pointerdown',e=>{if(menu.classList.contains('show')&&!e.target.closest('header')){menu.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
 /* Rời khỏi một mục menu bằng phím Tab thì đóng phần thả xuống của mục đó */
 menu.addEventListener('focusout',e=>{const li=e.target.closest('#menu>li');if(li&&li.classList.contains('open')&&!li.contains(e.relatedTarget)){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')}});
 menu.addEventListener('click',e=>{
@@ -1104,7 +1108,8 @@ document.addEventListener('keydown',e=>{
 });
 document.getElementById('skip').addEventListener('click',()=>{const h=app.querySelector('h1')||app;h.tabIndex=-1;h.focus()});
 
-function drawTick(){const el=document.getElementById('tk');if(!el)return;const it=(p,h)=>`<a href="#bai-${p.id}"${h?' tabindex="-1" aria-hidden="true"':''}><i>${esc(p.d.slice(0,5))}</i>${esc(p.t)}</a>`,xs=byNew.slice(0,6);el.innerHTML=xs.map(p=>it(p)).join('')+xs.map(p=>it(p,1)).join('')}
+function drawTick(){const el=document.getElementById('tk');if(!el)return;const it=(p,h)=>`<a href="#bai-${p.id}"${h?' tabindex="-1" aria-hidden="true"':''}><i>${esc(p.d.slice(0,5))}</i>${esc(p.t)}</a>`,xs=byNew.slice(0,6);el.innerHTML=xs.map(p=>it(p)).join('')+xs.map(p=>it(p,1)).join('');requestAnimationFrame(()=>el.style.setProperty('--tkd',Math.max(30,Math.round(el.scrollWidth/2/48))+'s'))}
+{const b=document.getElementById('tkp'),tk=document.querySelector('.tk');if(b&&tk)b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);tk.classList.toggle('paused',on);b.setAttribute('aria-label',on?'Chạy tiếp dòng tin':'Tạm dừng dòng tin');b.title=on?'Chạy tiếp':'Tạm dừng'})}
 drawTick();
 const CK='svtt-aof-hvtc-visits',CAPI='https://countapi.mileshilliard.com/api/v1/';let visits=null,vSrc='';let sbOk;const sbReady=new Promise(r=>sbOk=r);
 const showVisits=n=>{const el=document.getElementById('visits');const txt=Number(n).toLocaleString('vi-VN');el.hidden=false;if(visits!==null&&n!==visits){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}el.textContent=txt+' lượt truy cập';document.querySelectorAll('.vnum').forEach(v=>v.textContent=txt);visits=n};
@@ -1263,7 +1268,19 @@ const setHH=()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeig
 addEventListener('scroll',()=>{const y=scrollY;totop.classList.toggle('on',y>600);hdr.classList.toggle('scrolled',y>10);
  if(document.body.classList.contains('reading')){const a=app.querySelector('.article');if(a){const r=a.getBoundingClientRect(),tot=r.height-innerHeight+hdr.offsetHeight;prog.style.width=Math.max(0,Math.min(100,(-r.top+hdr.offsetHeight)/Math.max(1,tot)*100))+'%'}}},{passive:true});
 totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+/* Cuộn xuống thì thu đầu trang để đọc rộng hơn, cuộn lên thì hiện lại */
+{const fv=el=>{try{return el.matches(':focus-visible')}catch(e){return true}};let lastY=scrollY,tk=false,up=false;const setUp=v=>{if(v===up)return;up=v;hdr.classList.toggle('up',v);document.documentElement.classList.toggle('hdr-up',v)};
+ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,d=y-lastY;
+  const keep=y<hdr.offsetHeight+60||menu.classList.contains('show')||(hdr.contains(document.activeElement)&&fv(document.activeElement))||document.body.classList.contains('lock');
+  if(keep)setUp(false);else if(d>8)setUp(true);else if(d<-8)setUp(false);lastY=y})},{passive:true});
+ hdr.addEventListener('focusin',e=>{if(fv(e.target))setUp(false)})}
 window.addEventListener('hashchange',()=>{app.classList.remove('swap');void app.offsetWidth;app.classList.add('swap')});
+/* Quay lại trang trước thì về đúng chỗ đang đọc */
+let svT=0;try{history.scrollRestoration='manual'}catch(e){}
+const saveY=()=>{try{history.replaceState(Object.assign({},history.state,{y:Math.round(scrollY)}),'')}catch(e){}};
+addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveY,250)},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){clearTimeout(svT);saveY()}},true);
+addEventListener('popstate',e=>{popY=e.state&&typeof e.state.y==='number'?e.state.y:null});
 window.addEventListener('hashchange',()=>route());
 route();
 }
