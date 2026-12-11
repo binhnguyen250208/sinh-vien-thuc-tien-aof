@@ -689,7 +689,7 @@ header.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
 .subnav a{flex:none;font-size:14px;font-weight:600;text-decoration:none;color:var(--mute);padding:7px 12px;border-radius:999px;border:1px solid transparent}
 .subnav a:hover{color:var(--g)}
 .subnav a.on{color:var(--g);border-color:var(--g)}
-#m-tong-quan,#m-nganh,#m-bo-may,#m-moc,#m-lien-ket,#m-lien-he,#m-hoi-dap{scroll-margin-top:170px;border-bottom:1px solid #f0f3f1}
+#m-tong-quan,#m-nganh,#m-bo-may,#m-moc,#m-lien-ket,#m-lien-he,#m-hoi-dap{scroll-margin-top:calc(var(--hh,110px) + 64px);border-bottom:1px solid #f0f3f1}
 .vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
 .val{border:1px solid var(--line);border-top:3px solid var(--g);border-radius:var(--r);padding:16px 18px}
 .val h3{font-size:15px;color:var(--g);margin-bottom:6px}
@@ -719,9 +719,9 @@ header.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
 .unit h3{font-size:15px;margin-top:4px;line-height:1.35}
 .unit p{font-size:13px;color:var(--mute);margin:6px 0 0}
 .miles{list-style:none;margin:0;padding:0;position:relative}
-.miles::before{content:"";position:absolute;left:104px;top:8px;bottom:8px;width:2px;background:var(--gb)}
-.miles li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:26px;padding:10px 0;position:relative}
-.miles li::before{content:"";position:absolute;left:99px;top:17px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--g)}
+.miles::before{content:"";position:absolute;left:119px;top:8px;bottom:8px;width:2px;background:var(--gb)}
+.miles li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:40px;padding:10px 0;position:relative}
+.miles li::before{content:"";position:absolute;left:114px;top:17px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--g)}
 .miles time{font-weight:700;font-size:14px;color:var(--g);text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
 .miles a{text-decoration:none;font-weight:600}
 .miles a:hover{color:var(--g)}
@@ -788,4 +788,10 @@ header.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
 .cmsg .src{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 @media(max-width:1100px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.units{grid-template-columns:repeat(3,minmax(0,1fr))}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.hgrid,.two-eq,.leaders{grid-template-columns:1fr}.cats.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums>div:nth-child(4){border-left:0}.nums>div:nth-child(n+4){border-top:1px solid var(--line)}.subnav{top:var(--hh,100px)}}
-@media(max-width:600px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cats.c4,.units,.vals{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums>div{border-left:0!important;border-top:1px solid var(--line)}.nums>div:nth-child(-n+2){border-top:0}.nums>div:nth-child(even){border-left:1px solid var(--line)!important}.nums>div:last-child{grid-column:1/-1}.miles::before{left:84px}.miles li{grid-template-columns:72px minmax(0,1fr);gap:24px}.miles li::before{left:79px}.hsearch .btn{padding:0 12px}.hero p{font-size:15.5px}.bigsearch input{font-size:16px}.sitem b{font-size:16px}.clist2 li{grid-template-columns:80px minmax(0,1fr)}}
+@media(max-width:600px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cats.c4,.units,.vals{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums>div{border-left:0!important;border-top:1px solid var(--line)}.nums>div:nth-child(-n+2){border-top:0}.nums>div:nth-child(even){border-left:1px solid var(--line)!important}.nums>div:last-child{grid-column:1/-1}.miles::before{left:92px}.miles li{grid-template-columns:78px minmax(0,1fr);gap:30px}.miles li::before{left:87px}.miles time{font-size:13px}.hsearch .btn{padding:0 12px}.hero p{font-size:15.5px}.bigsearch input{font-size:16px}.sitem b{font-size:16px}.clist2 li{grid-template-columns:80px minmax(0,1fr)}}
+
+#m-moc .miles,#m-hoi-dap details,#m-hoi-dap .acts{max-width:880px}
+.tk div{gap:0;padding-left:0;animation:tk 70s linear infinite}.tk a{margin-right:56px;white-space:nowrap}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk:focus-within div{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.tk div{animation:none}}
