@@ -159,6 +159,7 @@ const left=d=>Math.round((d-today)/864e5);
 const dlTag=d=>{const n=left(d);return n<0?'<span class="dl off">Đã đóng</span>':n===0?'<span class="dl hot">Hết hạn hôm nay</span>':n<=3?`<span class="dl hot">Còn ${n} ngày</span>`:`<span class="dl">Còn ${n} ngày</span>`};
 const vn=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
 const pd=s=>{const[d,m,y]=s.split('/');return new Date(+y,m-1,+d)};
+const newN=n=>Date.now()-pd(n.d)<7*864e5;
 const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
 const store={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let me=null,pendingReg=null;
@@ -312,7 +313,7 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
  <section class="band" id="bai-viet"><div class="wrap two">
   <div><div class="head rv"><div><span class="eyebrow">Mới cập nhật</span><h2>Bài viết mới</h2></div><a class="more" href="#tim-kiem">Tìm nâng cao →</a></div>${listBlock()}<p class="note">Bài viết do ban biên tập tóm tắt từ website và fanpage của Phân hiệu, mỗi bài đều ghi nguồn.</p></div>
   <aside class="side" aria-label="Thông tin bên lề">
-   <div class="panel rv"><h3>Thông báo từ Phân hiệu</h3><ul class="nmini">${NOTICES.slice(0,5).map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="tag">${esc(n.k)}</span><b>${esc(n.t)}</b><small>${esc(n.d)} ↗</small></a></li>`).join('')}</ul><a class="more" href="#thong-bao">Tất cả thông báo →</a></div>
+   <div class="panel rv"><h3>Thông báo từ Phân hiệu</h3><ul class="nmini">${NOTICES.filter(n=>n.k!=='Tin tức').slice(0,5).map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="tag">${esc(n.k)}</span>${newN(n)?'<span class="newb">Mới</span>':''}<b>${esc(n.t)}</b><small>${esc(n.d)} ↗</small></a></li>`).join('')}</ul><a class="more" href="#thong-bao">Tất cả thông báo →</a></div>
    ${rp.length?`<div class="panel rv"><h3>Bạn đã xem gần đây</h3><ul class="nmini">${rp.map(p=>`<li><a href="#bai-${p.id}"><b>${esc(p.t)}</b><small>${esc(CATS[p.cat].short)} · ${esc(p.d)}</small></a></li>`).join('')}</ul></div>`:''}
    <div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${p.v?fmtV(p.v)+' lượt xem':esc(p.d)}</small></div></li>`).join('')}</ol></div>
    <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
@@ -689,17 +690,17 @@ const searchPage=q=>{q=q||'';
 /* ===== Thông báo từ Phân hiệu ===== */
 let NF='all';
 const noticePage=()=>{const kinds=[...new Set(NOTICES.map(n=>n.k))];
- app.innerHTML=`${pageHead([['Thông báo']],'Thông báo từ Phân hiệu','Tổng hợp đường dẫn tới các thông báo học vụ, tuyển sinh, nhập học đăng trên website Phân hiệu. Bấm vào một thông báo để đọc bản gốc.')}
+ app.innerHTML=`${pageHead([['Thông báo']],'Thông báo và tin tức từ Phân hiệu','Thông báo học vụ, tuyển sinh, nhập học và tin tức đăng trên website Phân hiệu. Tin mới được tự động đưa vào đây vài giờ một lần. Bấm vào một mục để đọc bản gốc.')}
  <section class="band"><div class="wrap narrow">
   <div class="tools"><div class="chips" id="nchips"></div><div class="search"><label for="nq" class="sr-only">Lọc thông báo</label><input id="nq" type="search" placeholder="Lọc thông báo…" autocomplete="off"></div></div>
   <div id="nlist"></div>
-  <p class="note">Danh sách cập nhật ngày ${esc(NOTICES[0].d)}. Thông báo chính thức và đầy đủ luôn ở <a class="more" href="${PH}tin-tuc.html" target="_blank" rel="noopener noreferrer">website Phân hiệu ↗</a>.</p>
+  <p class="note">Mới nhất: ${esc(NOTICES[0].d)}. Trang tự kiểm tra website Phân hiệu vài giờ một lần và chỉ lấy tiêu đề, ngày đăng, đường dẫn bài gốc. Thông báo chính thức và đầy đủ luôn ở <a class="more" href="${PH}tin-tuc.html" target="_blank" rel="noopener noreferrer">website Phân hiệu ↗</a>.</p>
  </div></section>`;
  const draw=()=>{const v=document.getElementById('nq').value.trim(),ts=qToks(v);
   document.getElementById('nchips').innerHTML=[['all','Tất cả'],...kinds.map(k=>[k,k])].map(([k,n])=>`<button type="button" data-nk="${esc(k)}" aria-pressed="${NF===k}">${esc(n)}</button>`).join('');
   const xs=NOTICES.filter(n=>(NF==='all'||n.k===NF)&&(!ts.length||ts.every(w=>wHit(tset(n.t+' '+n.k),w,true))));
   const by={};xs.forEach(n=>{const[,m,y]=n.d.split('/');(by[`Tháng ${+m}/${y}`]=by[`Tháng ${+m}/${y}`]||[]).push(n)});
-  document.getElementById('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="tag">${esc(n.k)}</span><b>${hl(n.t,ts)}</b><small>Website Phân hiệu · ${esc(n.d)} ↗</small></span></a></li>`).join('')}</ul>`).join(''):'<div class="empty">Không có thông báo phù hợp.</div>'};
+  document.getElementById('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="tag">${esc(n.k)}</span>${newN(n)?'<span class="newb">Mới</span>':''}<b>${hl(n.t,ts)}</b><small>Website Phân hiệu · ${esc(n.d)} ↗</small></span></a></li>`).join('')}</ul>`).join(''):'<div class="empty">Không có thông báo phù hợp.</div>'};
  draw();
  document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;NF=b.dataset.nk;draw()});
  document.getElementById('nq').addEventListener('input',draw);
@@ -985,7 +986,7 @@ const QA=[
  {id:'sumenh',k:['su menh','tam nhin','gia tri cot loi','triet ly','slogan','khau hieu','dinh huong phat trien','muc tieu'],
   a:T=>{const pick=VALUES.filter(([a])=>hasK(T,[tokz(a).join(' ')]));return (pick.length?pick:VALUES).map(([a,b])=>`<b>${esc(a)}:</b> ${esc(b)}`).join('<br>')+`<span class="src">Nguồn: ${xl(PH+'gioi-thieu.html','trang Giới thiệu chung')}</span>`},next:['Phân hiệu thành lập khi nào?','Đào tạo ngành gì?']},
  {id:'ktx',k:['ky tuc xa','cho o','noi o','phong tro','o noi tru','luu tru'],a:()=>`Theo thông tin tuyển sinh năm 2026, Phân hiệu <b>đáp ứng 100% chỗ ở ký túc xá</b> cho sinh viên có nhu cầu. Sinh viên ở ký túc xá còn có phong trào ${il('#bai-chu-nhat-xanh-ky-tuc-xa','“Chủ nhật Xanh”')}. Điều kiện, mức phí và cách đăng ký, bạn hỏi Phân hiệu qua số ${telL()}.<span class="src">Nguồn: ${xl(PH+'x_44.html','website Phân hiệu')}</span>`,next:['Phân hiệu ở đâu?','Học phí bao nhiêu?']},
- {id:'thongbao',k:['thong bao','tin tu phan hieu','thong bao moi','co thong bao'],a:()=>`3 thông báo mới nhất của Phân hiệu:<ul>${NOTICES.slice(0,3).map(n=>`<li>${xl(n.u,n.t)} <small style="display:inline">(${esc(n.d)})</small></li>`).join('')}</ul>${il('#thong-bao','Xem tất cả thông báo →')}`,next:['Lịch thi','Sự kiện sắp tới']},
+ {id:'thongbao',k:['thong bao','tin tu phan hieu','thong bao moi','co thong bao'],a:()=>`3 thông báo mới nhất của Phân hiệu:<ul>${NOTICES.filter(n=>n.k!=='Tin tức').slice(0,3).map(n=>`<li>${xl(n.u,n.t)} <small style="display:inline">(${esc(n.d)})</small></li>`).join('')}</ul>${il('#thong-bao','Xem tất cả thông báo →')}`,next:['Lịch thi','Sự kiện sắp tới']},
  {id:'suckhoe',k:['suc khoe','kham suc khoe','benh vien','y te','so cuu','bao hiem y te','bhyt','om','kham benh'],a:()=>`Phân hiệu hợp tác với <b>Bệnh viện Lê Văn Việt</b>: khám sức khỏe định kỳ, sơ cấp cứu tại trường, đăng ký khám chữa bệnh ban đầu và hướng dẫn kỹ năng sơ cứu cho sinh viên. Sinh viên CQ64 đã khám sức khỏe đầu khóa chiều 23/9/2026 ngay tại trường.<br>${il('#bai-hop-tac-benh-vien-le-van-viet','Đọc bài hợp tác →')}<span class="src">Nguồn: ${xl(PH+'x_57.html','website Phân hiệu')}</span>`,next:['Có ký túc xá không?','Học lái xe ở đâu?']},
  {id:'laixe',k:['hoc lai xe','hoc bang lai','lai xe','bang lai','giay phep lai xe','thi bang lai','o to','xe may','mo to'],a:()=>`Phân hiệu hợp tác với <b>Công ty Cổ phần Đào tạo Lái xe Thủ Đức</b> về đào tạo, học và thi sát hạch giấy phép lái xe mô tô, ô tô; sinh viên được tư vấn, hướng dẫn đăng ký. ${il('#bai-hop-tac-dao-tao-lai-xe-thu-duc','Đọc bài →')}<span class="src">Nguồn: ${xl(PH+'x_117.html','website Phân hiệu')}</span>`,next:['Khám sức khỏe ở đâu?','Sự kiện sắp tới']},
  {id:'tinhnguyen',k:['tinh nguyen','mua he xanh','chien dich','thien nguyen','thap sang','tu thien'],a:()=>`Chiến dịch Thanh niên tình nguyện hè 2026 của Học viện có 18 đội hình, 607 tình nguyện viên tại 11 tỉnh, thành phố, trong đó có công trình “Thắp sáng đường quê” ở Vĩnh Long. Đoàn Thanh niên – Hội Sinh viên Học viện đã phát động Chiến dịch Mùa Xuân 2027.<br>${il('#bai-tong-ket-tinh-nguyen-he-2026','Đọc bài tổng kết →')} · ${il('#bai-hoc-bong-thap-sang-duong-que','Thắp sáng đường quê →')}<span class="src">Nguồn: ${xl(PH+'x_148.html','website Phân hiệu')}</span>`,next:['Có những CLB nào?','Sự kiện sắp tới']},
@@ -1284,5 +1285,31 @@ addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveY,250)},{pas
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){clearTimeout(svT);saveY()}},true);
 addEventListener('popstate',e=>{popY=e.state&&typeof e.state.y==='number'?e.state.y:null});
 window.addEventListener('hashchange',()=>route());
+/* ===== Tự cập nhật =====
+   1) Tin, thông báo mới trên website Phân hiệu: tác vụ GitHub (.github/workflows/feed.yml) ghi vào assets/feed.json vài giờ một lần.
+   2) Bài viết mới đăng trên máy chủ (Supabase): trang tự kiểm tra 3 phút một lần.
+   Có nội dung mới thì hiện ngay, không cần tải lại trang. */
+const LIVE={k:'svtt-seen-feed',lastF:0,lastP:0,el:null,t:0};
+const liveNote=(msg,href)=>{let el=LIVE.el;if(!el){el=LIVE.el=document.createElement('div');el.className='livenote';el.setAttribute('role','status');document.body.appendChild(el);
+  el.addEventListener('click',e=>{if(e.target.closest('[data-lx]')||e.target.closest('a'))el.classList.remove('show')})}
+ el.innerHTML=`<span class="ldot" aria-hidden="true"></span><span>${esc(msg)}</span>${href?`<a href="${esc(href)}">Xem</a>`:''}<button type="button" data-lx aria-label="Đóng thông báo">×</button>`;
+ requestAnimationFrame(()=>el.classList.add('show'));clearTimeout(LIVE.t);LIVE.t=setTimeout(()=>el.classList.remove('show'),15000)};
+const curRoute=()=>{try{return decodeURIComponent(location.hash.slice(1)).split('?')[0]||'trang-chu'}catch(e){return ''}};
+const softRefresh=()=>{const h=curRoute();if(h==='trang-chu'||h==='bai-viet'||h==='thong-bao'||h==='tim-kiem'||CATS[h])rerender()};
+const NIDS=new Set(NOTICES.map(n=>n.id));
+const loadFeed=async()=>{LIVE.lastF=Date.now();try{const r=await fetch('assets/feed.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+ const add=[];(j.items||[]).forEach(x=>{if(!x||!x.id||NIDS.has(x.id)||!/^https:\/\/phanhieuhcm\.hvtc\.edu\.vn\//.test(x.u||'')||!/^\d{2}\/\d{2}\/\d{4}$/.test(x.d||''))return;NIDS.add(x.id);const n={id:x.id,k:x.k||'Tin tức',t:String(x.t||'').slice(0,300),d:x.d,u:x.u,s:x.s||'',auto:1};NOTICES.push(n);add.push(n)});
+ if(!add.length)return;NOTICES.sort((a,b)=>pd(b.d)-pd(a.d)||(+b.id.slice(1)||0)-(+a.id.slice(1)||0));DOCS=null;
+ const seen=store.get(LIVE.k,null),autos=NOTICES.filter(n=>n.auto).map(n=>n.id);
+ if(seen===null)store.set(LIVE.k,autos);else{const fresh=NOTICES.filter(n=>n.auto&&!seen.includes(n.id));store.set(LIVE.k,autos);
+  if(fresh.length)liveNote(fresh.length===1?'Phân hiệu vừa đăng: '+fresh[0].t.slice(0,90)+(fresh[0].t.length>90?'…':''):`Có ${fresh.length} tin, thông báo mới từ Phân hiệu`,'#thong-bao')}
+ softRefresh()}catch(e){}};
+const checkPosts=async()=>{if(!sb||!CLOUD.postsOk)return;LIVE.lastP=Date.now();try{const{data,error}=await sb.from('posts').select('id,title').eq('published',true).order('created_at',{ascending:false}).limit(15);if(error||!Array.isArray(data))return;
+ const fresh=data.filter(r=>!P.some(p=>p.id===r.id));if(!fresh.length)return;await loadPublic(true);
+ liveNote(fresh.length===1?'Bài viết mới: '+fresh[0].title:`Có ${fresh.length} bài viết mới`,fresh.length===1?'#bai-'+fresh[0].id:'#bai-viet');softRefresh()}catch(e){}};
+loadFeed();
+setInterval(()=>{if(!document.hidden)loadFeed()},10*6e4);
+setInterval(()=>{if(!document.hidden)checkPosts()},3*6e4);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=Date.now();if(n-LIVE.lastF>5*6e4)loadFeed();if(n-LIVE.lastP>6e4)checkPosts()});
 route();
 }

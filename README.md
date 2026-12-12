@@ -68,3 +68,11 @@ Nút **Hỏi trợ lý** (linh vật robot sinh viên đội mũ cử nhân, nh�
 ## Ảnh trang chủ
 
 `assets/hero.webp` (1200px) và `assets/hero-s.webp` (640px) là ảnh tòa nhà chính của Phân hiệu, lấy từ album "Phân hiệu" trong Thư viện ảnh trên website Phân hiệu. `assets/og.jpg` là ảnh hiện khi chia sẻ link trang.
+
+## Tự động cập nhật
+
+- **Tin, thông báo từ website Phân hiệu**: tác vụ GitHub `.github/workflows/feed.yml` chạy 2 giờ một lần (và khi sửa `scripts/update-feed.mjs`). Nó thử các mã bài `x_<số>.html` mới trên phanhieuhcm.hvtc.edu.vn, lấy tiêu đề, ngày phát hành, mô tả ngắn và đường dẫn bài gốc vào `assets/feed.json`, rồi đẩy lên cả `main` và `gh-pages`. Không có tin mới thì không tạo commit. Chạy tay: tab Actions → "Cap nhat tin tu website Phan hieu" → Run workflow.
+- Trang đọc `assets/feed.json` khi mở và 10 phút một lần, đưa tin mới vào trang Thông báo, tìm kiếm và trợ lý, phân loại Học vụ, Tuyển sinh, Nhập học, Sinh viên, Hành chính hoặc Tin tức. Người quay lại trang thấy thông báo nhỏ "Phân hiệu vừa đăng…".
+- **Bài viết mới trên máy chủ**: trang tự kiểm tra bảng `posts` 3 phút một lần; có bài mới thì hiện ngay và báo "Bài viết mới".
+- Bài viết dạng tóm tắt (chuyên mục Học thuật, CLB, Kiến tập, Đời sống) vẫn do ban biên tập viết và đăng ở `#quan-tri`, vì không tự động viết lại nội dung.
+- Khi sửa code trên máy, nhớ `git pull` trước vì tác vụ có thể đã thêm commit cập nhật tin.

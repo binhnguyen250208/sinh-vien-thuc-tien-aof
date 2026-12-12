@@ -1,0 +1,37 @@
+name: Cap nhat tin tu website Phan hieu
+# Vai giờ một lần, lấy tin và thông báo mới trên phanhieuhcm.hvtc.edu.vn vào assets/feed.json.
+# Chỉ lưu tiêu đề, ngày đăng, mô tả ngắn và đường dẫn bài gốc. Không có tin mới thì không tạo commit.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/update-feed.mjs', '.github/workflows/feed.yml']
+permissions:
+  contents: write
+concurrency:
+  group: feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lay tin moi
+        run: node scripts/update-feed.mjs
+      - name: Luu vao main va gh-pages neu co tin moi
+        run: |
+          if git diff --quiet -- assets/feed.json; then echo "Khong co tin moi"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/feed.json
+          git commit -m "Tu dong: cap nhat tin moi tu website Phan hieu"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages

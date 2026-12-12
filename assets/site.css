@@ -804,3 +804,10 @@ header.up .prog{bottom:-3px}
 .subnav{transition:top .3s cubic-bezier(.2,.7,.2,1)}
 html.hdr-up .subnav{top:0!important}
 html.hdr-up{scroll-padding-top:72px}
+.newb{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;background:#fff;color:#b45309;border:1px solid #f6cf57;margin-left:6px;vertical-align:middle}
+.livenote{position:fixed;left:50%;top:14px;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));padding:9px 10px 9px 14px;background:#fff;border:1px solid var(--gb);border-left:3px solid var(--g);border-radius:12px;box-shadow:0 14px 40px -18px rgba(0,0,0,.35);font-size:14px;opacity:0;transform:translate(-50%,-12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.livenote.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.livenote span:not(.ldot){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livenote .ldot{width:8px;height:8px;border-radius:50%;background:var(--g);flex:none;box-shadow:0 0 0 4px rgba(15,122,61,.12)}
+.livenote a{font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap}
+.livenote button{border:0;background:none;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:2px 6px;min-width:28px;min-height:28px}
