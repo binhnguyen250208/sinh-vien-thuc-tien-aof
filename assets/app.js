@@ -185,6 +185,7 @@ const SVG={
  share:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4" stroke="currentColor" stroke-width="2"/></svg>',
  heart:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-9-9C1.6 7.6 4 4 7.4 4 9.6 4 11 5.4 12 7c1-1.6 2.4-3 4.6-3C20 4 22.4 7.6 21 11c-2 4.6-9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
  cmt:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
  cal:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>'
 };
 const BG={'hoc-thuat':['#eef7f1','#d6eedd'],'clb-doan-hoi':['#f6f9ea','#e6f0c9'],'kien-tap':['#edf6f4','#d3ebe5'],'doi-song':['#f3f8ee','#e1efd4']};
@@ -313,7 +314,7 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
  <section class="band" id="bai-viet"><div class="wrap two">
   <div><div class="head rv"><div><span class="eyebrow">Mới cập nhật</span><h2>Bài viết mới</h2></div><a class="more" href="#tim-kiem">Tìm nâng cao →</a></div>${listBlock()}<p class="note">Bài viết do ban biên tập tóm tắt từ website và fanpage của Phân hiệu, mỗi bài đều ghi nguồn.</p></div>
   <aside class="side" aria-label="Thông tin bên lề">
-   <div class="panel rv"><h3>Thông báo từ Phân hiệu</h3><ul class="nmini">${NOTICES.filter(n=>n.k!=='Tin tức').slice(0,5).map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="tag">${esc(n.k)}</span>${newN(n)?'<span class="newb">Mới</span>':''}<b>${esc(n.t)}</b><small>${esc(n.d)} ↗</small></a></li>`).join('')}</ul><a class="more" href="#thong-bao">Tất cả thông báo →</a></div>
+   <div class="panel rv"><h3>Thông báo từ Phân hiệu</h3><ul class="nmini">${NOTICES.filter(n=>n.k!=='Tin tức').slice(0,5).map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"><span class="tag">${esc(n.k)}</span>${isUnread(n)?'<span class="newb">Mới</span>':''}<b>${esc(n.t)}</b><small>${esc(n.d)} ↗</small></a></li>`).join('')}</ul><a class="more" href="#thong-bao">Tất cả thông báo →</a></div>
    ${rp.length?`<div class="panel rv"><h3>Bạn đã xem gần đây</h3><ul class="nmini">${rp.map(p=>`<li><a href="#bai-${p.id}"><b>${esc(p.t)}</b><small>${esc(CATS[p.cat].short)} · ${esc(p.d)}</small></a></li>`).join('')}</ul></div>`:''}
    <div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${p.v?fmtV(p.v)+' lượt xem':esc(p.d)}</small></div></li>`).join('')}</ol></div>
    <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
@@ -348,7 +349,7 @@ const article=id=>{const p=P.find(x=>x.id===id);if(!p){if(!CLOUD.postsOk){app.in
   <span class="tag">${esc(c.short)}</span>
   <h1>${esc(p.t)}</h1>
   <div class="ameta"><span>${esc(p.a)}</span><span>${esc(p.d)}</span><span id="rt"></span>${p.v?`<span>${fmtV(p.v)} lượt xem</span>`:''}</div>
-  <div class="abar"><button class="like" type="button" id="like" aria-pressed="${isLiked(p.id)}">${SVG.heart}<span>${isLiked(p.id)?'Đã thích':'Thích'}</span><b class="lc">${p.lk||''}</b></button><button class="like" type="button" data-tocm>${SVG.cmt}<span>Bình luận</span><b class="lc" id="cmc">${p.cm||''}</b></button><button class="like" type="button" data-save="${p.id}" aria-pressed="${saved}">${SVG.save}<span>${saved?'Đã lưu':'Lưu bài'}</span></button><button class="like" type="button" data-share="${p.id}">${SVG.share}<span>Chia sẻ</span></button><a class="like" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin+location.pathname+'#bai-'+p.id)}" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="abar"><button class="like" type="button" id="like" aria-pressed="${isLiked(p.id)}">${SVG.heart}<span>${isLiked(p.id)?'Đã thích':'Thích'}</span><b class="lc">${p.lk||''}</b></button><button class="like" type="button" data-tocm>${SVG.cmt}<span>Bình luận</span><b class="lc" id="cmc">${p.cm||''}</b></button><button class="like" type="button" data-save="${p.id}" aria-pressed="${saved}">${SVG.save}<span>${saved?'Đã lưu':'Lưu bài'}</span></button><button class="like" type="button" data-share="${p.id}">${SVG.share}<span>Chia sẻ</span></button><a class="like" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin+location.pathname+'#bai-'+p.id)}" target="_blank" rel="noopener">Facebook</a><span class="atools"><span class="fsz" role="group" aria-label="Cỡ chữ bài viết"><button class="like" type="button" data-fstep="-1" title="Giảm cỡ chữ">A−<span class="sr-only"> giảm cỡ chữ</span></button><button class="like" type="button" data-fstep="1" title="Tăng cỡ chữ">A+<span class="sr-only"> tăng cỡ chữ</span></button></span>${'speechSynthesis' in window?`<button class="like" type="button" id="tts" aria-pressed="false">${SVG.spk}<span>Nghe bài</span></button>`:''}</span></div>
   ${isLocal(p)?(([w,h])=>`<figure class="acover${h>w?' tall':''}"><img src="assets/posts/${p.id}.webp" width="${w}" height="${h}" alt="Ảnh hoạt động: ${esc(p.t)}" fetchpriority="high" decoding="async"><figcaption>Ảnh: ${esc(p.srcn||'Phân hiệu HVTC tại TP.HCM')}</figcaption></figure>`)(PIMG[p.id]):p.cover?`<img class="cover" src="${esc(p.cover)}" alt="Ảnh hoạt động: ${esc(p.t)}" data-pid="${esc(p.id)}" referrerpolicy="no-referrer">`:thumb(p)}
   <div class="prose" id="prose">
   <p class="leadp">${esc(p.s)}</p>
@@ -693,6 +694,7 @@ const noticePage=()=>{const kinds=[...new Set(NOTICES.map(n=>n.k))];
  app.innerHTML=`${pageHead([['Thông báo']],'Thông báo và tin tức từ Phân hiệu','Thông báo học vụ, tuyển sinh, nhập học và tin tức đăng trên website Phân hiệu. Tin mới được tự động đưa vào đây vài giờ một lần. Bấm vào một mục để đọc bản gốc.')}
  <section class="band"><div class="wrap narrow">
   <div class="tools"><div class="chips" id="nchips"></div><div class="search"><label for="nq" class="sr-only">Lọc thông báo</label><input id="nq" type="search" placeholder="Lọc thông báo…" autocomplete="off"></div></div>
+  <div class="nbar" id="nbar"></div>
   <div id="nlist"></div>
   <p class="note">Mới nhất: ${esc(NOTICES[0].d)}. Trang tự kiểm tra website Phân hiệu vài giờ một lần và chỉ lấy tiêu đề, ngày đăng, đường dẫn bài gốc. Thông báo chính thức và đầy đủ luôn ở <a class="more" href="${PH}tin-tuc.html" target="_blank" rel="noopener noreferrer">website Phân hiệu ↗</a>.</p>
  </div></section>`;
@@ -700,8 +702,10 @@ const noticePage=()=>{const kinds=[...new Set(NOTICES.map(n=>n.k))];
   document.getElementById('nchips').innerHTML=[['all','Tất cả'],...kinds.map(k=>[k,k])].map(([k,n])=>`<button type="button" data-nk="${esc(k)}" aria-pressed="${NF===k}">${esc(n)}</button>`).join('');
   const xs=NOTICES.filter(n=>(NF==='all'||n.k===NF)&&(!ts.length||ts.every(w=>wHit(tset(n.t+' '+n.k),w,true))));
   const by={};xs.forEach(n=>{const[,m,y]=n.d.split('/');(by[`Tháng ${+m}/${y}`]=by[`Tháng ${+m}/${y}`]||[]).push(n)});
-  document.getElementById('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="tag">${esc(n.k)}</span>${newN(n)?'<span class="newb">Mới</span>':''}<b>${hl(n.t,ts)}</b><small>Website Phân hiệu · ${esc(n.d)} ↗</small></span></a></li>`).join('')}</ul>`).join(''):'<div class="empty">Không có thông báo phù hợp.</div>'};
+  document.getElementById('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>`<li${isUnread(n)?' class="un"':''}><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="tag">${esc(n.k)}</span>${isUnread(n)?'<span class="newb">Chưa đọc</span>':''}<b>${hl(n.t,ts)}</b>${n.s?`<span class="nsum">${esc(n.s)}</span>`:''}<small>Website Phân hiệu · ${esc(n.d)} ↗</small></span></a></li>`).join('')}</ul>`).join(''):'<div class="empty">Không có thông báo phù hợp.</div>'};
  draw();
+ const nbar=()=>{const k=NOTICES.filter(isUnread).length;document.getElementById('nbar').innerHTML=k?`<span>${k} thông báo trong 14 ngày qua bạn chưa mở.</span><button type="button" class="link" data-nreadall>Đánh dấu tất cả đã đọc</button>`:''};nbar();
+ document.getElementById('nbar').addEventListener('click',e=>{if(!e.target.closest('[data-nreadall]'))return;markRead(NOTICES.filter(isUnread).map(n=>n.id));nbar();draw();document.getElementById('nq').focus()});
  document.getElementById('nchips').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;NF=b.dataset.nk;draw()});
  document.getElementById('nq').addEventListener('input',draw);
  setTitle('Thông báo từ Phân hiệu')};
@@ -777,7 +781,72 @@ const ROUTES={'thong-bao':noticePage,'co-hoi':oppPage,'lich':calPage,'cau-lac-bo
 const MENUK={'co-hoi':'kham-pha','lich':'kham-pha','cau-lac-bo':'kham-pha','gioi-thieu':'kham-pha','chinh-sach':'kham-pha','cam-nang':'kham-pha','thong-bao':'kham-pha','tim-kiem':'kham-pha','ca-nhan':'kham-pha'};
 let firstRoute=true;
 let popY=null;
+/* ===== Chuông thông báo: đếm thông báo 14 ngày gần đây mà người đọc chưa mở (lưu trên máy) ===== */
+const RDK='svtt-read-n';
+const readIds=()=>{const r=store.get(RDK,[]);return Array.isArray(r)?r:[]};
+const isUnread=n=>Date.now()-pd(n.d)<14*864e5&&!readIds().includes(n.id);
+const bellb=document.getElementById('bellb'),bellp=document.getElementById('bellp'),bdg=document.getElementById('bdg');
+const drawBell=()=>{if(!bellp)return;const un=NOTICES.filter(isUnread).length;
+ bellp.innerHTML=`<div class="bph"><b>Thông báo mới</b>${un?'<button type="button" class="link" data-readall>Đánh dấu đã đọc</button>':''}</div><ul>${NOTICES.slice(0,7).map(n=>{const u=isUnread(n);return `<li${u?' class="un"':''}><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"><span class="tag">${esc(n.k)}</span><b>${esc(n.t)}</b><small>${esc(n.d)}${u?' · <span class="unl">Chưa đọc</span>':''} ↗</small></a></li>`}).join('')}</ul><a class="bpall" href="#thong-bao">Xem tất cả thông báo →</a>`};
+const updBell=()=>{if(!bellb)return;const n=NOTICES.filter(isUnread).length;bdg.hidden=!n;bdg.textContent=n>9?'9+':String(n);
+ bellb.setAttribute('aria-label',n?`Thông báo từ Phân hiệu, ${n} mục chưa đọc`:'Thông báo từ Phân hiệu');if(!bellp.hidden)drawBell()};
+const markRead=ids=>{if(!ids.length)return;const r=readIds();ids.forEach(i=>{if(!r.includes(i))r.unshift(i)});store.set(RDK,r.slice(0,400));updBell()};
+const bellOpen=o=>{if(!bellp||bellp.hidden===!o)return;bellp.hidden=!o;bellb.setAttribute('aria-expanded',String(o));if(o)drawBell()};
+if(bellb){
+ bellb.addEventListener('click',()=>{bellOpen(bellp.hidden);if(!bellp.hidden){const a=bellp.querySelector('a,button');if(a)a.focus()}});
+ bellp.addEventListener('click',e=>{if(e.target.closest('[data-readall]')){markRead(NOTICES.filter(isUnread).map(n=>n.id));const a=bellp.querySelector('a');if(a)a.focus();return}
+  if(e.target.closest('.bpall'))bellOpen(false)});
+ document.addEventListener('pointerdown',e=>{if(!bellp.hidden&&!e.target.closest('.bellw'))bellOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bellp.hidden){bellOpen(false);bellb.focus()}});
+ bellp.addEventListener('focusout',e=>{if(!bellp.hidden&&e.relatedTarget&&!e.relatedTarget.closest('.bellw'))bellOpen(false)});
+}
+/* Mở một thông báo (ở chuông, trang chủ, trang Thông báo) thì coi là đã đọc */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-nid]');if(a)markRead([a.dataset.nid])});
+document.addEventListener('auxclick',e=>{const a=e.target.closest('a[data-nid]');if(a)markRead([a.dataset.nid])});
+
+/* ===== Công cụ đọc bài: cỡ chữ và nghe đọc bài (giọng đọc tiếng Việt có sẵn trong trình duyệt, không gửi dữ liệu đi đâu) ===== */
+const FSK='svtt-fs';
+const setFs=n=>{n=Math.max(0,Math.min(3,n|0));document.documentElement.dataset.fs=n;store.set(FSK,n);return n};
+setFs(store.get(FSK,0));
+const TTS={on:false,q:[],i:0,v:null};
+const ttsBtn=on=>{const b=document.getElementById('tts');if(b){b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Dừng đọc':'Nghe bài'}};
+const ttsClear=()=>document.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'));
+const ttsStop=()=>{if(!TTS.on)return;TTS.on=false;TTS.q=[];try{speechSynthesis.cancel()}catch(e){}ttsClear();ttsBtn(false)};
+const ttsVoices=()=>new Promise(res=>{let v=[];try{v=speechSynthesis.getVoices()}catch(e){}if(v.length)return res(v);
+ const t=setTimeout(()=>{try{res(speechSynthesis.getVoices())}catch(e){res([])}},1500);
+ try{speechSynthesis.addEventListener('voiceschanged',()=>{clearTimeout(t);res(speechSynthesis.getVoices())},{once:true})}catch(e){}});
+const ttsNext=()=>{ttsClear();if(!TTS.on)return;const it=TTS.q[TTS.i++];if(!it){ttsStop();return}
+ if(it.el&&it.el.isConnected){it.el.classList.add('speaking');const r=it.el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-40)it.el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ const u=new SpeechSynthesisUtterance(it.t);u.lang='vi-VN';if(TTS.v)u.voice=TTS.v;u.rate=1;
+ u.onend=()=>{if(TTS.on)ttsNext()};u.onerror=e=>{if(TTS.on&&e.error!=='interrupted'&&e.error!=='canceled')ttsStop()};
+ speechSynthesis.speak(u)};
+const ttsChunks=t=>{const out=[];let cur='';(t.match(/[^.!?…;:]+[.!?…;:]*\s*/g)||[t]).forEach(s=>{if((cur+s).length>220&&cur){out.push(cur.trim());cur=''}cur+=s});if(cur.trim())out.push(cur.trim());return out};
+const ttsStart=async()=>{const pr=document.getElementById('prose');if(!pr)return;
+ const vs=await ttsVoices(),v=vs.find(x=>/^vi([-_]|$)/i.test(x.lang))||null;
+ if(!v){toast('Trình duyệt này chưa có giọng đọc tiếng Việt. Hãy thử Chrome, Edge hoặc Safari trên điện thoại.');return}
+ const all=[app.querySelector('.article h1'),...pr.querySelectorAll('p,h2,h3,li,blockquote')].filter(Boolean);
+ const els=all.filter(el=>{const up=el.parentElement&&el.parentElement.closest('li,blockquote');return !(up&&pr.contains(up))});
+ TTS.q=[];els.forEach(el=>{const t=el.textContent.replace(/\s+/g,' ').trim();if(t)ttsChunks(t).forEach(c=>TTS.q.push({el,t:c}))});
+ if(!TTS.q.length)return;TTS.v=v;TTS.i=0;TTS.on=true;ttsBtn(true);try{speechSynthesis.cancel()}catch(e){}setTimeout(ttsNext,80)};
+document.addEventListener('click',e=>{
+ const fz=e.target.closest("button[data-fstep]");if(fz){const n=setFs((+document.documentElement.dataset.fs||0)+(+fz.dataset.fstep));toast(['Cỡ chữ: mặc định','Cỡ chữ: lớn','Cỡ chữ: lớn hơn','Cỡ chữ: rất lớn'][n]);return}
+ if(e.target.closest('#tts')){if(TTS.on)ttsStop();else ttsStart()}});
+addEventListener('pagehide',()=>ttsStop());
+
+/* ===== Cài như ứng dụng (PWA) và đọc khi mất mạng ===== */
+const INST={ev:null},instb=document.getElementById('instb'),ioshint=document.getElementById('ioshint');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator&&(/\.github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST.ev=e;if(instb)instb.hidden=false});
+if(instb)instb.addEventListener('click',async()=>{const ev=INST.ev;if(!ev)return;INST.ev=null;instb.hidden=true;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted')toast('Đã cài Sinh viên Thực tiễn lên màn hình chính.')}catch(e){}});
+addEventListener('appinstalled',()=>{if(instb)instb.hidden=true});
+if(ioshint&&!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))ioshint.hidden=false;
+addEventListener('offline',()=>liveNote('Bạn đang ngoại tuyến. Bài viết và cẩm nang vẫn đọc được; đăng nhập, bình luận tạm dừng.'));
+addEventListener('online',()=>{liveNote('Đã có mạng trở lại.');loadFeed()});
+
 function route(silent){
+ if(!silent){ttsStop();bellOpen(false)}
  let raw='trang-chu';try{raw=decodeURIComponent(location.hash.slice(1))||'trang-chu'}catch(e){}
  const [h,qs]=raw.split('?'),sp=new URLSearchParams(qs||''),q=sp.get('q');
  closeSearch(false);
@@ -1303,11 +1372,11 @@ const loadFeed=async()=>{LIVE.lastF=Date.now();try{const r=await fetch('assets/f
  const seen=store.get(LIVE.k,null),autos=NOTICES.filter(n=>n.auto).map(n=>n.id);
  if(seen===null)store.set(LIVE.k,autos);else{const fresh=NOTICES.filter(n=>n.auto&&!seen.includes(n.id));store.set(LIVE.k,autos);
   if(fresh.length)liveNote(fresh.length===1?'Phân hiệu vừa đăng: '+fresh[0].t.slice(0,90)+(fresh[0].t.length>90?'…':''):`Có ${fresh.length} tin, thông báo mới từ Phân hiệu`,'#thong-bao')}
- softRefresh()}catch(e){}};
+ softRefresh();updBell()}catch(e){}};
 const checkPosts=async()=>{if(!sb||!CLOUD.postsOk)return;LIVE.lastP=Date.now();try{const{data,error}=await sb.from('posts').select('id,title').eq('published',true).order('created_at',{ascending:false}).limit(15);if(error||!Array.isArray(data))return;
  const fresh=data.filter(r=>!P.some(p=>p.id===r.id));if(!fresh.length)return;await loadPublic(true);
  liveNote(fresh.length===1?'Bài viết mới: '+fresh[0].title:`Có ${fresh.length} bài viết mới`,fresh.length===1?'#bai-'+fresh[0].id:'#bai-viet');softRefresh()}catch(e){}};
-loadFeed();
+updBell();loadFeed();
 setInterval(()=>{if(!document.hidden)loadFeed()},10*6e4);
 setInterval(()=>{if(!document.hidden)checkPosts()},3*6e4);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=Date.now();if(n-LIVE.lastF>5*6e4)loadFeed();if(n-LIVE.lastP>6e4)checkPosts()});

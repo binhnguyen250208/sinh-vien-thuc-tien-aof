@@ -9,6 +9,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="SV Thực tiễn">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Sinh viên Thực tiễn">
@@ -28,8 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=22">
-<script src="assets/app.js?v=22" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=23">
+<script src="assets/app.js?v=23" defer></script>
 </head>
 <body>
 <button class="skip" id="skip" type="button">Bỏ qua đến nội dung chính</button>
@@ -56,6 +58,8 @@
     <div><h4>Tham gia</h4><a href="#co-hoi">Cơ hội đang mở</a><a href="#lich">Lịch hoạt động</a><a href="#cau-lac-bo">Câu lạc bộ</a><a href="#gioi-thieu">Giới thiệu dự án</a></div></div></li>
   </ul>
   <button class="sbtn" id="sbtn" type="button" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl + K)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="bellw"><button class="sbtn bellb" id="bellb" type="button" aria-expanded="false" aria-controls="bellp" aria-label="Thông báo từ Phân hiệu" title="Thông báo mới"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 004 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="bdg" id="bdg" hidden></span></button>
+   <div class="bellp" id="bellp" role="region" aria-label="Thông báo mới" hidden></div></div>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Menu</button>
  </div>
  <div class="ticker" role="region" aria-label="Hoạt động mới"><div class="in"><b>Mới</b><div class="tk"><div id="tk"></div></div><button class="tkp" id="tkp" type="button" aria-pressed="false" aria-label="Tạm dừng dòng tin" title="Tạm dừng"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="ps" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path class="pl" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div></div>
@@ -69,7 +73,7 @@
   <div><img src="assets/logo.webp" alt="Logo Học viện Tài chính" width="116" height="46" style="height:46px;width:auto" loading="lazy"><p>Cổng thông tin hoạt động thực tiễn do sinh viên Học viện Tài chính, Phân hiệu TP.HCM thực hiện: học thuật, phong trào và trải nghiệm doanh nghiệp.</p></div>
   <div class="flinks"><h2 class="fh">Chuyên mục</h2><a href="#hoc-thuat">Học thuật &amp; NCKH</a><a href="#clb-doan-hoi">CLB &amp; Đoàn - Hội</a><a href="#kien-tap">Kiến tập doanh nghiệp</a><a href="#doi-song">Đời sống sinh viên</a></div>
   <div class="flinks"><h2 class="fh">Sinh viên cần biết</h2><a href="#cam-nang">Cẩm nang sinh viên</a><a href="#thong-bao">Thông báo từ Phân hiệu</a><a href="#tim-kiem">Tìm kiếm</a><a href="#co-hoi">Cơ hội đang mở</a><a href="#lich">Lịch hoạt động</a><a href="#cau-lac-bo">Câu lạc bộ</a><a href="#gioi-thieu">Giới thiệu dự án</a><a href="#chinh-sach">Quyền riêng tư</a></div>
-  <div class="flinks"><h2 class="fh">Liên hệ</h2><span>Nhóm Sinh viên Thực tiễn · Phân hiệu TP.HCM</span><button class="link" type="button" data-open="submit" style="text-align:left;padding:0">Gửi bài, góp ý cho ban biên tập</button><a href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Fanpage chính thức của Phân hiệu ↗</a></div>
+  <div class="flinks"><h2 class="fh">Liên hệ</h2><span>Nhóm Sinh viên Thực tiễn · Phân hiệu TP.HCM</span><button class="link" type="button" data-open="submit" style="text-align:left;padding:0">Gửi bài, góp ý cho ban biên tập</button><a href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Fanpage chính thức của Phân hiệu ↗</a><button class="btn sm instb" id="instb" type="button" hidden>Cài ứng dụng trên điện thoại</button><p class="ioshint" id="ioshint" hidden>Trên iPhone: bấm nút Chia sẻ của Safari, chọn “Thêm vào MH chính” để cài trang như một ứng dụng.</p></div>
  </div>
  <small>© 2026 Sinh viên Thực tiễn · Dự án của nhóm sinh viên, không phải website chính thức của Học viện Tài chính. Logo, ảnh khuôn viên và ảnh hoạt động thuộc Học viện Tài chính và Phân hiệu TP.HCM, lấy từ website và fanpage chính thức. Bài viết, sự kiện và danh sách CLB do ban biên tập tổng hợp, có ghi nguồn.</small>
 </div></footer>

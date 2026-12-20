@@ -1,0 +1,21 @@
+{
+ "name": "Sinh viên Thực tiễn · AOF Phân hiệu TP.HCM",
+ "short_name": "SV Thực tiễn",
+ "description": "Hoạt động, cẩm nang và thông báo cho sinh viên Học viện Tài chính, Phân hiệu TP.HCM.",
+ "lang": "vi",
+ "start_url": "./#trang-chu",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Thông báo từ Phân hiệu", "short_name": "Thông báo", "url": "./#thong-bao"},
+  {"name": "Lịch hoạt động", "short_name": "Lịch", "url": "./#lich"},
+  {"name": "Cẩm nang sinh viên", "short_name": "Cẩm nang", "url": "./#cam-nang"}
+ ]
+}

@@ -21,6 +21,13 @@ Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài c
 - `supabase/v16.sql`: bộ đếm lượt truy cập trên Supabase (bảng `site_stats`, `site_visits_daily`, hàm `site_visit`) và thêm số lượt truy cập vào thống kê quản trị (chạy sau `v13.sql`). Chưa chạy thì trang vẫn dùng bộ đếm countapi cũ; lần đầu chạy, số cũ được chuyển sang tự động.
 - `supabase/v17.sql`: thêm chuyên mục `doi-song` (Đời sống sinh viên) vào ràng buộc của `posts` và `submissions`, chuyển 4 bài sang chuyên mục này và thêm 5 bài mới (chạy sau `v16.sql`, chạy lại nhiều lần vẫn an toàn). Chưa chạy thì 5 bài mới vẫn hiện từ mã trang nhưng chưa bình luận được.
 
+## Tiện ích cho người đọc (bản 23)
+
+- **Chuông thông báo** cạnh nút tìm kiếm: đếm thông báo, tin tức của Phân hiệu trong 14 ngày gần đây mà bạn chưa mở. Mở một thông báo (ở chuông, trang chủ hoặc trang Thông báo) thì tự tính là đã đọc; có nút "Đánh dấu đã đọc". Trạng thái lưu trên máy người đọc (localStorage `svtt-read-n`).
+- **Trang Thông báo** hiện thêm đoạn tóm tắt của tin (lấy từ `feed.json`) và đánh dấu mục chưa đọc.
+- **Công cụ đọc bài**: nút A− / A+ đổi cỡ chữ (4 mức, nhớ cho lần sau); nút **Nghe bài** đọc to bài viết bằng giọng tiếng Việt có sẵn của trình duyệt, tô đoạn đang đọc và tự cuộn theo. Trình duyệt không có giọng tiếng Việt thì trang báo rõ, không đọc bằng giọng tiếng Anh. In bài (Ctrl + P) chỉ in phần nội dung.
+- **Cài như ứng dụng**: `manifest.webmanifest` + `sw.js`. Trên Android/Chrome/Edge có nút "Cài ứng dụng trên điện thoại" ở chân trang; trên iPhone có hướng dẫn "Thêm vào MH chính". Service worker luôn lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu: bài viết, cẩm nang và ảnh đã xem vẫn mở được. Khi đổi `?v=` trong `index.html`, sửa cả số phiên bản `VER` và danh sách `CORE` trong `sw.js`.
+
 ## Máy chủ (Supabase)
 
 - Tài khoản: đăng ký, đăng nhập, xác nhận email, quên mật khẩu (Supabase Auth).

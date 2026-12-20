@@ -811,3 +811,52 @@ html.hdr-up{scroll-padding-top:72px}
 .livenote .ldot{width:8px;height:8px;border-radius:50%;background:var(--g);flex:none;box-shadow:0 0 0 4px rgba(15,122,61,.12)}
 .livenote a{font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap}
 .livenote button{border:0;background:none;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:2px 6px;min-width:28px;min-height:28px}
+/* ===== v23: chuông thông báo ===== */
+.bellw{position:relative;flex:none}
+.bellb{position:relative}
+.bdg{position:absolute;top:-3px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#c2410c;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;border:2px solid #fff;box-sizing:content-box}
+.bellp{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 44px -22px rgba(10,40,20,.35);z-index:30;overflow:hidden}
+.bellp[hidden]{display:none}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bph b{font-size:15px}
+.bph .link,.nbar .link{font-size:13px;color:var(--g);font-weight:600;background:none;border:0;cursor:pointer;padding:4px 0}
+.bph .link:hover,.nbar .link:hover{text-decoration:underline}
+.bellp ul{list-style:none;margin:0;padding:0;max-height:min(60vh,420px);overflow:auto}
+.bellp li a{display:flex;flex-direction:column;gap:3px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);position:relative}
+.bellp li a:hover,.bellp li a:focus-visible{background:#fafcfb}
+.bellp li a .tag{align-self:flex-start;font-size:11px}
+.bellp li b{font-size:14px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bellp li.un b{font-weight:700}
+.bellp li.un a::before{content:"";position:absolute;left:7px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.bellp small{font-size:12px;color:var(--mute)}
+.unl{color:var(--g);font-weight:600}
+.bpall{display:block;padding:11px 14px;font-size:14px;font-weight:600;color:var(--g);text-decoration:none;text-align:center}
+.bpall:hover{text-decoration:underline}
+@media(max-width:600px){.bellp{position:fixed;left:12px;right:12px;width:auto;top:auto}}
+/* trang Thông báo: chưa đọc, tóm tắt */
+.nbar:empty{display:none}
+.nbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--g);border-radius:10px;font-size:14px}
+.nlist li.un .nb b{font-weight:700}
+.nsum{font-size:14px;color:#3d4f43;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ===== công cụ đọc bài ===== */
+.atools{display:inline-flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.fsz{display:inline-flex;gap:4px}
+.fsz .like{min-width:44px;justify-content:center;font-weight:700}
+#tts[aria-pressed="true"]{border-color:var(--g);color:var(--g)}
+@media(max-width:600px){.atools{margin-left:0}}
+[data-fs="1"] .prose p,[data-fs="1"] .prose li{font-size:19px}
+[data-fs="2"] .prose p,[data-fs="2"] .prose li{font-size:21px}
+[data-fs="3"] .prose p,[data-fs="3"] .prose li{font-size:23px}
+[data-fs="1"] .prose .leadp{font-size:21px!important}[data-fs="2"] .prose .leadp{font-size:23px!important}[data-fs="3"] .prose .leadp{font-size:25px!important}
+.prose .speaking{position:relative;color:var(--ink)!important}
+.prose .speaking::before{content:"";position:absolute;left:-14px;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--g)}
+h1.speaking{text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:3px;text-underline-offset:6px}
+/* ===== cài ứng dụng ===== */
+.instb{margin-top:6px;align-self:flex-start}
+.instb[hidden],.ioshint[hidden]{display:none}
+.ioshint{font-size:13px;color:var(--mute);margin:6px 0 0;max-width:34ch}
+@media print{header,footer,.abar,.cbtn,.totop,.cmts,.pn,.rel,.chat,.livenote,.toast{display:none !important}.prose p,.prose li{font-size:12pt !important}}
+.burger{white-space:nowrap}
+@media(max-width:600px){.nav{gap:8px}.burger{padding:0 11px}.nav .sbtn{width:42px;height:42px}}
+@media(max-width:350px){.burger{font-size:0;padding:0 12px}.burger span{font-size:18px}}
+@media(max-width:600px){.abar{gap:6px}.abar .like{padding:0 12px;min-height:38px;font-size:13.5px}.fsz .like{min-width:40px}}
