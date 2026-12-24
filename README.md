@@ -7,7 +7,8 @@ Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài c
 - `#trang-chu` (mặc định): ô tìm kiếm, số liệu, lối tắt, cơ hội và lịch, 4 chuyên mục, bài mới, thông báo, bài đã xem gần đây.
 - `#hoc-thuat`, `#clb-doan-hoi`, `#kien-tap`, `#doi-song`: 4 chuyên mục bài viết.
 - `#cam-nang` (`?muc=tong-quan|nganh|bo-may|moc|lien-ket|lien-he|hoi-dap`): tổng quan, ngành và chỉ tiêu 2026, bộ máy, mốc phát triển, liên kết nhanh, bản đồ, hỏi đáp. Mỗi mục có nguồn.
-- `#thong-bao`: đường dẫn tới thông báo trên website Phân hiệu, lọc theo loại (Học vụ, Tuyển sinh, Nhập học, Sinh viên, Hành chính).
+- `#thong-bao`: Bảng tin tự động, gộp tin và thông báo trên website Phân hiệu với bài tóm tắt trên trang; lọc theo loại, theo chủ đề người đọc chọn.
+- `#tro-choi`: game "Hứng quà Giáng sinh" (`assets/game.js`, chỉ tải khi mở trang này).
 - `#tim-kiem?q=...`: tìm trong bài viết, thông báo, cẩm nang, sự kiện, cơ hội, CLB; hiểu không dấu, gõ sai nhẹ, gợi ý sửa chính tả, lọc theo loại và chuyên mục. `Ctrl+K` mở ô tìm nhanh.
 - `#co-hoi`, `#lich`, `#cau-lac-bo`, `#gioi-thieu`, `#ca-nhan`, `#chinh-sach`, `#quan-tri`.
 
@@ -20,6 +21,13 @@ Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài c
 - `supabase/v13.sql`: bản cập nhật thêm bình luận, thả tim, nguồn bài viết và 25 bài hoạt động thật (chạy sau `schema.sql`).
 - `supabase/v16.sql`: bộ đếm lượt truy cập trên Supabase (bảng `site_stats`, `site_visits_daily`, hàm `site_visit`) và thêm số lượt truy cập vào thống kê quản trị (chạy sau `v13.sql`). Chưa chạy thì trang vẫn dùng bộ đếm countapi cũ; lần đầu chạy, số cũ được chuyển sang tự động.
 - `supabase/v17.sql`: thêm chuyên mục `doi-song` (Đời sống sinh viên) vào ràng buộc của `posts` và `submissions`, chuyển 4 bài sang chuyên mục này và thêm 5 bài mới (chạy sau `v16.sql`, chạy lại nhiều lần vẫn an toàn). Chưa chạy thì 5 bài mới vẫn hiện từ mã trang nhưng chưa bình luận được.
+
+## Bản 24: Bảng tin tự động, Giáng sinh, trò chơi
+
+- **Bảng tin tự động**: người đọc chọn chủ đề có sẵn hoặc thêm từ khóa (tối đa 12, lưu ở localStorage `svtt-topics`), xem riêng tin "Của tôi", bấm "Kiểm tra ngay", sao chép bản tin 7 ngày để gửi nhóm lớp. "Bật báo tin mới" dùng thông báo của trình duyệt khi trang còn mở (kể cả ở tab khác), không gửi được khi đã đóng trang.
+- **Giáng sinh**: tuyết, hàng thông, dây đèn và khung mời chơi game tự bật từ 15/12 đến hết 03/01 (`XMAS` trong `assets/app.js`), hết mùa tự tắt. Nút bông tuyết góc trái dưới bật hoặc dừng tuyết; máy đặt "giảm chuyển động" thì mặc định tuyết đứng yên.
+- **Trò chơi**: 45 giây, 3 tim, một câu hỏi thưởng lấy từ thông tin có nguồn (`QUIZ`). Điểm cao nhất lưu trên máy; đăng nhập thì ghi lên bảng xếp hạng (`supabase/v24.sql`: bảng `game_scores`, hàm `game_submit`, `game_top`). Điểm do trình duyệt gửi lên nên bảng xếp hạng chỉ để vui, không dùng để trao giải có giá trị.
+- `supabase/v24.sql` cũng thêm 6 bài mới tháng 12/2026.
 
 ## Tiện ích cho người đọc (bản 23)
 
@@ -48,9 +56,9 @@ insert into public.admins (user_id) select id from auth.users where email = 'ema
 
 ## Nội dung bài viết
 
-30 bài trên trang là bản tóm tắt do nhóm viết lại từ website Phân hiệu (phanhieuhcm.hvtc.edu.vn) và fanpage Facebook AOF.HCMC, mỗi bài có link về bài gốc. Khi đã chạy `v13.sql`, bài viết được lấy từ bảng `posts` (bài có `nw:1` trong mã vẫn hiện cho tới khi có trong bảng) và có thể sửa trong trang quản trị.
+36 bài trên trang là bản tóm tắt do nhóm viết lại từ website Phân hiệu (phanhieuhcm.hvtc.edu.vn) và fanpage Facebook AOF.HCMC, mỗi bài có link về bài gốc. Khi đã chạy `v13.sql`, bài viết được lấy từ bảng `posts` (bài có `nw:1` trong mã vẫn hiện cho tới khi có trong bảng) và có thể sửa trong trang quản trị.
 
-Ảnh bìa của 30 bài nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. 5 bài thêm ở bản 17 cũng có ảnh nén trong `assets/posts/`. Bài có ảnh từ đường dẫn ngoài mà không tải được thì trang tự thay bằng hình minh họa. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
+Ảnh bìa của 36 bài nằm trong `assets/posts/` (`<id>.webp` rộng tối đa 960px, `<id>-s.webp` 480px cho thẻ bài). Ảnh lấy từ bài gốc của Phân hiệu và được ghi nguồn dưới mỗi ảnh. 5 bài thêm ở bản 17 cũng có ảnh nén trong `assets/posts/`. Bài có ảnh từ đường dẫn ngoài mà không tải được thì trang tự thay bằng hình minh họa. Bài có trường `cover_url` trong cơ sở dữ liệu sẽ dùng ảnh đó; bài không có ảnh dùng hình minh họa theo chuyên mục. Nên xin phép bộ phận truyền thông của Phân hiệu trước khi đưa trang đi thi.
 
 Cơ hội (`OPP`), lịch (`EVENTS`) và câu lạc bộ (`CLUBS`) trong `assets/app.js` chỉ chứa thông tin có thật: Hội thảo khoa học sinh viên 2026–2027 (hạn gửi bài trước 17/12/2026), các hoạt động đã đăng trên website Phân hiệu và 5 CLB ra mắt ngày 09/11/2026. Cơ hội không có `slot` sẽ dẫn tới thể lệ và thông báo gốc thay vì cho đăng ký trên trang.
 
@@ -78,7 +86,7 @@ Nút **Hỏi trợ lý** (linh vật robot sinh viên đội mũ cử nhân, nh�
 
 ## Tự động cập nhật
 
-- **Tin, thông báo từ website Phân hiệu**: tác vụ GitHub `.github/workflows/feed.yml` chạy 2 giờ một lần (và khi sửa `scripts/update-feed.mjs`). Nó thử các mã bài `x_<số>.html` mới trên phanhieuhcm.hvtc.edu.vn, lấy tiêu đề, ngày phát hành, mô tả ngắn và đường dẫn bài gốc vào `assets/feed.json`, rồi đẩy lên cả `main` và `gh-pages`. Không có tin mới thì không tạo commit. Chạy tay: tab Actions → "Cap nhat tin tu website Phan hieu" → Run workflow.
+- **Tin, thông báo từ website Phân hiệu**: tác vụ GitHub `.github/workflows/feed.yml` chạy mỗi giờ một lần (và khi sửa `scripts/update-feed.mjs`). Nó thử các mã bài `x_<số>.html` mới trên phanhieuhcm.hvtc.edu.vn, lấy tiêu đề, ngày phát hành, mô tả ngắn và đường dẫn bài gốc vào `assets/feed.json`, rồi đẩy lên cả `main` và `gh-pages`. Mỗi lần chạy còn đọc lại 20 bài gần nhất để bắt kịp khi Phân hiệu sửa tiêu đề hoặc ngày đăng. Không có gì mới thì không tạo commit. Chạy tay: tab Actions → "Cap nhat tin tu website Phan hieu" → Run workflow.
 - Trang đọc `assets/feed.json` khi mở và 10 phút một lần, đưa tin mới vào trang Thông báo, tìm kiếm và trợ lý, phân loại Học vụ, Tuyển sinh, Nhập học, Sinh viên, Hành chính hoặc Tin tức. Người quay lại trang thấy thông báo nhỏ "Phân hiệu vừa đăng…".
 - **Bài viết mới trên máy chủ**: trang tự kiểm tra bảng `posts` 3 phút một lần; có bài mới thì hiện ngay và báo "Bài viết mới".
 - Bài viết dạng tóm tắt (chuyên mục Học thuật, CLB, Kiến tập, Đời sống) vẫn do ban biên tập viết và đăng ở `#quan-tri`, vì không tự động viết lại nội dung.

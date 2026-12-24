@@ -1,9 +1,9 @@
 name: Cap nhat tin tu website Phan hieu
-# Vai giờ một lần, lấy tin và thông báo mới trên phanhieuhcm.hvtc.edu.vn vào assets/feed.json.
+# Mỗi giờ một lần, lấy tin và thông báo mới trên phanhieuhcm.hvtc.edu.vn vào assets/feed.json.
 # Chỉ lưu tiêu đề, ngày đăng, mô tả ngắn và đường dẫn bài gốc. Không có tin mới thì không tạo commit.
 on:
   schedule:
-    - cron: '23 */2 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

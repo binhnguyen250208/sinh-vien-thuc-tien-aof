@@ -7,6 +7,7 @@ const SITE = 'https://phanhieuhcm.hvtc.edu.vn';
 const FILE = new URL('../assets/feed.json', import.meta.url);
 const AHEAD = 25;   // số mã bài thử phía sau mã lớn nhất đã biết
 const BACK = 12;    // thử lại vài mã ngay trước đó (bài có thể được đăng muộn)
+const RECHECK = 20; // đọc lại bấy nhiêu bài gần nhất để bắt kịp chỉnh sửa
 const KEEP = 80;    // giữ tối đa bấy nhiêu mục
 
 const feed = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { base: 149, items: [] };
@@ -73,9 +74,19 @@ for (let i = 0; i < ids.length; i += 5) {
   const part = await Promise.all(ids.slice(i, i + 5).map(get));
   part.forEach(x => x && found.push(x));
 }
+// Phân hiệu có khi sửa tiêu đề, ngày đăng sau khi đăng: đọc lại vài bài gần nhất để danh sách khớp bản gốc
+let fixed = 0;
+const recent = [...feed.items].sort((a, b) => b.n - a.n).slice(0, RECHECK);
+for (let i = 0; i < recent.length; i += 5) {
+  const part = await Promise.all(recent.slice(i, i + 5).map(x => get(x.n)));
+  part.forEach((x, j) => {
+    const old = recent[i + j];
+    if (x && JSON.stringify(x) !== JSON.stringify(old)) { feed.items[feed.items.indexOf(old)] = x; fixed++; }
+  });
+}
 const items = [...feed.items, ...found].sort((a, b) => b.n - a.n).slice(0, KEEP);
-const changed = JSON.stringify(items) !== JSON.stringify(feed.items);
+const changed = found.length > 0 || fixed > 0;
 if (changed) {
   fs.writeFileSync(FILE, JSON.stringify({ base: feed.base, updated: new Date().toISOString(), items }, null, 1) + '\n');
 }
-console.log(`Thử ${ids.length} mã, thêm ${found.length} mục: ${found.map(x => x.id + ' ' + x.t.slice(0, 50)).join(' | ') || 'không có'}`);
+console.log(`Thử ${ids.length} mã, sửa ${fixed} mục, thêm ${found.length} mục: ${found.map(x => x.id + ' ' + x.t.slice(0, 50)).join(' | ') || 'không có'}`);
