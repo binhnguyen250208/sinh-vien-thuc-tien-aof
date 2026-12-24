@@ -210,7 +210,7 @@ const card=(p,anim)=>`<a class="post${anim?' rv':''}" href="#bai-${p.id}">${pic(
 const app=document.getElementById('app');
 const crumb=xs=>`<nav class="crumb" aria-label="Đường dẫn"><a href="#trang-chu">Trang chủ</a>${xs.map(([t,h])=>`<span aria-hidden="true">/</span>${h?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`}`).join('')}</nav>`;
 const pageHead=(xs,title,lead)=>`<section class="band pagehead"><div class="wrap">${crumb(xs)}<h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div></section>`;
-const setTitle=t=>{document.title=t?`${t} · ${SITE}`:`${SITE} · Hoạt động sinh viên Học viện Tài chính`};
+const setTitle=t=>{document.title=t?`${t} · ${SITE}`:`${SITE} · Học viện Tài chính, Phân hiệu TP.HCM`};
 const pts=p=>p.ts||+pd(p.d);let byNew,top;
 const sortP=()=>{byNew=[...P].sort((a,b)=>pts(b)-pts(a));top=[...P].sort((a,b)=>b.v-a.v||(b.lk||0)-(a.lk||0)||pts(b)-pts(a))};sortP();
 const pstat=p=>{const xs=[p.v?fmtV(p.v)+' lượt xem':'',p.lk?p.lk+' lượt thích':'',p.cm?p.cm+' bình luận':''].filter(Boolean);return xs.length?' · '+xs.join(' · '):''};
@@ -283,12 +283,13 @@ const QICON={
  chat:'<path d="M4 5.5h16v10.5H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
 };
 const qi=k=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${QICON[k]}</svg>`;
-const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming()[0];
+const home=()=>{const opps=openOpps().sort((a,b)=>a.d-b.d),evs=upcoming(),nextOpp=opps[0],hasViews=top.filter(p=>p.v>=5).length>=5;
  state.paged=true;
  const land=p=>{const d=PIMG[p.id];return !d||d[0]>d[1]},oppPosts=openOpps().map(o=>o.post);
  const sp=top.find(p=>p!==byNew[0]&&!oppPosts.includes(p.id)&&land(p)&&isLocal(p))||top.find(p=>p!==byNew[0])||top[0];
  const rp=recentPosts().slice(0,4);
- const Q=[['opp','Cơ hội đang mở','#co-hoi',openOpps().length?openOpps().length+' đang nhận hồ sơ':'Cập nhật liên tục'],['bell','Bảng tin tự động','#thong-bao','Tin mới, theo dõi chủ đề'],['book','Cẩm nang','#cam-nang','Ngành, học phí, liên hệ'],['cal','Lịch hoạt động','#lich',upcoming().length?upcoming().length+' sự kiện sắp tới':'Đã và sắp diễn ra'],['club','Câu lạc bộ','#cau-lac-bo',CLUBS.length+' CLB sinh viên']];
+ const Q=[...(opps.length?[['opp','Cơ hội đang mở','#co-hoi',opps.length+' đang nhận hồ sơ']]:[]),['bell','Bảng tin tự động','#thong-bao','Tin mới, theo dõi chủ đề'],['book','Cẩm nang','#cam-nang','Ngành, học phí, liên hệ'],...(evs.length?[['cal','Lịch hoạt động','#lich',evs.length+' sự kiện sắp tới']]:[]),['club','Câu lạc bộ','#cau-lac-bo',CLUBS.length+' CLB sinh viên']];
+ const evPanel=evs.length?`<div class="panel rv"><h3>Lịch sắp tới</h3>${evs.slice(0,4).map(e=>`<div class="ev"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><a class="rd" href="${e.post?'#bai-'+e.post:'#lich'}"><strong>${esc(e.t)}</strong></a><span>${evWhen(e)}</span></div></div>`).join('')}<a class="more" href="#lich" style="display:inline-block;margin-top:8px">Mở lịch →</a></div>`:'';
  app.innerHTML=`
  <section class="band hero-band"><div class="wrap hero">
   <div class="hero-t"><span class="pill">Cập nhật ${esc(byNew[0]?byNew[0].d:'')} · ${P.length} bài có nguồn</span>
@@ -305,13 +306,12 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
  <div class="wrap"><div class="nums"><div><strong data-n="${P.length}">0</strong><span>bài viết có nguồn</span></div><div><strong data-n="${NOTICES.length}">0</strong><span>thông báo tổng hợp</span></div><div><strong data-n="${CLUBS.length}">0</strong><span>câu lạc bộ</span></div><div><strong data-n="${EVENTS.length}">0</strong><span>hoạt động trên lịch</span></div><div><strong class="vnum">${visits==null?'…':Number(visits).toLocaleString('vi-VN')}</strong><span>lượt truy cập</span></div></div></div></section>
 
  ${XMAS?`<section class="band tight"><div class="wrap"><a class="xban" href="#tro-choi">${GIFT}<span><b>Giáng sinh an lành! Chơi “Hứng quà Giáng sinh”</b><small>45 giây hứng quà, né deadline và đua bảng xếp hạng cùng bạn bè.</small></span><span class="btn sm fill">Chơi ngay</span></a></div></section>`:''}
- <section class="band tight"><div class="wrap"><nav class="quick" aria-label="Lối tắt">${Q.map(([k,t,h,s])=>`<a class="qk rv" href="${h}">${qi(k)}<b>${t}</b><small>${s}</small></a>`).join('')}<button class="qk rv" type="button" data-bot="">${qi('chat')}<b>Hỏi trợ lý</b><small>Trả lời ngay, có nguồn</small></button></nav></div></section>
+ <section class="band tight"><div class="wrap"><nav class="quick" style="--qn:${Q.length+1};--qt:${Q.length===3?4:3}" aria-label="Lối tắt">${Q.map(([k,t,h,s])=>`<a class="qk rv" href="${h}">${qi(k)}<b>${t}</b><small>${s}</small></a>`).join('')}<button class="qk rv" type="button" data-bot="">${qi('chat')}<b>Hỏi trợ lý</b><small>Trả lời ngay, có nguồn</small></button></nav></div></section>
 
- <section class="band"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Đừng bỏ lỡ</span><h2>Cơ hội và hạn chót</h2><p>Cuộc thi, hội thảo đang nhận hồ sơ theo thông báo chính thức của Phân hiệu.</p></div><a class="more" href="#co-hoi">Xem tất cả →</a></div>
-  <div class="hgrid"><div class="opps" id="opps">${openOpps().sort((a,b)=>a.d-b.d).map(oppCard).join('')}${openOpps().length<2?oppNote():''}</div>
-   <div class="panel rv"><h3>Lịch hoạt động</h3>${[...upcoming(),...recentEv()].slice(0,4).map(e=>`<div class="ev"><div class="day"><b>${e.d.getDate()}</b><small>Th${e.d.getMonth()+1}</small></div><div><a class="rd" href="${e.post?'#bai-'+e.post:'#lich'}"><strong>${esc(e.t)}</strong></a><span>${left(e.d)<0?'Đã diễn ra · ':''}${evWhen(e)}</span></div></div>`).join('')}<a class="more" href="#lich" style="display:inline-block;margin-top:8px">Mở lịch →</a></div></div>
- </div></section>
+ ${opps.length||evs.length?`<section class="band"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Đừng bỏ lỡ</span><h2>${opps.length?'Cơ hội và hạn chót':'Hoạt động sắp tới'}</h2><p>${opps.length?'Cuộc thi, hội thảo đang nhận hồ sơ':'Sự kiện sắp diễn ra'} theo thông báo chính thức của Phân hiệu.</p></div><a class="more" href="${opps.length?'#co-hoi':'#lich'}">Xem tất cả →</a></div>
+  ${opps.length&&evPanel?`<div class="hgrid"><div class="opps" id="opps">${opps.map(oppCard).join('')}</div>${evPanel}</div>`:opps.length?`<div class="opps" id="opps">${opps.map(oppCard).join('')}</div>`:evPanel}
+ </div></section>`:''}
 
  <section class="band"><div class="wrap">
   <div class="head rv"><div><span class="eyebrow">Chuyên mục</span><h2>Bạn quan tâm điều gì?</h2></div></div>
@@ -328,14 +328,9 @@ const home=()=>{const nextOpp=openOpps().sort((a,b)=>a.d-b.d)[0],nextEv=upcoming
   <aside class="side" aria-label="Thông tin bên lề">
    <div class="panel rv"><h3>Thông báo từ Phân hiệu</h3><ul class="nmini">${NOTICES.filter(n=>n.k!=='Tin tức').slice(0,5).map(n=>`<li><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"><span class="tag">${esc(n.k)}</span>${isUnread(n)?'<span class="newb">Mới</span>':''}<b>${esc(n.t)}</b><small>${esc(n.d)} ↗</small></a></li>`).join('')}</ul><a class="more" href="#thong-bao">Tất cả thông báo →</a></div>
    ${rp.length?`<div class="panel rv"><h3>Bạn đã xem gần đây</h3><ul class="nmini">${rp.map(p=>`<li><a href="#bai-${p.id}"><b>${esc(p.t)}</b><small>${esc(CATS[p.cat].short)} · ${esc(p.d)}</small></a></li>`).join('')}</ul></div>`:''}
-   <div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${p.v?fmtV(p.v)+' lượt xem':esc(p.d)}</small></div></li>`).join('')}</ol></div>
+   ${hasViews?`<div class="panel rv"><h3>Xem nhiều nhất</h3><ol class="rank">${top.slice(0,5).map(p=>`<li><div><a href="#bai-${p.id}">${esc(p.t)}</a><small>${p.v?fmtV(p.v)+' lượt xem':esc(p.d)}</small></div></li>`).join('')}</ol></div>`:''}
    <div class="panel rv"><h3>Chủ đề nổi bật</h3><div class="tags" id="tags">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div></div>
   </aside></div></section>
-
- <section class="band"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Phân hiệu qua số liệu</span><h2>Một năm đầu tiên</h2><p>Số liệu lấy từ website Phân hiệu, bấm vào từng ô để xem nguồn.</p></div><a class="more" href="#cam-nang">Mở cẩm nang →</a></div>
-  <div class="facts4">${FACTS.map(([n,l,u])=>`<a class="fact rv" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>${esc(n)}</b><span>${esc(l)}</span><small>Nguồn ↗</small></a>`).join('')}</div>
- </div></section>
 
  <section class="band"><div class="wrap share rv"><div><h2>Bạn có câu chuyện muốn chia sẻ?</h2><p>Gửi bài viết về cuộc thi, CLB hay chuyến kiến tập của bạn cho ban biên tập. Muốn nhận tin sớm nhất, hãy theo dõi fanpage chính thức của Phân hiệu.</p></div>
   <div class="nl"><button class="btn fill" type="button" data-open="submit">Gửi bài viết</button><a class="btn" href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">Theo dõi fanpage ↗</a></div></div></section>`;
@@ -386,10 +381,11 @@ let oppF={k:'all',hide:true};
 const oppPage=()=>{const kinds=[...new Set(OPP.map(o=>o.k))];
  app.innerHTML=`${pageHead([['Cơ hội đang mở']],'Cơ hội đang mở','Cuộc thi, hội thảo và hoạt động đang nhận đăng ký, tổng hợp từ thông báo chính thức của Phân hiệu. Bấm “Xem thể lệ” để biết cách tham gia.')}
  <section class="band"><div class="wrap"><div class="tools"><div class="chips" id="ochips"></div><label class="toggle"><input type="checkbox" id="hideClosed"${oppF.hide?' checked':''}> Ẩn cơ hội đã đóng</label></div><p class="count" id="ocount" aria-live="polite"></p><h2 class="sr-only">Danh sách cơ hội</h2><div class="oppgrid" id="olist"></div></div></section>`;
+ const none=!openOpps().length;app.querySelector('.tools').hidden=none;
  const draw=()=>{document.getElementById('ochips').innerHTML=[['all','Tất cả'],...kinds.map(k=>[k,k])].map(([k,n])=>`<button type="button" data-ok="${esc(k)}" aria-pressed="${oppF.k===k}">${esc(n)}</button>`).join('');
-  const xs=OPP.filter(o=>(oppF.k==='all'||o.k===oppF.k)&&(!oppF.hide||left(o.d)>=0)).sort((a,b)=>(left(a.d)<0)-(left(b.d)<0)||a.d-b.d);
-  document.getElementById('ocount').textContent=xs.length+' cơ hội';
-  document.getElementById('olist').innerHTML=(xs.length?xs.map(oppCard).join(''):'<div class="empty">Chưa có cơ hội nào trong mục này.</div>')+(oppF.k==='all'?oppNote():'')};
+  const xs=OPP.filter(o=>(oppF.k==='all'||o.k===oppF.k)&&(none||!oppF.hide||left(o.d)>=0)).sort((a,b)=>(left(a.d)<0)-(left(b.d)<0)||a.d-b.d);
+  document.getElementById('ocount').textContent=none?`Hiện chưa có cơ hội nào đang mở.${xs.length?` ${xs.length} mục dưới đây đã đóng, bạn xem lại để chuẩn bị cho lần sau.`:''}`:xs.length+' cơ hội';
+  document.getElementById('olist').innerHTML=none?oppNote()+xs.map(oppCard).join(''):(xs.length?xs.map(oppCard).join(''):'<div class="empty">Chưa có cơ hội nào trong mục này.</div>')+(oppF.k==='all'?oppNote():'')};
  draw();
  document.getElementById('ochips').addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;oppF.k=b.dataset.ok;draw()});
  document.getElementById('hideClosed').addEventListener('change',e=>{oppF.hide=e.target.checked;draw()});
@@ -416,8 +412,8 @@ const aboutPage=()=>{app.innerHTML=`${pageHead([['Giới thiệu']],'Về dự �
   <div class="head"><div><h2>Vấn đề chúng mình muốn giải quyết</h2></div></div>
   <div class="cats"><div class="cat"><div class="ic">${icon('hoc-thuat',36)}</div><h3>Thông tin phân tán</h3><p>Cuộc thi, CLB, kiến tập được đăng rải rác trên nhiều fanpage và nhóm chat. Sinh viên dễ bỏ lỡ hạn đăng ký.</p></div><div class="cat"><div class="ic">${icon('clb-doan-hoi',36)}</div><h3>Tân sinh viên bỡ ngỡ</h3><p>Năm nhất chưa biết nên tham gia gì, bắt đầu từ đâu và cần chuẩn bị những gì.</p></div><div class="cat"><div class="ic">${icon('kien-tap',36)}</div><h3>Kinh nghiệm bị thất lạc</h3><p>Bài học từ các khóa trước không được lưu lại, mỗi khóa lại bắt đầu từ con số 0.</p></div></div>
  </div></section>
- <section class="band soft"><div class="wrap two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, hội thảo, CLB và kiến tập kèm hạn chót và đường dẫn tới thông báo gốc.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bài viết do chính sinh viên kể lại, chia theo bốn chuyên mục.</li><li><b>Cẩm nang và thông báo.</b> Ngành đào tạo, chỉ tiêu, bộ máy, mốc phát triển và đường dẫn tới thông báo chính thức của Phân hiệu.</li><li><b>Tìm kiếm thông minh.</b> Gõ không dấu, viết tắt hay sai chính tả nhẹ vẫn ra kết quả đúng, có đánh dấu từ khóa.</li><li><b>Trợ lý hỏi đáp.</b> Hỏi nhanh về ngành học, học phí, ký túc xá, lịch thi, CLB và sự kiện; mỗi câu trả lời đều dẫn nguồn.</li><li><b>Hồ sơ cá nhân.</b> Lưu bài viết, theo dõi câu lạc bộ và xem lại các bài bạn đã gửi.</li></ul></div>
+ <section class="band soft"><div class="wrap two half">
+  <div><h2 class="h2">Giải pháp</h2><ul class="checks"><li><b>Một nơi cho mọi cơ hội.</b> Cuộc thi, hội thảo, CLB và kiến tập kèm hạn chót và đường dẫn tới thông báo gốc.</li><li><b>Lịch hoạt động chung.</b> Thêm sự kiện vào Google Calendar chỉ với một lần bấm.</li><li><b>Kho kinh nghiệm.</b> Bạn gửi bài kể trải nghiệm, ban biên tập duyệt rồi đăng. Các bài hiện có do ban biên tập tổng hợp từ nguồn chính thức.</li><li><b>Cẩm nang và thông báo.</b> Ngành đào tạo, chỉ tiêu, bộ máy, mốc phát triển và đường dẫn tới thông báo chính thức của Phân hiệu.</li><li><b>Tìm kiếm thông minh.</b> Gõ không dấu, viết tắt hay sai chính tả nhẹ vẫn ra kết quả đúng, có đánh dấu từ khóa.</li><li><b>Trợ lý hỏi đáp.</b> Hỏi nhanh về ngành học, học phí, ký túc xá, lịch thi, CLB và sự kiện; mỗi câu trả lời đều dẫn nguồn.</li><li><b>Hồ sơ cá nhân.</b> Lưu bài viết, theo dõi câu lạc bộ và xem lại các bài bạn đã gửi.</li></ul></div>
   <div><h2 class="h2">Lộ trình phát triển</h2><ol class="timeline"><li class="done"><b>Giai đoạn 1 · Giao diện và nội dung</b><span>Trang chủ, ba chuyên mục, bài viết, lịch hoạt động, câu lạc bộ.</span></li><li class="done"><b>Giai đoạn 2 · Tài khoản và dữ liệu</b><span>Đăng ký, đăng nhập, lưu bài, bình luận, thả tim, trang quản trị duyệt bài gửi.</span></li><li class="done"><b>Giai đoạn 3 · Nội dung thật và trợ lý hỏi đáp</b><span>Bài tổng hợp có nguồn và ảnh hoạt động thật, trợ lý trả lời câu hỏi về Phân hiệu.</span></li><li class="now"><b>Giai đoạn 4 · Cẩm nang, thông báo và tìm kiếm</b><span>Cẩm nang sinh viên, tổng hợp thông báo chính thức, chuyên mục Đời sống sinh viên, tìm kiếm thông minh.</span></li><li><b>Giai đoạn 5 · Kết nối câu lạc bộ</b><span>CLB tự đăng tin tuyển thành viên, sinh viên đăng ký hoạt động ngay trên trang khi Phân hiệu đồng ý.</span></li></ol></div>
  </div></section>
  <section class="band soft"><div class="wrap faq" style="max-width:820px">
@@ -701,7 +697,7 @@ const searchPage=q=>{q=q||'';
  draw();setTitle(q?'Tìm: '+q:'Tìm kiếm');if(!q)setTimeout(()=>inp.focus({preventScroll:true}),50)};
 
 /* ===== Thông báo từ Phân hiệu ===== */
-let NF='all';
+let NF='all';const NSTEP=10;let NL=NSTEP;
 /* Bảng tin tự động: gộp tin, thông báo của Phân hiệu với bài tóm tắt trên trang; lọc theo chủ đề người đọc chọn.
    Chủ đề và tùy chọn báo tin chỉ lưu trên máy (localStorage svtt-topics, svtt-push). */
 const TPK='svtt-topics',PUSHK='svtt-push';
@@ -735,6 +731,7 @@ const noticePage=()=>{
   <div class="tools"><div class="chips" id="nchips"></div><div class="search"><label for="nq" class="sr-only">Lọc bảng tin</label><input id="nq" type="search" placeholder="Lọc bảng tin…" autocomplete="off"></div></div>
   <div class="nbar" id="nbar"></div>
   <div id="nlist"></div>
+  <div class="morew" id="nmore"></div>
   <p class="note">Hệ thống tự kiểm tra website Phân hiệu khoảng mỗi giờ và chỉ lấy tiêu đề, ngày đăng, mô tả ngắn, đường dẫn bài gốc. Tin chỉ đăng trên Facebook do ban biên tập thêm tay. Thông báo đầy đủ luôn ở <a class="more" href="${PH}tin-tuc.html" target="_blank" rel="noopener noreferrer">website Phân hiệu ↗</a> và <a class="more" href="https://www.facebook.com/AOF.HCMC" target="_blank" rel="noopener noreferrer">fanpage Phân hiệu ↗</a>.</p>
  </div></section>`;
  const $=id=>document.getElementById(id),all=newsItems();
@@ -745,8 +742,9 @@ const noticePage=()=>{
   const nm=all.filter(n=>mine.get(n.id).length).length,kinds=[...new Set(all.map(n=>n.k))];
   $('nchips').innerHTML=[['all','Tất cả'],...(ts.length?[['mine','Của tôi']]:[]),...kinds.map(k=>[k,k])].map(([k,n])=>`<button type="button" data-nk="${esc(k)}" aria-pressed="${NF===k}">${esc(n)}${k==='mine'?` <span class="cn">${nm}</span>`:''}</button>`).join('');
   const xs=all.filter(n=>(NF==='all'||(NF==='mine'?mine.get(n.id).length:n.k===NF))&&(!q.length||q.every(w=>wHit(tset(n.t+' '+n.k+' '+(n.s||'')),w,true))));
-  const by={};xs.forEach(n=>{const g=dayGroup(n);(by[g]=by[g]||[]).push(n)});
-  $('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>{const un=!n.int&&isUnread(n),h=mine.get(n.id);return `<li${un?' class="un"':''}><a href="${esc(n.u)}"${n.int?'':` target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"`}><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="ntg"><span class="tag">${esc(n.k)}</span>${h.map(t=>`<span class="tag mine">${esc(t)}</span>`).join('')}${un?'<span class="newb">Chưa đọc</span>':''}</span><b>${hl(n.t,q)}</b>${n.s?`<span class="nsum">${esc(n.s)}</span>`:''}<small>${n.int?'Tóm tắt trên trang':'Website Phân hiệu'} · ${esc(n.d)}${n.int?'':' ↗'}</small></span></a>${n.post?`<a class="nsm" href="#bai-${esc(n.post.id)}">Đọc bản tóm tắt →</a>`:''}</li>`}).join('')}</ul>`).join(''):`<div class="empty">${NF==='mine'?'Chưa có tin nào khớp chủ đề của bạn. Khi Phân hiệu đăng, tin sẽ hiện ở đây.':'Không có tin phù hợp.'}</div>`};
+  const by={};xs.slice(0,NL).forEach(n=>{const g=dayGroup(n);(by[g]=by[g]||[]).push(n)});
+  $('nlist').innerHTML=xs.length?Object.entries(by).map(([m,ns])=>`<h2 class="h3 mh">${m}</h2><ul class="nlist">${ns.map(n=>{const un=!n.int&&isUnread(n),h=mine.get(n.id);return `<li${un?' class="un"':''}><a href="${esc(n.u)}"${n.int?'':` target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"`}><span class="nd"><b>${n.d.slice(0,2)}</b><small>Th${+n.d.slice(3,5)}</small></span><span class="nb"><span class="ntg"><span class="tag">${esc(n.k)}</span>${h.map(t=>`<span class="tag mine">${esc(t)}</span>`).join('')}${un?'<span class="newb">Chưa đọc</span>':''}</span><b>${hl(n.t,q)}</b>${n.s?`<span class="nsum">${esc(n.s)}</span>`:''}<small>${n.int?'Tóm tắt trên trang':'Website Phân hiệu'} · ${esc(n.d)}${n.int?'':' ↗'}</small></span></a>${n.post?`<a class="nsm" href="#bai-${esc(n.post.id)}">Đọc bản tóm tắt →</a>`:''}</li>`}).join('')}</ul>`).join(''):`<div class="empty">${NF==='mine'?'Chưa có tin nào khớp chủ đề của bạn. Khi Phân hiệu đăng, tin sẽ hiện ở đây.':'Không có tin phù hợp.'}</div>`;
+  const rest=xs.length-NL;$('nmore').innerHTML=rest>0?`<button type="button" class="btn" data-nmore>Xem thêm ${Math.min(NSTEP,rest)} tin</button><span class="muted sm">Đang hiện ${NL}/${xs.length} tin</span>`:''};
  const nbar=()=>{const k=NOTICES.filter(isUnread).length;$('nbar').innerHTML=k?`<span>${k} tin trong 14 ngày qua bạn chưa mở.</span><button type="button" class="link" data-nreadall>Đánh dấu tất cả đã đọc</button>`:''};
  stat();tps();push();draw();nbar();
  $('nnow').addEventListener('click',async()=>{const b=$('nnow');b.disabled=true;b.textContent='Đang kiểm tra…';const n=await loadFeed(true);await checkPosts();const c=$('nnow');if(!c)return;c.disabled=false;c.textContent='Kiểm tra ngay';toast(n<0?'Chưa tải được tin mới. Bạn kiểm tra mạng rồi thử lại nhé.':n?`Có ${n} tin mới.`:'Bạn đang xem tin mới nhất.')});
@@ -756,8 +754,9 @@ const noticePage=()=>{
  $('npush').addEventListener('click',async()=>{if(pushOn())store.set(PUSHK,false);else{let p=Notification.permission;if(p==='default')try{p=await Notification.requestPermission()}catch(e){}if(p!=='granted'){toast('Trình duyệt đang chặn thông báo. Bạn mở lại trong cài đặt của trang.');return}store.set(PUSHK,true);toast('Đã bật báo tin mới.')}push()});
  $('ndig').addEventListener('click',async()=>{const t=digest();if(!t){toast('7 ngày qua chưa có tin mới.');return}toast(await copyText(t)?'Đã sao chép. Bạn dán vào nhóm lớp là xong.':'Không sao chép được.')});
  $('nbar').addEventListener('click',e=>{if(!e.target.closest('[data-nreadall]'))return;markRead(NOTICES.filter(isUnread).map(n=>n.id));nbar();draw();$('nq').focus()});
- $('nchips').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;NF=b.dataset.nk;draw();const c=[...$('nchips').children].find(x=>x.dataset.nk===NF);if(c)c.focus()});
- $('nq').addEventListener('input',draw);
+ $('nchips').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;NF=b.dataset.nk;NL=NSTEP;draw();const c=[...$('nchips').children].find(x=>x.dataset.nk===NF);if(c)c.focus()});
+ $('nmore').addEventListener('click',e=>{if(!e.target.closest('[data-nmore]'))return;const k=NL;NL+=NSTEP;draw();const a=$('nlist').querySelectorAll('.nlist li')[k];if(a)a.querySelector('a').focus({preventScroll:true})});
+ $('nq').addEventListener('input',()=>{NL=NSTEP;draw()});
  LIVE.stat=()=>{if($('nstat'))stat()};
  setTitle('Bảng tin tự động')};
 
@@ -779,7 +778,7 @@ if(XMAS){const H=document.documentElement;H.classList.add('xmas');
  const tick=t=>{raf=requestAnimationFrame(tick);if(t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;fl.forEach(f=>{f.y+=f.v*dt;f.s+=dt;f.x+=Math.sin(f.s)*9*dt;f.a+=dt*.3;if(f.y>HH+12){f.y=-12;f.x=Math.random()*W}});paint()};
  const b=document.createElement('button');b.type='button';b.className='xbtn';b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.5 4l2.5 2.4L14.5 4M9.5 20l2.5-2.4 2.5 2.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const run=()=>{cancelAnimationFrame(raf);const on=snowOn();if(on&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}H.classList.toggle('snowing',on);const t=on?'Dừng tuyết rơi':'Bật tuyết rơi';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(on))};
- b.addEventListener('click',()=>{store.set(SNK,!snowOn());run()});document.body.appendChild(b);
+ b.addEventListener('click',()=>{store.set(SNK,!snowOn());run()});const mq=matchMedia('(max-width:600px)'),place=()=>{const u=document.querySelector('.util .in');if(mq.matches)u.prepend(b);else document.body.appendChild(b)};place();if(mq.addEventListener)mq.addEventListener('change',place);
  addEventListener('resize',fit);document.addEventListener('visibilitychange',run);fit();run()}
 const GIFT='<svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><rect x="9" y="28" width="46" height="29" rx="4" fill="#0f7a3d"/><rect x="6" y="19" width="52" height="12" rx="3.5" fill="#0b5e2f"/><rect x="27" y="19" width="10" height="38" fill="#fff"/><path d="M32 19c-4-11-17-12-16-4 .5 4 9 4 16 4zm0 0c4-11 17-12 16-4-.5 4-9 4-16 4z" fill="none" stroke="#c8323c" stroke-width="4" stroke-linejoin="round"/></svg>';
 
@@ -795,7 +794,7 @@ const QUIZ=[
  ['Chuỗi sự kiện ngày 11/12/2026 gắn với chứng chỉ quốc tế nào?','CFA',['ACCA','ICAEW'],'#bai-hop-tac-vien-cfa-2026']
 ];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const loadGame=()=>window.SVGame?Promise.resolve(window.SVGame):new Promise((ok,no)=>{const x=document.createElement('script');x.src='assets/game.js?v=24';x.onload=()=>window.SVGame?ok(window.SVGame):no(new Error('game'));x.onerror=()=>{x.remove();no(new Error('game'))};document.head.appendChild(x)});
+const loadGame=()=>window.SVGame?Promise.resolve(window.SVGame):new Promise((ok,no)=>{const x=document.createElement('script');x.src='assets/game.js?v=25';x.onload=()=>window.SVGame?ok(window.SVGame):no(new Error('game'));x.onerror=()=>{x.remove();no(new Error('game'))};document.head.appendChild(x)});
 const gBest=()=>Math.max(0,+store.get(uk('game'),0)||0);
 const gamePage=()=>{
  app.innerHTML=`${pageHead([['Trò chơi']],'Hứng quà Giáng sinh','Giúp robot sinh viên hứng quà và điểm A+ trong 45 giây. Nhớ né deadline! Hết lượt có một câu hỏi thưởng 100 điểm.')}
@@ -839,7 +838,7 @@ const guidePage=muc=>{
  </div></section>
  <section class="band" id="m-nganh"><div class="wrap">
   <div class="head"><div><h2>Ngành và chương trình đào tạo</h2><p>Năm 2026, Phân hiệu tuyển sinh 3 ngành với 5 chương trình chất lượng cao theo định hướng chứng chỉ quốc tế. Mã tuyển sinh của Phân hiệu: <b>${BR.code}</b>.</p></div></div>
-  <div class="tblw" tabindex="0" role="region" aria-label="Bảng, vuốt ngang để xem hết"><table class="ptbl"><caption class="sr-only">Chương trình đào tạo đại học chính quy năm 2026</caption><thead><tr><th scope="col">Ngành</th><th scope="col">Chương trình</th><th scope="col">Định hướng</th><th scope="col">Mã xét tuyển</th><th scope="col" class="num">Chỉ tiêu 2026</th></tr></thead><tbody>${PROGS.map(x=>`<tr><td>${esc(x.ng)}</td><th scope="row">${esc(x.n)}</th><td><span class="tag">${esc(x.o)}</span></td><td><code>${esc(x.ma)}</code></td><td class="num">${x.ct}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4">Tổng chỉ tiêu</td><td class="num">${PROGS.reduce((a,x)=>a+x.ct,0)}</td></tr></tfoot></table></div>
+  <div class="tblw" tabindex="0" role="region" aria-label="Bảng, vuốt ngang để xem hết"><table class="ptbl pg"><caption class="sr-only">Chương trình đào tạo đại học chính quy năm 2026</caption><thead><tr><th scope="col" class="wo">Ngành</th><th scope="col">Chương trình</th><th scope="col" class="wo">Định hướng</th><th scope="col">Mã xét tuyển</th><th scope="col" class="num">Chỉ tiêu 2026</th></tr></thead><tbody>${PROGS.map(x=>`<tr><td class="wo">${esc(x.ng)}</td><th scope="row">${esc(x.n)}<small class="mo">${esc(x.ng)} · ${esc(x.o)}</small></th><td class="wo"><span class="tag">${esc(x.o)}</span></td><td><code>${esc(x.ma)}</code></td><td class="num">${x.ct}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Tổng chỉ tiêu</td><td class="wo" colspan="2"></td><td class="num">${PROGS.reduce((a,x)=>a+x.ct,0)}</td></tr></tfoot></table></div>
   <div class="two-eq">
    <div class="panel"><h3>Phương thức xét tuyển năm 2026</h3><ol class="olist"><li>Xét tuyển thẳng theo quy chế của Bộ Giáo dục và Đào tạo</li><li>Xét tuyển kết hợp</li><li>Xét tuyển dựa vào kết quả thi tốt nghiệp THPT năm 2026</li></ol><p class="muted sm">Sinh viên tốt nghiệp nhận bằng cử nhân của Học viện Tài chính và có cơ hội lấy thêm chứng chỉ nghề nghiệp quốc tế (FIATA, ICAEW CFAB, ACCA).</p>${src(PH+'x_44.html')}</div>
    <div class="panel"><h3>Học phí và ký túc xá (thông tin 2026)</h3><p>Học phí khoảng <b>50–55 triệu đồng/năm học/sinh viên</b>; các năm sau nếu tăng thì không quá 10% so với năm trước. Phân hiệu đáp ứng <b>100% chỗ ở ký túc xá</b> cho sinh viên có nhu cầu.</p><p class="muted sm">Điểm chuẩn, học bổng và mức thu từng năm có thể thay đổi: luôn xem thông báo mới nhất của Phân hiệu.</p>${src(PH+'x_44.html')}</div>
@@ -904,7 +903,7 @@ const bellb=document.getElementById('bellb'),bellp=document.getElementById('bell
 const drawBell=()=>{if(!bellp)return;const un=NOTICES.filter(isUnread).length;
  bellp.innerHTML=`<div class="bph"><b>Thông báo mới</b>${un?'<button type="button" class="link" data-readall>Đánh dấu đã đọc</button>':''}</div><ul>${NOTICES.slice(0,7).map(n=>{const u=isUnread(n);return `<li${u?' class="un"':''}><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" data-nid="${esc(n.id)}"><span class="tag">${esc(n.k)}</span><b>${esc(n.t)}</b><small>${esc(n.d)}${u?' · <span class="unl">Chưa đọc</span>':''} ↗</small></a></li>`}).join('')}</ul><a class="bpall" href="#thong-bao">Xem tất cả thông báo →</a>`};
 const updBell=()=>{if(!bellb)return;const n=NOTICES.filter(isUnread).length;bdg.hidden=!n;bdg.textContent=n>9?'9+':String(n);
- bellb.setAttribute('aria-label',n?`Thông báo từ Phân hiệu, ${n} mục chưa đọc`:'Thông báo từ Phân hiệu');if(!bellp.hidden)drawBell()};
+ bellb.setAttribute('aria-label',n?`Thông báo từ Phân hiệu, ${bdg.textContent} mục chưa đọc`:'Thông báo từ Phân hiệu');if(!bellp.hidden)drawBell()};
 const markRead=ids=>{if(!ids.length)return;const r=readIds();ids.forEach(i=>{if(!r.includes(i))r.unshift(i)});store.set(RDK,r.slice(0,400));updBell()};
 const bellOpen=o=>{if(!bellp||bellp.hidden===!o)return;bellp.hidden=!o;bellb.setAttribute('aria-expanded',String(o));if(o)drawBell()};
 if(bellb){

@@ -22,6 +22,12 @@ Trang tin về hoạt động thực tiễn của sinh viên Học viện Tài c
 - `supabase/v16.sql`: bộ đếm lượt truy cập trên Supabase (bảng `site_stats`, `site_visits_daily`, hàm `site_visit`) và thêm số lượt truy cập vào thống kê quản trị (chạy sau `v13.sql`). Chưa chạy thì trang vẫn dùng bộ đếm countapi cũ; lần đầu chạy, số cũ được chuyển sang tự động.
 - `supabase/v17.sql`: thêm chuyên mục `doi-song` (Đời sống sinh viên) vào ràng buộc của `posts` và `submissions`, chuyển 4 bài sang chuyên mục này và thêm 5 bài mới (chạy sau `v16.sql`, chạy lại nhiều lần vẫn an toàn). Chưa chạy thì 5 bài mới vẫn hiện từ mã trang nhưng chưa bình luận được.
 
+## Bản 25: gọn trên điện thoại
+
+- Trang chủ chỉ hiện "Cơ hội", "Lịch" khi có mục đang mở hoặc sắp diễn ra; "Xem nhiều nhất" chỉ hiện khi có ít nhất 5 bài từ 5 lượt xem. Số liệu Phân hiệu nằm ở `#cam-nang`.
+- Bảng tin hiện 10 tin mỗi lần (`NSTEP` trong `assets/app.js`).
+- Điện thoại: nút trợ lý ẩn khi cuộn xuống, nút tuyết nằm ở thanh trên cùng, bảng ngành học vừa khổ màn hình.
+
 ## Bản 24: Bảng tin tự động, Giáng sinh, trò chơi
 
 - **Bảng tin tự động**: người đọc chọn chủ đề có sẵn hoặc thêm từ khóa (tối đa 12, lưu ở localStorage `svtt-topics`), xem riêng tin "Của tôi", bấm "Kiểm tra ngay", sao chép bản tin 7 ngày để gửi nhóm lớp. "Bật báo tin mới" dùng thông báo của trình duyệt khi trang còn mở (kể cả ở tab khác), không gửi được khi đã đóng trang.
